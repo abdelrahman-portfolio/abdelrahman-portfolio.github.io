@@ -1847,12 +1847,42 @@ body{animation:pgIn .45s ease both}
 .hero-highlights{animation:hUp 1s 2.1s cubic-bezier(.16,1,.3,1) backwards}
 .hero-actions{animation:hUp 1s 2.3s cubic-bezier(.16,1,.3,1) backwards}
 @keyframes hUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.hero-image-frame{animation:frameGrow 1.1s .2s cubic-bezier(.65,0,.2,1) backwards}
 @keyframes frameGrow{0%{scale:.1 .077;opacity:0}15%{opacity:1}100%{scale:1 1;opacity:1}}
 .hero-image{animation:curtain 1.5s 1.2s cubic-bezier(.45,0,.15,1) backwards}
 @keyframes curtain{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 .hero-image img{animation:imgLoad 1.8s 1.2s cubic-bezier(.3,0,.2,1) backwards}
 @keyframes imgLoad{from{transform:scale(1.06)}to{transform:scale(1)}}
+
+/* NEON: THIN LINE + FRAME GLOW WHILE THE PHOTO REVEALS */
+.hero-image::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:linear-gradient(to bottom,transparent calc(100% - 2px),#FFF6B8 calc(100% - 2px));
+  filter:drop-shadow(0 0 3px #FFD21F) drop-shadow(0 0 9px rgba(255,210,31,.9));
+  animation:neonScan 1.5s 1.2s cubic-bezier(.45,0,.15,1) both}
+@keyframes neonScan{0%{transform:translateY(-100%);opacity:1}92%{opacity:1}100%{transform:translateY(0);opacity:0}}
+.hero-image-frame{animation:frameGrow 1.1s .2s cubic-bezier(.65,0,.2,1) backwards,neonFlash 2.4s 1.2s ease-in-out}
+@keyframes neonFlash{
+  0%{box-shadow:0 0 0 5px rgba(255,210,31,.06),0 15px 50px rgba(0,0,0,.55),0 0 35px rgba(255,210,31,.13)}
+  60%,70%{box-shadow:0 0 0 5px rgba(255,210,31,.28),0 15px 50px rgba(0,0,0,.55),0 0 26px 6px rgba(255,210,31,.8),0 0 90px rgba(255,210,31,.5)}
+  100%{box-shadow:0 0 0 5px rgba(255,210,31,.06),0 15px 50px rgba(0,0,0,.55),0 0 35px rgba(255,210,31,.13)}}
+
+/* NEON PULSE ON "LET'S TALK" EVERY 3 MINUTES (LAPTOP ONLY) */
+@media (min-width:751px) and (hover:hover){
+.contact-link.neon-pulse{animation:talkNeon .8s ease-in-out 3}
+}
+@keyframes talkNeon{
+  0%,100%{box-shadow:0 0 0 rgba(255,210,31,0);background:transparent}
+  50%{box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.85),0 0 44px rgba(255,210,31,.5);background:rgba(255,210,31,.14)}}
+}
+/* NEON ON HOVER (LAPTOP) */
+@media (hover:hover){
+  header nav a:hover{color:#FFD21F;text-shadow:0 0 6px #FFD21F,0 0 16px rgba(255,210,31,.75),0 0 30px rgba(255,210,31,.4)}
+  .contact-link:hover,.hero-action:hover,.contact-email a:hover,.phone-options a:hover{
+    box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.7),0 0 44px rgba(255,210,31,.4),inset 0 0 12px rgba(255,210,31,.18);border-color:#FFD21F}
+  .hero-action:hover,.contact-link:hover{text-shadow:0 0 8px rgba(255,210,31,.8)}
+  .project:hover,.industry-card:hover{border-color:#FFD21F;
+    box-shadow:0 0 0 1px rgba(255,210,31,.55),0 0 18px rgba(255,210,31,.55),0 0 46px rgba(255,210,31,.3)}
+  .social-icon:hover{border-color:#FFD21F;color:#FFD21F;box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.6)}
+  .logo:hover img{filter:drop-shadow(0 0 6px #FFD21F) drop-shadow(0 0 14px rgba(255,210,31,.7))}
 }
 </style>
 </head>
@@ -2755,6 +2785,18 @@ setTimeout(function(){
  },step);
 },1250);
 }catch(e){show();}
+})();
+</script>
+<script>
+(function(){
+  var b=document.querySelector('.contact-link');
+  if(!b||!window.matchMedia('(min-width:751px) and (hover:hover)').matches)return;
+  function pulse(){
+    if(document.hidden)return;
+    b.classList.remove('neon-pulse');void b.offsetWidth;b.classList.add('neon-pulse');
+  }
+  setTimeout(pulse,8000);
+  setInterval(pulse,180000);
 })();
 </script>
 </body>

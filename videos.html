@@ -765,6 +765,28 @@ body{animation:pgIn .45s ease both}
 :where(a[class*="cta"],.contact-link,.next-section a,button){transition:transform .25s ease,background .25s ease,color .25s ease}
 :where(.contact-link,.next-section a,a[class*="cta"]):hover{transform:translateY(-3px)}
 }
+/* NEON: HOVER (LAPTOP) AND TAP (MOBILE) */
+@keyframes talkNeon{
+  0%,100%{box-shadow:0 0 0 rgba(255,210,31,0)}
+  50%{box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.85),0 0 44px rgba(255,210,31,.5)}}
+@media (prefers-reduced-motion:no-preference) and (min-width:751px) and (hover:hover){
+  .contact-link.neon-pulse,.contact-btn.neon-pulse{animation:talkNeon .8s ease-in-out 3}
+}
+@media (hover:hover){
+  header nav a:hover,.nav-links a:hover{color:#FFD21F;text-shadow:0 0 6px #FFD21F,0 0 16px rgba(255,210,31,.75),0 0 30px rgba(255,210,31,.4)}
+  .contact-link:hover,.contact-btn:hover,.primary-btn:hover,.text-btn:hover,.next-section a:hover,a[class*="cta"]:hover,.hero-action:hover,.contact-email a:hover,.phone-options a:hover,.brand-index a:hover{
+    box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.7),0 0 44px rgba(255,210,31,.4);border-color:#FFD21F}
+  .campaign-card:hover,.reel-card:hover,.video-card:hover,.gallery-item:hover,.project:hover,.industry-card:hover{
+    border-color:#FFD21F;box-shadow:0 0 0 1px rgba(255,210,31,.55),0 0 18px rgba(255,210,31,.55),0 0 46px rgba(255,210,31,.3)}
+  .social-icon:hover,.role-list span:hover{border-color:#FFD21F;color:#FFD21F;box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.6)}
+  .logo-wrap:hover img,.logo:hover img{filter:drop-shadow(0 0 6px #FFD21F) drop-shadow(0 0 14px rgba(255,210,31,.7))}
+}
+@media (hover:none){
+  .contact-link:active,.primary-btn:active,.text-btn:active,.next-section a:active,a[class*="cta"]:active,.hero-action:active{
+    box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.7),0 0 44px rgba(255,210,31,.4);border-color:#FFD21F}
+  .campaign-card:active,.reel-card:active,.video-card:active,.gallery-item:active,.project:active{
+    border-color:#FFD21F;box-shadow:0 0 0 1px rgba(255,210,31,.55),0 0 18px rgba(255,210,31,.55),0 0 40px rgba(255,210,31,.3)}
+}
 </style>
 </head>
 <body>
@@ -1297,6 +1319,18 @@ function prep(root){
 function init(){prep(document.body);
  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)prep(n);});});}).observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script>
+(function(){
+  var b=document.querySelector('.contact-link')||document.querySelector('.contact-btn');
+  if(!b||!window.matchMedia('(min-width:751px) and (hover:hover)').matches)return;
+  function pulse(){
+    if(document.hidden)return;
+    b.classList.remove('neon-pulse');void b.offsetWidth;b.classList.add('neon-pulse');
+  }
+  setTimeout(pulse,8000);
+  setInterval(pulse,180000);
 })();
 </script>
 </body>
