@@ -1288,7 +1288,7 @@ body{animation:pgIn .45s ease both}
     </p>
 
     <a href="campaigns.html" class="primary-btn">
-        BACK TO CAMPAIGNS ↗
+        BACK TO CAMPAIGNS
     </a>
 
 </section>
@@ -1583,6 +1583,15 @@ function init(){prep(document.body);
  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)prep(n);});});}).observe(document.body,{childList:true,subtree:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+</script>
+<script>
+document.querySelectorAll('video').forEach(function(v){
+  v.removeAttribute('controls');
+  v.style.cursor='pointer';
+  v.addEventListener('click',function(){
+    if(v.paused){v.play();}else{v.pause();}
+  });
+});
 </script>
 </body>
 </html>
