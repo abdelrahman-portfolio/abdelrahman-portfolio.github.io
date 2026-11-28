@@ -843,6 +843,43 @@ body{animation:pgIn .45s ease both}
 :where(a[class*="cta"],.contact-link,.next-section a,button){transition:transform .25s ease,background .25s ease,color .25s ease}
 :where(.contact-link,.next-section a,a[class*="cta"]):hover{transform:translateY(-3px)}
 }
+
+/* ===== SIEMENS HERO (same layout as Trade House) ===== */
+.sx-hero{min-height:680px;display:flex;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid #292929;background:radial-gradient(ellipse at 76% 50%,rgba(255,210,31,.12),transparent 35%),linear-gradient(110deg,#080808 45%,#111 100%);}
+.sx-hero::before{content:"SIEMENS";position:absolute;right:-3%;top:50%;transform:translateY(-50%);font-size:clamp(100px,17vw,260px);font-weight:900;letter-spacing:-12px;color:rgba(255,255,255,.025);white-space:nowrap;}
+.sx-hero .sx-container{width:88%;max-width:1400px;margin:0 auto;position:relative;z-index:2;}
+.sx-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:65px 0;}
+.sx-content{position:relative;z-index:3;}
+.sx-hero h1{font-family:'Manrope',sans-serif;font-weight:800;font-size:clamp(46px,5.6vw,86px);white-space:nowrap;line-height:1;letter-spacing:-0.03em;margin:0 0 10px;text-align:left;color:#fff;}
+.sx-hero h1 .yellow{color:#FFD21F;}
+.sx-visual{min-height:540px;display:flex;align-items:center;justify-content:center;position:relative;}
+.sx-glow{position:absolute;width:430px;height:430px;border-radius:50%;background:rgba(255,210,31,.10);filter:blur(85px);}
+.sx-ring{position:absolute;width:420px;height:420px;border:1px solid rgba(255,210,31,.18);border-radius:50%;}
+.sx-product{position:relative;z-index:2;width:100%;max-width:510px;height:560px;object-fit:contain;filter:drop-shadow(0 25px 35px rgba(0,0,0,.65));animation:sxFloat 3.8s ease-in-out infinite;pointer-events:none;}
+.sx-tag{position:absolute;z-index:3;bottom:45px;right:0;padding:13px 19px;background:rgba(8,8,8,.8);border:1px solid rgba(255,210,31,.55);color:#FFD21F;font-size:11px;font-weight:800;letter-spacing:2px;backdrop-filter:blur(10px);}
+@keyframes sxFloat{0%,100%{transform:translateY(-62px) scale(1.9);}50%{transform:translateY(-74px) scale(1.9);}}
+@keyframes sxFloatM{0%,100%{transform:translateY(-52px) scale(1.75);}50%{transform:translateY(-64px) scale(1.75);}}
+@media(max-width:900px){
+.sx-grid{gap:15px;}
+.sx-product{height:450px;}
+.sx-visual{min-height:450px;}
+}
+@media(max-width:750px){
+.sx-hero{min-height:0;display:block;padding:0;background:radial-gradient(ellipse at 50% 22%,rgba(255,210,31,.10),transparent 50%),#080808;}
+.sx-hero::before{font-size:85px;letter-spacing:-5px;right:-15%;top:17%;transform:none;}
+.sx-grid{grid-template-columns:1fr;gap:8px;padding:32px 0 44px;}
+.sx-visual{order:-1;min-height:290px;height:290px;}
+.sx-product{width:100%;max-width:290px;height:300px;animation-name:sxFloatM;}
+.sx-glow,.sx-ring{width:245px;height:245px;}
+.sx-glow{filter:blur(65px);}
+.sx-tag{bottom:4px;right:0;font-size:9px;padding:10px 13px;letter-spacing:1.5px;}
+.sx-hero h1{font-size:clamp(38px,12vw,56px);}
+}
+@media(max-width:380px){
+.sx-hero h1{font-size:38px;}
+.sx-visual{min-height:265px;height:265px;}
+.sx-product{height:275px;}
+}
 </style>
 </head>
 
@@ -892,16 +929,29 @@ body{animation:pgIn .45s ease both}
 
 <!-- CAMPAIGN INTRO -->
 
-<section class="hero">
+<section class="sx-hero">
 
-<div class="container">
+    <div class="sx-container">
 
-    <h1>
-        Sameh Gebriel<br>
-        <span class="yellow">× Siemens</span>
-    </h1>
+        <div class="sx-grid">
 
-</div>
+            <div class="sx-content">
+                <h1>
+                    Sameh Gebriel<br>
+                    <span class="yellow">× Siemens</span>
+                </h1>
+            </div>
+
+            <div class="sx-visual">
+                <div class="sx-glow"></div>
+                <div class="sx-ring"></div>
+                <img class="sx-product" src="pic/mbc.png" alt="Siemens MCB 6kA" decoding="async">
+                <div class="sx-tag">SIEMENS MCB 6kA</div>
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
 
