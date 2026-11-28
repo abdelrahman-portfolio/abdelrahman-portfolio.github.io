@@ -1888,6 +1888,13 @@ videos.forEach(video => {
 });
 
 
+document.querySelectorAll(".reel-video").forEach(function (v) {
+    var src = v.getAttribute("src");
+    if (src && src.indexOf("#t=") === -1) {
+        v.setAttribute("src", src + "#t=0.5");
+    }
+    v.preload = "metadata";
+});
 </script>
 
 <script id="motion-js">

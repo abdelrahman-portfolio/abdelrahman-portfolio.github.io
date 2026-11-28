@@ -1326,6 +1326,16 @@ if (menuToggle && mobileNav) {
 
 }
 
+document.querySelectorAll("video").forEach(function (v) {
+    v.querySelectorAll("source").forEach(function (s) {
+        var src = s.getAttribute("src");
+        if (src && src.indexOf("#t=") === -1) {
+            s.setAttribute("src", src + "#t=0.5");
+        }
+    });
+    v.preload = "metadata";
+    v.load();
+});
 </script>
 
 <script id="motion-js">
