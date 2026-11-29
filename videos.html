@@ -787,6 +787,29 @@ body{animation:pgIn .45s ease both}
   .campaign-card:active,.reel-card:active,.video-card:active,.gallery-item:active,.project:active{
     border-color:#FFD21F;box-shadow:0 0 0 1px rgba(255,210,31,.55),0 0 18px rgba(255,210,31,.55),0 0 40px rgba(255,210,31,.3)}
 }
+
+/* NEON FOR CLICKABLE ELEMENTS (laptop hover + mobile tap/resting glow) */
+:root{--neon:#FFD21F;--neon-glow:0 0 6px #FFD21F,0 0 16px rgba(255,210,31,.75),0 0 34px rgba(255,210,31,.45),inset 0 0 10px rgba(255,210,31,.14)}
+a.project,a.campaign-card,.primary-btn,.text-btn,.contact-link,.hero-action,.next-section a,a[class*="cta"],.contact-email a,.phone-options a,.brand-index a,.social-icon,.reel-card,.video-card,.gallery-item,.video-trigger{transition:border-color .25s,box-shadow .25s,transform .25s,color .25s}
+@media (hover:hover){
+  a.project:hover,a.campaign-card:hover,.primary-btn:hover,.text-btn:hover,.contact-link:hover,.hero-action:hover,.next-section a:hover,a[class*="cta"]:hover,.contact-email a:hover,.phone-options a:hover,.brand-index a:hover,.social-icon:hover,.reel-card:hover,.video-card:hover,.gallery-item:hover,.video-trigger:hover{border-color:var(--neon) !important;box-shadow:var(--neon-glow) !important}
+  header nav a:hover,.nav-links a:hover{color:var(--neon);text-shadow:0 0 6px var(--neon),0 0 16px rgba(255,210,31,.75),0 0 30px rgba(255,210,31,.4)}
+}
+@media (hover:none){
+  a.project:active,a.campaign-card:active,.primary-btn:active,.text-btn:active,.contact-link:active,.hero-action:active,.next-section a:active,a[class*="cta"]:active,.contact-email a:active,.phone-options a:active,.brand-index a:active,.social-icon:active,.reel-card:active,.video-card:active,.gallery-item:active,.video-trigger:active{border-color:var(--neon) !important;box-shadow:var(--neon-glow),0 0 50px rgba(255,210,31,.35) !important}
+}
+
+/* MOBILE: HAMBURGER NEON PULSE (until the visitor taps it) */
+@media (max-width:750px){
+.menu-toggle.menu-pulse{animation:menuNeon .8s ease-in-out 3;border-radius:10px}
+.menu-toggle.menu-pulse span{animation:menuNeonBar .8s ease-in-out 3}
+}
+@keyframes menuNeon{
+  0%,100%{box-shadow:0 0 0 rgba(255,210,31,0);background:transparent}
+  50%{box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.85),0 0 44px rgba(255,210,31,.5);background:rgba(255,210,31,.14)}}
+@keyframes menuNeonBar{
+  0%,100%{background:#fff;box-shadow:none}
+  50%{background:#FFD21F;box-shadow:0 0 6px #FFD21F,0 0 12px rgba(255,210,31,.8)}}
 </style>
 </head>
 <body>
@@ -1329,8 +1352,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(document.hidden)return;
     b.classList.remove('neon-pulse');void b.offsetWidth;b.classList.add('neon-pulse');
   }
-  setTimeout(pulse,8000);
-  setInterval(pulse,180000);
+  // Site-wide clock: first pulse 2 min after the visit starts, then every 3 min.
+  // Start time is shared across pages through sessionStorage.
+  var FIRST=120000,EVERY=180000,t0;
+  try{t0=parseInt(sessionStorage.getItem('pf_neon_t0'),10);
+    if(!t0||t0>Date.now()){t0=Date.now();sessionStorage.setItem('pf_neon_t0',String(t0));}
+  }catch(e){t0=Date.now();}
+  function wait(){
+    var el=Date.now()-t0,next=el<FIRST?FIRST-el:EVERY-((el-FIRST)%EVERY);
+    setTimeout(function(){pulse();wait();},next+50);
+  }
+  wait();
+})();
+</script>
+<script id="menu-neon">
+(function(){
+  var btn=document.querySelector('.menu-toggle');
+  if(!btn||!window.matchMedia('(max-width:750px)').matches)return;
+  try{if(sessionStorage.getItem('pf_menu_tapped')==='1')return;}catch(e){}
+  var timer=null,done=false;
+  function stop(){
+    done=true;clearTimeout(timer);btn.classList.remove('menu-pulse');
+    try{sessionStorage.setItem('pf_menu_tapped','1');}catch(e){}
+  }
+  btn.addEventListener('click',stop,{passive:true});
+  btn.addEventListener('touchstart',stop,{passive:true});
+  function pulse(){
+    if(done||document.hidden)return;
+    if(getComputedStyle(btn).display==='none')return;
+    btn.classList.remove('menu-pulse');void btn.offsetWidth;btn.classList.add('menu-pulse');
+  }
+  // Shared site-wide clock (same key as the desktop Let's Talk pulse): first at 4:00, then every 3:00.
+  var FIRST=240000,EVERY=180000,t0;
+  try{t0=parseInt(sessionStorage.getItem('pf_neon_t0'),10);
+    if(!t0||t0>Date.now()){t0=Date.now();sessionStorage.setItem('pf_neon_t0',String(t0));}
+  }catch(e){t0=Date.now();}
+  function wait(){
+    if(done)return;
+    var el=Date.now()-t0,next=el<FIRST?FIRST-el:EVERY-((el-FIRST)%EVERY);
+    timer=setTimeout(function(){pulse();wait();},next+50);
+  }
+  wait();
 })();
 </script>
 </body>
