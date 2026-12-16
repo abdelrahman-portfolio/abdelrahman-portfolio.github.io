@@ -226,23 +226,6 @@ button:focus-visible {
     padding-bottom:5px;
 }
 
-/* LOADING FEEDBACK AFTER TAP */
-.video-frame.is-loading .video-play-button { display:none; }
-.video-frame.is-loading::after {
-    content:"";
-    position:absolute;
-    top:50%;
-    left:50%;
-    width:46px;
-    height:46px;
-    margin:-23px 0 0 -23px;
-    border:3px solid rgba(255,255,255,.28);
-    border-top-color:#FFD21F;
-    border-radius:50%;
-    z-index:4;
-    animation:reelSpin .8s linear infinite;
-}
-@keyframes reelSpin { to { transform:rotate(360deg); } }
 /* REELS GRID */
 .reels-grid {
     display:grid;
@@ -287,10 +270,13 @@ button:focus-visible {
     background:#000000;
     opacity:0;
     cursor:pointer;
-    transition:opacity .25s ease;
+    pointer-events:none;
+    transition:opacity .12s ease;
 }
 .video-frame video.has-frame {
     opacity:1;
+    pointer-events:auto;
+    cursor:auto;
 }
 /* PLAY BUTTON */
 .video-play-button {
@@ -338,6 +324,13 @@ button:focus-visible {
     border-color:var(--yellow);
 }
 .video-play-button[hidden] { display:none; }
+.video-play-button.requested span::before {
+    width:14px;
+    height:20px;
+    border:0;
+    border-inline:5px solid currentColor;
+    margin:0;
+}
 .video-error {
     position:absolute;
     inset:auto 0 0;
@@ -1092,6 +1085,186 @@ const brandIndex = document.getElementById("brandIndex");
 const posterImages = new Map();
 let activeReel = null;
 
+/* Keep background requests separate from the visible players.
+   A completed Blob is handed to a player only when the visitor opens it. */
+const prepared = new Map();
+const downloads = new Map();
+const used = new WeakSet();
+const objectURLs = new Map();
+const connection = navigator.connection;
+const batchSize = 3;
+let queuePosition = 0;
+let batchRunning = false;
+let pageReady = false;
+let pageActive = true;
+
+function needsBandwidth() {
+    const player = activeReel;
+    if (!player || player.paused || player.ended || objectURLs.has(player)) return false;
+    if (player.seeking || player.readyState < 3) return true;
+    const ranges = player.buffered;
+    for (let i = 0; i < ranges.length; i++) {
+        if (ranges.start(i) <= player.currentTime && ranges.end(i) >= player.currentTime) {
+            return ranges.end(i) - player.currentTime < 8 &&
+                   ranges.end(i) < player.duration - 0.25;
+        }
+    }
+    return true;
+}
+
+function canPrepare() {
+    return pageReady && pageActive && !document.hidden && navigator.onLine !== false &&
+        !(connection && (connection.saveData || ["slow-2g", "2g"].includes(connection.effectiveType))) &&
+        !needsBandwidth();
+}
+
+async function prepareReel(player) {
+    if (used.has(player) || prepared.has(player)) return;
+    const controller = new AbortController();
+    downloads.set(player, controller);
+    const timer = setTimeout(() => controller.abort(), 60000);
+    try {
+        const response = await fetch(encodeURI(player.dataset.src), {
+            priority: "low",
+            signal: controller.signal
+        });
+        if (response.status !== 200 || /text\/html/i.test(response.headers.get("Content-Type") || "")) return;
+        const blob = await response.blob();
+        if (blob.size && !controller.signal.aborted && !used.has(player)) {
+            prepared.set(player, blob);
+        }
+    } catch {
+        // A miss is silent. Playback can still stream from the original URL.
+    } finally {
+        clearTimeout(timer);
+        downloads.delete(player);
+    }
+}
+
+function scheduleBatch() {
+    if (batchRunning || !canPrepare() || queuePosition >= reelQueue.length) return;
+    batchRunning = true;
+    const run = async () => {
+        if (!canPrepare()) {
+            batchRunning = false;
+            return;
+        }
+        const batch = reelQueue.slice(queuePosition, queuePosition + batchSize);
+        await Promise.allSettled(batch.map(prepareReel));
+        queuePosition += batch.length;
+        batchRunning = false;
+        scheduleBatch();
+    };
+    if ("requestIdleCallback" in window) {
+        requestIdleCallback(run, {timeout: 700});
+    } else {
+        setTimeout(run, 50);
+    }
+}
+
+function makeActive(player) {
+    if (activeReel && activeReel !== player) activeReel.pause();
+    activeReel = player;
+}
+
+function releaseURL(player) {
+    if (objectURLs.has(player)) {
+        URL.revokeObjectURL(objectURLs.get(player));
+        objectURLs.delete(player);
+    }
+}
+
+function attachPlayer(player, button, retry) {
+    let pending = false;
+    let attempt = 0;
+    const playLabel = button.getAttribute("aria-label");
+
+    function resetCover() {
+        pending = false;
+        button.classList.remove("requested");
+        button.setAttribute("aria-label", playLabel);
+        button.hidden = false;
+        player.classList.remove("has-frame");
+        player.tabIndex = -1;
+        player.setAttribute("aria-hidden", "true");
+    }
+
+    function openPlayer() {
+        if (pending) {
+            ++attempt;
+            player.pause();
+            resetCover();
+            return;
+        }
+        makeActive(player);
+        used.add(player);
+        // A tap always takes precedence over a partial background transfer.
+        downloads.get(player)?.abort();
+        retry.hidden = true;
+        pending = true;
+        button.classList.add("requested");
+        button.setAttribute("aria-label", "Cancel playback");
+        const id = ++attempt;
+
+        if (!player.hasAttribute("src") || player.error) {
+            releaseURL(player);
+            const blob = prepared.get(player);
+            if (blob) {
+                const url = URL.createObjectURL(blob);
+                objectURLs.set(player, url);
+                prepared.delete(player);
+                player.src = url;
+            } else {
+                player.src = encodeURI(player.dataset.src);
+            }
+        }
+
+        // Keep play() in the same tap for mobile browsers.
+        const result = player.play();
+        if (result) result.catch(error => {
+            if (id !== attempt || !pending) return;
+            resetCover();
+            if (error.name !== "AbortError") retry.hidden = false;
+            scheduleBatch();
+        });
+    }
+
+    // Once playback starts, only native controls handle taps, keys and scrubbing.
+    button.addEventListener("click", openPlayer);
+    retry.addEventListener("click", openPlayer);
+    player.addEventListener("play", () => {
+        if (!player.paused) makeActive(player);
+    });
+    player.addEventListener("playing", () => {
+        if (player.paused) return;
+        const moveFocus = document.activeElement === button;
+        pending = false;
+        button.hidden = true;
+        retry.hidden = true;
+        player.removeAttribute("aria-hidden");
+        player.removeAttribute("tabindex");
+        player.classList.add("has-frame");
+        if (moveFocus) player.focus({preventScroll:true});
+        scheduleBatch();
+    });
+    player.addEventListener("pause", () => {
+        if (!player.paused) return;
+        if (pending) resetCover();
+        scheduleBatch();
+    });
+    player.addEventListener("error", () => {
+        if (!used.has(player)) return;
+        resetCover();
+        retry.hidden = false;
+        releaseURL(player);
+        scheduleBatch();
+    });
+    for (const event of ["progress", "seeked", "canplay", "ended"]) {
+        player.addEventListener(event, scheduleBatch);
+    }
+}
+
+
 // Each group of inline images can paint as soon as its bytes arrive.
 function setPosters(posters) {
     for (const [path, url] of Object.entries(posters)) {
@@ -1133,7 +1306,10 @@ brandProjects.forEach((brand, brandIndexNumber) => {
             <div class="video-frame">
                 <img class="reel-poster" width="360" height="640" alt="" decoding="async" loading="eager">
                 <video
+                    controls
                     playsinline
+                    tabindex="-1"
+                    aria-hidden="true"
                     preload="none"
                     data-src="${video.src}"
                     aria-label="${brand.name}: ${video.title}">
@@ -1155,51 +1331,36 @@ brandProjects.forEach((brand, brandIndexNumber) => {
         `;
         const reelVideo = card.querySelector("video");
         const playButton = card.querySelector(".video-play-button");
-        const videoFrame = card.querySelector(".video-frame");
         const errorButton = card.querySelector(".video-error");
         posterImages.set(video.src, card.querySelector(".reel-poster"));
 
-        function showPlayButton() {
-            videoFrame.classList.remove("is-loading");
-            playButton.hidden = false;
-        }
-        // Keep the still in place until the player has a frame to show.
-        reelVideo.addEventListener("playing", () => {
-            videoFrame.classList.remove("is-loading");
-            reelVideo.classList.add("has-frame");
-            playButton.hidden = true;
-        });
-        reelVideo.addEventListener("pause", showPlayButton);
-        reelVideo.addEventListener("ended", showPlayButton);
-        reelVideo.addEventListener("error", () => {
-            showPlayButton();
-            reelVideo.classList.remove("has-frame");
-            errorButton.hidden = false;
-        });
-
-        videoFrame.addEventListener("click", () => {
-            if (!reelVideo.paused && !reelVideo.ended) {
-                reelVideo.pause();
-                return;
-            }
-            if (activeReel && activeReel !== reelVideo) activeReel.pause();
-            activeReel = reelVideo;
-            errorButton.hidden = true;
-            videoFrame.classList.add("is-loading");
-            // Assign the source and play in the same user gesture, also on mobile.
-            if (!reelVideo.hasAttribute("src") || reelVideo.error) {
-                reelVideo.src = encodeURI(reelVideo.dataset.src);
-            }
-            const attempt = reelVideo.play();
-            if (attempt) attempt.catch(() => {
-                if (reelVideo.paused) showPlayButton();
-            });
-        });
+        attachPlayer(reelVideo, playButton, errorButton);
         grid.appendChild(card);
     });
     section.appendChild(grid);
     brandsContainer.appendChild(section);
 });
+const reelQueue = Array.from(brandsContainer.querySelectorAll("video[data-src]"));
+window.addEventListener("load", () => {
+    if (!window.fetch || !window.AbortController || !URL.createObjectURL) return;
+    pageReady = true;
+    scheduleBatch();
+}, {once:true});
+document.addEventListener("visibilitychange", scheduleBatch);
+window.addEventListener("online", scheduleBatch);
+connection?.addEventListener?.("change", scheduleBatch);
+window.addEventListener("pagehide", event => {
+    pageActive = false;
+    if (event.persisted) return;
+    for (const controller of downloads.values()) controller.abort();
+    prepared.clear();
+    for (const player of objectURLs.keys()) releaseURL(player);
+});
+window.addEventListener("pageshow", () => {
+    pageActive = true;
+    scheduleBatch();
+});
+
 // Small inline previews for every reel, including direct links to later brands.
 setPosters({
     "reels/7L2aaa.mp4": "data:image/webp;base64,UklGRvYBAABXRUJQVlA4IOoBAACwDgCdASo2AGAAPwlwrlArpiQirBqtUXAhCWMAzfxRba1xwZQyQ65flQ8d/O0cZam2dFL7gfl0oi/j5AvP7Q8YoDIuPoRGIQnUDVEGEutvHoS1X9JOHR8mBOW1SATMz3Zra4/ctJwQ88ZebJT9t5JpR0E5acWjFaQKrtxrsgAA/vQhBkjlfZGyGHXOf7UMEyh8oTy44yJtglHOlOTMm0apF3vpTV4/cIAgU35SZl/EZxWAAlP3Z2fGPyU3PXMoGeYJMrpXcDRbsin2RWOBoIxRiK6Ym7TYnNHmou9nKDfytGseoAiKeu0blzZtXqRFF6mjnbm5PSG4XOpN0uCkopoOTPEmaDRCHcDgtRTSML+2WQoWebbeJzX6WJhG5jdV9v1pNzChNFFmEfCJmrGQtgSOaM+hJNwFX7cYTYDWYX9FEyQ2xOIZdapxBBbeE1m6yXtiDNPJdw02OZuynhRwOuNO8aldEGrEct8MwZmyonnE5dm9+Xp09GFufVCOo/WAYmsgZH2BuEP8f10WkJmhwxxkvesGbBOrqt9MLmGdMBMdskNFjCaXWDn/jGcYPl01j7re7vVtfxdurkL1F2q6CvoT7yk9M+Naix6CSqKTHQep3Qw3vP/BN0BVH2nHZzKbMn7wC0Ofz8xZAAAA",
@@ -1276,10 +1437,11 @@ if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)retu
 if(!('IntersectionObserver' in window))return;
 document.documentElement.classList.add('js-motion');
 var SEL='main section > *, main [class*="grid"] > *, main [class*="card"], .next-section > *, footer > *';
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'360px 0px'});
 function prep(root){
  var list=(root.matches&&root.matches(SEL)?[root]:[]).concat([].slice.call(root.querySelectorAll?root.querySelectorAll(SEL):[]));
  list.forEach(function(el){
+  if(el.matches('.reel-card, .reels-grid'))return;
   if(el.dataset.rv||el.closest('header,nav,.mobile-menu-backdrop,.lightbox,.video-modal,[role="dialog"]'))return;
   if(el.querySelector('.rv')&&!el.matches('[class*="card"]'))return;
   el.dataset.rv='1';el.classList.add('rv');
