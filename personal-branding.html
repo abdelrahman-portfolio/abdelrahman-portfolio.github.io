@@ -1,2217 +1,449 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q7FCBQ5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Personal Branding | Abdelrahman Ahmed</title>
-<meta name="description" content="Personal branding work by Abdelrahman Ahmed: creative content built around a personal story.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="My Personal Branding | Abdelrahman Ahmed">
-<meta property="og:description" content="Personal branding work by Abdelrahman Ahmed: creative content built around a personal story.">
-<meta property="og:image" content="https://abdelrahman-portfolio.github.io/pic/WEB.jpeg">
-<meta property="og:url" content="https://abdelrahman-portfolio.github.io/personal-branding.html">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/jpeg" href="pic/WEBLOGO.jpeg">
-
-
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portfolio-pages.css">
-
-<style>
-:root {
-    --yellow:#FFD21F;
-    --bg:#080808;
-    --surface:#141414;
-    --line:#292929;
-    --white:#FFFFFF;
-    --muted:#A5A5A5;
-}
-
-html {
-    scroll-behavior:smooth;
-    scroll-padding-top:110px;
-}
-
-body {
-    background:var(--bg);
-    color:var(--white);
-    font-family:'Manrope',sans-serif;
-    overflow-x:hidden;
-}
-
-/* HEADER */
-
-header {
-    height:90px;
-    min-height:90px;
-    padding:0 7%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:24px;
-    position:sticky;
-    top:0;
-    z-index:100;
-    background:rgba(8,8,8,.96);
-    border-bottom:1px solid var(--line);
-    backdrop-filter:blur(14px);
-}
-
-.logo {
-    width:85px;
-    height:65px;
-    display:flex;
-    align-items:center;
-    flex-shrink:0;
-}
-
-.logo img {
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:contain;
-}
-
-header nav {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:30px;
-}
-
-header nav a {
-    color:#AAAAAA;
-    font-size:13px;
-    font-weight:600;
-    transition:color .25s ease;
-}
-
-header nav a:hover,
-header nav a.active {
-    color:var(--yellow);
-}
-
-.contact-link {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-    color:var(--yellow);
-    border:1px solid var(--yellow);
-    padding:14px 20px;
-    font-size:12px;
-    font-weight:800;
-    transition:background .25s ease,color .25s ease;
-}
-
-.contact-link:hover {
-    background:var(--yellow);
-    color:var(--bg);
-}
-
-/* MOBILE MENU */
-
-.menu-toggle {
-    display:none;
-    width:38px;
-    height:38px;
-    padding:8px;
-    border:0;
-    background:transparent;
-    color:var(--white);
-    cursor:pointer;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    gap:5px;
-}
-
-.menu-toggle span {
-    display:block;
-    width:21px;
-    height:2px;
-    border-radius:2px;
-    background:var(--white);
-    transition:transform .25s ease,opacity .25s ease;
-}
-
-.menu-toggle[aria-expanded="true"] span:nth-child(1) {
-    transform:translateY(7px) rotate(45deg);
-}
-
-.menu-toggle[aria-expanded="true"] span:nth-child(2) {
-    opacity:0;
-}
-
-.menu-toggle[aria-expanded="true"] span:nth-child(3) {
-    transform:translateY(-7px) rotate(-45deg);
-}
-
-.mobile-intro,
-.role-cards,
-.mobile-contact-bar {
-    display:none;
-}
-
-a:focus-visible,
-button:focus-visible {
-    outline:2px solid var(--yellow);
-    outline-offset:4px;
-}
-
-/* HERO */
-
-.page-hero {
-    display:grid;
-    grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);
-    align-items:center;
-    gap:35px;
-    max-width:1600px;
-    min-height:690px;
-    margin:0 auto;
-    padding:80px 8% 65px;
-}
-
-.hero-copy {
-    min-width:0;
-    position:relative;
-    z-index:2;
-}
-
-.hero-visual {
-    min-width:0;
-    min-height:540px;
-    display:flex;
-    align-items:flex-end;
-    justify-content:center;
-    position:relative;
-}
-
-.hero-visual img {
-    display:block;
-    width:100%;
-    max-width:570px;
-    max-height:660px;
-    height:auto;
-    object-fit:contain;
-    object-position:center bottom;
-    filter:drop-shadow(0 18px 38px rgba(255,190,35,.12));
-}
-
-.page-hero .eyebrow {
-    color:var(--yellow);
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:2px;
-    margin-bottom:22px;
-}
-
-.page-hero h1 {
-    color:var(--white);
-    font-size:clamp(54px,6.7vw,88px);
-    font-weight:800;
-    line-height:.99;
-    letter-spacing:-4px;
-    margin:25px 0 30px;
-}
-
-.page-hero h1 .title-line {
-    display:block;
-    color:var(--white);
-}
-
-.page-hero h1 .title-line.accent {
-    color:var(--yellow);
-}
-
-.page-hero p {
-    max-width:850px;
-    color:var(--muted);
-    font-size:15px;
-    font-weight:400;
-    line-height:1.9;
-    margin-top:20px;
-}
-
-.page-hero .role-description {
-    margin-top:14px;
-    color:#999999;
-}
-
-/* ROLE CARDS */
-
-.role-cards {
-    display:none;
-}
-
-.role-card {
-    display:flex;
-    align-items:flex-start;
-    gap:12px;
-    padding:13px 14px;
-    background:#111111;
-    border:1px solid #262626;
-    border-radius:10px;
-}
-
-.role-card-number {
-    flex:0 0 27px;
-    color:var(--yellow);
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1px;
-    padding-top:2px;
-}
-
-.role-card h3 {
-    color:var(--white);
-    font-size:12px;
-    line-height:1.4;
-    font-weight:800;
-    margin:0 0 4px;
-}
-
-.role-card p {
-    color:var(--muted);
-    font-size:10px;
-    line-height:1.65;
-    margin:0;
-}
-
-/* VIDEO SECTION */
-
-.video-section {
-    padding:65px 8% 110px;
-}
-
-.video-section-inner {
-    max-width:1450px;
-    margin:0 auto;
-}
-
-.media-group {
-    margin-bottom:75px;
-}
-
-.media-group:last-child {
-    margin-bottom:0;
-}
-
-.group-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:20px;
-    border-bottom:1px solid var(--line);
-    padding-bottom:18px;
-    margin-bottom:25px;
-}
-
-.group-heading h3 {
-    color:var(--white);
-    font-size:22px;
-    font-weight:800;
-}
-
-.group-heading h3 span {
-    color:var(--yellow);
-}
-
-.group-heading small {
-    color:#888888;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.5px;
-    white-space:nowrap;
-}
-
-/* LONG VIDEOS */
-
-.long-grid {
-    display:flex;
-    flex-direction:column;
-    gap:25px;
-}
-
-/* VIDEO CARDS */
-
-.video-card {
-    min-width:0;
-    background:var(--surface);
-    border:1px solid var(--line);
-    overflow:hidden;
-    transition:transform .3s ease,border-color .3s ease;
-}
-
-.video-card:hover {
-    transform:translateY(-5px);
-    border-color:var(--yellow);
-}
-
-.video-frame {
-    position:relative;
-    width:100%;
-    aspect-ratio:9 / 16;
-    overflow:hidden;
-    background:#101010;
-}
-
-.video-preview {
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    background:var(--bg);
-}
-
-.video-trigger {
-    position:absolute;
-    inset:0;
-    z-index:2;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:100%;
-    height:100%;
-    padding:0;
-    border:0;
-    cursor:pointer;
-    background:transparent;
-    overflow:hidden;
-}
-
-.video-trigger[hidden] {
-    display:none !important;
-}
-
-.video-trigger:disabled {
-    cursor:wait;
-    opacity:.7;
-}
-
-.video-card.video-missing .video-trigger {
-    display:none;
-}
-
-.video-overlay {
-    position:absolute;
-    inset:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:rgba(0,0,0,.13);
-    transition:background .3s ease;
-}
-
-.video-trigger:hover .video-overlay {
-    background:rgba(0,0,0,.35);
-}
-
-.play-icon {
-    width:58px;
-    height:58px;
-    display:grid;
-    place-items:center;
-    border:1px solid rgba(255,255,255,.8);
-    border-radius:50%;
-    background:rgba(0,0,0,.3);
-    color:var(--white);
-    font-size:21px;
-    padding-left:4px;
-    transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;
-}
-
-.video-trigger:hover .play-icon {
-    background:var(--yellow);
-    color:var(--bg);
-    border-color:var(--yellow);
-    transform:scale(1.1);
-}
-
-.video-duration-label {
-    position:absolute;
-    left:14px;
-    bottom:14px;
-    background:rgba(0,0,0,.75);
-    color:var(--white);
-    padding:7px 10px;
-    font-size:9px;
-    font-weight:800;
-    letter-spacing:1px;
-}
-
-.video-status {
-    display:none;
-    position:absolute;
-    z-index:3;
-    inset:0;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:20px;
-    background:#151515;
-    color:var(--yellow);
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1px;
-}
-
-.video-card.video-missing .video-status {
-    display:flex;
-}
-
-/* VIDEO INFORMATION */
-
-.video-info {
-    padding:20px 19px 22px;
-}
-
-.video-info h3 {
-    color:var(--white);
-    font-size:17px;
-    font-weight:800;
-    line-height:1.4;
-    margin-bottom:0;
-}
-
-/* LONG VIDEO CARD */
-
-.long-grid .video-card {
-    display:grid;
-    grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);
-    align-items:center;
-}
-
-.long-grid .video-frame {
-    aspect-ratio:16 / 9;
-}
-
-.long-grid .video-preview {
-    object-fit:contain;
-}
-
-.long-grid .video-info {
-    padding:35px;
-}
-
-.long-grid .video-info h3 {
-    font-size:23px;
-    line-height:1.4;
-}
-
-/* VIDEO MODAL */
-
-.video-modal {
-    position:fixed;
-    inset:0;
-    z-index:1000;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:60px 25px;
-    background:rgba(0,0,0,.97);
-}
-
-.video-modal.open {
-    display:flex;
-}
-
-.video-modal-content {
-    width:100%;
-    max-width:1100px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:17px;
-}
-
-.video-modal-player {
-    display:block;
-    width:min(88vw,1000px);
-    max-height:76vh;
-    background:#000;
-    object-fit:contain;
-    outline:none;
-}
-
-.video-modal-caption {
-    text-align:center;
-}
-
-.video-modal-caption h3 {
-    color:var(--white);
-    font-size:20px;
-    font-weight:800;
-}
-
-.video-modal-close {
-    position:absolute;
-    top:22px;
-    right:28px;
-    width:46px;
-    height:46px;
-    border:1px solid #444444;
-    border-radius:50%;
-    background:var(--surface);
-    color:var(--white);
-    font-size:26px;
-    cursor:pointer;
-    transition:background .25s ease,border-color .25s ease,color .25s ease;
-}
-
-.video-modal-close:hover {
-    background:var(--yellow);
-    border-color:var(--yellow);
-    color:var(--bg);
-}
-
-/* CTA + FOOTER */
-
-.next-section h2 {
-    font-family:'Manrope',sans-serif;
-    font-weight:800;
-    letter-spacing:-2px;
-}
-
-.next-section p {
-    line-height:1.8;
-}
-
-.next-section a {
-    transition:transform .25s ease,background .25s ease,color .25s ease;
-}
-
-.next-section a:hover {
-    transform:translateY(-3px);
-    background:var(--white);
-    color:var(--bg);
-}
-
-footer {
-    align-items:center;
-    gap:18px;
-    color:#888888;
-    font-family:'Manrope',sans-serif;
-    font-size:11px;
-    line-height:1.6;
-}
-
-footer strong {
-    color:var(--white);
-    font-size:12px;
-    font-weight:800;
-    letter-spacing:.5px;
-}
-
-/* TABLET */
-
-@media(max-width:1000px) {
-
-    header nav {
-        gap:20px;
-    }
-
-    .page-hero {
-        grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
-        gap:15px;
-        padding-left:6%;
-        padding-right:6%;
-    }
-
-    .hero-visual {
-        min-height:470px;
-    }
-
-    .hero-visual img {
-        max-height:560px;
-    }
-
-    .page-hero h1 {
-        font-size:clamp(50px,7vw,74px);
-        letter-spacing:-3px;
-    }
-}
-
-/* MOBILE LAYOUT */
-
-@media(max-width:750px) {
-
-    body {
-        padding-bottom:100px;
-    }
-
-    header {
-        height:60px;
-        min-height:60px;
-        flex-wrap:nowrap;
-        gap:12px;
-        padding:7px 6%;
-        overflow:visible;
-    }
-
-    .logo {
-        width:54px;
-        height:44px;
-    }
-
-    .menu-toggle {
-        display:flex;
-        margin-left:auto;
-        width:36px;
-        height:36px;
-    }
-
-    header .contact-link {
-        display:none;
-    }
-
-    header nav {
-        display:none;
-        position:absolute;
-        top:calc(100% + 8px);
-        left:6%;
-        right:6%;
-        width:auto;
-        order:initial;
-        flex-direction:column;
-        align-items:stretch;
-        justify-content:flex-start;
-        gap:0;
-        padding:9px;
-        background:#121212;
-        border:1px solid #303030;
-        border-radius:12px;
-        box-shadow:0 16px 35px rgba(0,0,0,.45);
-    }
-
-    header nav.open {
-        display:flex;
-    }
-
-    header nav a {
-        display:block;
-        padding:13px 12px;
-        border-bottom:1px solid #242424;
-        font-size:12px;
-    }
-
-    header nav a:last-child {
-        border-bottom:0;
-    }
-
-    /* HERO */
-
-    .page-hero {
-        display:flex;
-        flex-direction:column;
-        align-items:stretch;
-        gap:0;
-        min-height:0;
-        padding:0 6% 24px;
-    }
-
-    .hero-visual {
-        order:0;
-        position:relative;
-        width:calc(100% + 12vw);
-        height:clamp(180px,48vw,210px);
-        min-height:0;
-        margin:0 -6vw 9px;
-        overflow:hidden;
-        background:
-            radial-gradient(ellipse at 50% 40%,#29200c 0%,#080808 75%);
-    }
-
-    .hero-visual img {
-        display:block;
-        width:100%;
-        height:100%;
-        max-width:none;
-        max-height:none;
-        object-fit:cover;
-        object-position:center top;
-        margin:0;
-    }
-
-    .hero-visual::after {
-        content:"";
-        position:absolute;
-        inset:45% 0 0;
-        pointer-events:none;
-        background:linear-gradient(
-            to bottom,
-            rgba(8,8,8,0),
-            rgba(8,8,8,.25) 45%,
-            #080808 100%
-        );
-    }
-
-    .hero-copy {
-        order:1;
-        width:100%;
-    }
-
-    .page-hero .eyebrow {
-        font-size:9px;
-        letter-spacing:1.8px;
-        margin-bottom:8px;
-    }
-
-    .page-hero h1 {
-        font-size:clamp(36px,10.5vw,44px);
-        line-height:.98;
-        letter-spacing:-1.8px;
-        margin:7px 0 10px;
-    }
-
-    .page-hero .desktop-intro,
-    .page-hero .role-description {
-        display:none;
-    }
-
-    .page-hero .mobile-intro {
-        display:block;
-        max-width:370px;
-        color:#A5A5A5;
-        font-size:11px;
-        line-height:1.65;
-        margin:0;
-    }
-
-    /* ROLE CARDS */
-
-    .role-cards {
-        display:grid;
-        grid-template-columns:1fr;
-        gap:10px;
-        margin-top:14px;
-    }
-
-    .role-card {
-        border-radius:12px;
-        padding:13px;
-        background:linear-gradient(145deg,#121212,#0d0d0d);
-        border:1px solid rgba(255,255,255,.09);
-    }
-
-    .role-card-number {
-        font-size:11px;
-    }
-
-    .role-card h3 {
-        font-size:12px;
-    }
-
-    .role-card p {
-        font-size:10px;
-        line-height:1.6;
-    }
-
-    /* VIDEO SECTION */
-
-    .video-section {
-        padding:28px 6% 50px;
-    }
-
-    .group-heading {
-        padding-bottom:13px;
-        margin-bottom:18px;
-    }
-
-    .group-heading h3 {
-        font-size:20px;
-    }
-
-    .group-heading small {
-        font-size:8px;
-    }
-
-    /* LONG-FORM VIDEOS */
-
-    .long-grid {
-        gap:15px;
-    }
-
-    .long-grid .video-card {
-        grid-template-columns:1fr;
-        border-radius:12px;
-    }
-
-    .long-grid .video-frame {
-        aspect-ratio:16 / 9;
-    }
-
-    .long-grid .video-info {
-        padding:18px;
-    }
-
-    .long-grid .video-info h3 {
-        font-size:16px;
-    }
-
-    .next-section {
-        display:block;
-    }
-
-    footer {
-        flex-direction:column;
-        align-items:flex-start;
-        gap:12px;
-        padding-bottom:25px;
-    }
-
-    /* FIXED CONTACT BUTTON */
-
-    .mobile-contact-bar {
-        display:flex;
-        position:fixed;
-        left:0;
-        right:0;
-        bottom:0;
-        z-index:950;
-        padding:8px 6% calc(8px + env(safe-area-inset-bottom));
-        background:rgba(8,8,8,.97);
-        border-top:1px solid #242424;
-        backdrop-filter:blur(14px);
-    }
-
-    .mobile-contact-bar a {
-        display:flex;
-        width:100%;
-        min-height:44px;
-        align-items:center;
-        justify-content:center;
-        background:var(--yellow);
-        color:#080808;
-        font-size:12px;
-        font-weight:800;
-        letter-spacing:.3px;
-        text-decoration:none;
-        border-radius:5px;
-    }
-}
-
-/* SMALL PHONES */
-
-@media(max-width:380px) {
-
-    .hero-visual {
-        height:180px;
-    }
-
-    .page-hero h1 {
-        font-size:36px;
-    }
-
-}
-
-/* ===== POLISH: LIGHTER DESKTOP DESCRIPTION + REFINED MOBILE ===== */
-
-.page-hero .desktop-intro,
-.page-hero .role-description {
-    color:#C2C2C2;
-}
-
-@media(max-width:750px) {
-
-    header {
-        height:64px;
-        min-height:64px;
-        padding:8px 6%;
-    }
-
-    .page-hero {
-        padding:0 6% 30px;
-    }
-
-    .hero-visual {
-        height:clamp(300px,88vw,370px);
-        margin:0 -6vw 0;
-    }
-
-    .hero-visual img {
-        object-position:center 0%;
-    }
-
-    .hero-visual::after {
-        inset:35% 0 0;
-        background:linear-gradient(to bottom,rgba(8,8,8,0),rgba(8,8,8,.55) 55%,#080808 100%);
-    }
-
-    .page-hero .eyebrow {
-        font-size:10px;
-        letter-spacing:2px;
-        margin:-6px 0 10px;
-        position:relative;
-        z-index:2;
-    }
-
-    .page-hero h1 {
-        font-size:clamp(42px,12.5vw,52px);
-        line-height:.97;
-        letter-spacing:-2px;
-        margin:6px 0 14px;
-    }
-
-    .page-hero .mobile-intro {
-        font-size:14px;
-        line-height:1.7;
-        color:#C2C2C2;
-        max-width:none;
-    }
-
-    .role-cards {
-        gap:10px;
-        margin-top:22px;
-    }
-
-    .role-card {
-        padding:15px 16px;
-        border-radius:14px;
-        background:rgba(255,255,255,.035);
-        border:1px solid rgba(255,255,255,.08);
-        gap:14px;
-    }
-
-    .role-card-number {
-        font-size:13px;
-        color:var(--yellow);
-    }
-
-    .role-card h3 {
-        font-size:15px;
-        margin-bottom:3px;
-    }
-
-    .role-card p {
-        font-size:12.5px;
-        line-height:1.55;
-        color:#A8A8A8;
-    }
-
-    .video-section {
-        padding:34px 6% 60px;
-    }
-
-    .group-heading h3 {
-        font-size:22px;
-    }
-
-    .group-heading small {
-        font-size:10px;
-    }
-
-    .long-grid .video-card {
-        border-radius:14px;
-    }
-
-    .long-grid .video-info h3 {
-        font-size:17px;
-    }
-
-    footer {
-        padding-bottom:40px;
-    }
-
-    .mobile-contact-bar {
-        padding:10px 6% calc(10px + env(safe-area-inset-bottom));
-        background:linear-gradient(to top,#080808 70%,rgba(8,8,8,.85));
-        border-top:0;
-    }
-
-    .mobile-contact-bar a {
-        min-height:50px;
-        font-size:14px;
-        border-radius:12px;
-        box-shadow:0 8px 24px rgba(255,210,31,.22);
-    }
-}
-
-@media(max-width:380px) {
-    .hero-visual { height:300px; }
-    .page-hero h1 { font-size:40px; }
-    .page-hero .mobile-intro { font-size:13px; }
-}
-
-/* ===== VIDEO GROUPS: CAROUSEL ON MOBILE, GRID ON DESKTOP ===== */
-
-.media-group {
-    margin-bottom:75px;
-}
-
-.carousel-grid {
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:25px;
-}
-
-.carousel-grid .video-card {
-    box-sizing:border-box;
-    flex:0 0 calc((100% - 75px) / 4 - 1px);
-    max-width:calc((100% - 75px) / 4 - 1px);
-}
-
-.carousel-hint {
-    display:none;
-    color:#888888;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.5px;
-    margin:-8px 0 14px;
-}
-
-@media(max-width:1000px) {
-
-    .carousel-grid {
-        gap:15px;
-    }
-
-    .carousel-grid .video-card {
-        flex-basis:calc((100% - 30px) / 3 - 1px);
-        max-width:calc((100% - 30px) / 3 - 1px);
-    }
-}
-
-@media(max-width:750px) {
-
-    .media-group {
-        margin-bottom:44px;
-    }
-
-    .carousel-grid {
-        flex-wrap:nowrap;
-        justify-content:flex-start;
-        gap:14px;
-        overflow-x:auto;
-        overflow-y:hidden;
-        scroll-snap-type:x mandatory;
-        -webkit-overflow-scrolling:touch;
-        scrollbar-width:none;
-        margin:0 -6vw;
-        padding:0 6vw 6px;
-        scroll-padding:0 6vw;
-    }
-
-    .carousel-grid::-webkit-scrollbar {
-        display:none;
-    }
-
-    .carousel-grid .video-card {
-        flex:0 0 72%;
-        max-width:72%;
-        scroll-snap-align:start;
-        border-radius:14px;
-    }
-
-    .carousel-grid .video-card:hover {
-        transform:none;
-    }
-
-    .carousel-hint {
-        display:block;
-    }
-
-    .carousel-grid .video-info {
-        padding:15px 15px 18px;
-    }
-
-    .carousel-grid .video-info h3 {
-        font-size:15px;
-    }
-}
-
-
-/* ===== UNIFIED HEADER + TYPOGRAPHY (matches index.html) ===== */
-body, button, input, textarea, select { font-family: 'Manrope', sans-serif; }
-h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; font-weight: 700; }
-.page-hero h1, .hero h1 {
-  font-size: clamp(58px, 7vw, 95px);
-  line-height: 1.05;
-  letter-spacing: -5px;
-  font-weight: 700;
-}
-header {
-  height: auto;
-  min-height: 90px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0;
-  border-bottom: 1px solid #292929;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,8,8,.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-header .logo { width: 85px; height: 65px; display: flex; align-items: center; flex-shrink: 0; }
-header .logo img { width: 100%; height: 100%; object-fit: contain; }
-header nav { display: flex; gap: 30px; }
-header nav a { color: #aaa; font-size: 13px; font-weight: 400; transition: .3s; }
-header nav a:hover, header nav a.active { color: #FFD21F; }
-header .menu-toggle { display: none; }
-header .contact-link {
-  color: #FFD21F !important;
-  border: 1px solid #FFD21F;
-  padding: 14px 20px;
-  font-size: 12px;
-  font-weight: 800;
-  transition: .3s;
-}
-header .contact-link:hover { background: #FFD21F; color: #080808 !important; }
-@media (max-width: 750px) {
-  .page-hero h1, .hero h1 { font-size: clamp(42px, 12vw, 54px); letter-spacing: -2px; }
-  header {
-    height: 68px;
-    min-height: 68px;
-    padding: 8px 5%;
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    overflow: visible;
-  }
-  header .logo { width: 48px; height: 45px; flex-shrink: 0; }
-  header .contact-link { display: none; }
-  header .menu-toggle {
-    display: flex; width: 40px; height: 40px; margin-left: auto; padding: 8px;
-    border: 0; background: transparent; cursor: pointer;
-    align-items: center; justify-content: center; flex-direction: column; gap: 5px; flex-shrink: 0;
-  }
-  header .menu-toggle span { display: block; width: 22px; height: 2px; border-radius: 2px; background: #fff; transition: transform .25s ease, opacity .25s ease; }
-  header .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  header .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  header .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  header nav {
-    display: none; position: absolute; top: calc(100% + 8px); left: 5%; right: 5%; width: auto;
-    margin: 0; padding: 8px; flex-direction: column; align-items: stretch; justify-content: flex-start;
-    gap: 0; overflow: visible; white-space: normal; background: #121212; border: 1px solid #303030;
-    border-radius: 15px; box-shadow: 0 16px 35px rgba(0,0,0,.48); z-index: 130;
-  }
-  header nav.open { display: flex; }
-  header nav a {
-    display: block; width: 100%; flex: none; padding: 14px; border: 0; border-bottom: 1px solid #292929;
-    border-radius: 0; background: transparent; color: #b8b8b8; font-size: 13px; font-weight: 600; white-space: normal;
-  }
-  header nav a:last-child { border-bottom: 0; }
-  header nav a.active { color: #FFD21F; background: rgba(255,210,31,.07); border-radius: 8px; }
-  header nav a:hover { color: #FFD21F; }
-}
-
-header nav a.nav-contact{display:none}
-@media(max-width:750px){header nav a.nav-contact{display:block}}
-
-.next-section h2.quote{font-size:clamp(26px,3.4vw,44px);line-height:1.3;letter-spacing:-1px;max-width:900px;margin:0}
-.next-section h2.quote{font-size:clamp(40px,6vw,72px);letter-spacing:-2px;line-height:1.1;max-width:none}
-.next-section h2.quote + p{margin-top:20px;font-size:17px;max-width:620px}
-.next-section p + a{margin-top:32px}
-@media(max-width:750px){.next-section h2.quote{font-size:clamp(32px,9vw,42px)}}
-@media(max-width:750px){.next-section h2.quote{font-size:28px}}
-
-@media(max-width:750px){
-  .next-section{background:#080808 !important;color:#fff !important;text-align:center !important;padding:70px 6% !important;border-top:1px solid #242424}
-  .next-section h2.quote{color:#fff !important;font-size:clamp(32px,9vw,42px);line-height:1.12;letter-spacing:-1px;margin:0 auto}
-  .next-section h2.quote + p{color:#aaa !important;font-size:16px;line-height:1.7;max-width:none;margin:20px auto 0}
-  .next-section h2.quote br{display:none}
-  footer{align-items:center !important;text-align:center;border-top:1px solid #242424}
-  .next-section a{display:flex !important;align-items:center;justify-content:center;width:100%;max-width:290px;margin:32px auto 0 !important;padding:16px 24px;background:#FFD21F !important;color:#080808 !important;font-size:12px;font-weight:900;border-radius:10px}
-}
-</style>
-<style id="motion-css">
-@media (prefers-reduced-motion:no-preference){
-html.js-motion .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--rv-d,0ms);will-change:opacity,transform}
-html.js-motion .rv.rv-in{opacity:1;transform:none;will-change:auto}
-body{animation:pgIn .45s ease both}
-@keyframes pgIn{from{opacity:0}to{opacity:1}}
-:where(a[class*="cta"],.contact-link,.next-section a,button){transition:transform .25s ease,background .25s ease,color .25s ease}
-:where(.contact-link,.next-section a,a[class*="cta"]):hover{transform:translateY(-3px)}
-}
-/* NEON: HOVER (LAPTOP) AND TAP (MOBILE) */
-@keyframes talkNeon{
-  0%,100%{box-shadow:0 0 0 rgba(255,210,31,0)}
-  50%{box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.85),0 0 44px rgba(255,210,31,.5)}}
-@media (prefers-reduced-motion:no-preference) and (min-width:751px) and (hover:hover){
-  .contact-link.neon-pulse,.contact-btn.neon-pulse{animation:talkNeon .8s ease-in-out 3}
-}
-@media (hover:hover){
-  header nav a:hover,.nav-links a:hover{color:#FFD21F;text-shadow:0 0 6px #FFD21F,0 0 16px rgba(255,210,31,.75),0 0 30px rgba(255,210,31,.4)}
-  .contact-link:hover,.contact-btn:hover,.primary-btn:hover,.text-btn:hover,.next-section a:hover,a[class*="cta"]:hover,.hero-action:hover,.contact-email a:hover,.phone-options a:hover,.brand-index a:hover{
-    box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.7),0 0 44px rgba(255,210,31,.4);border-color:#FFD21F}
-  .campaign-card:hover,.reel-card:hover,.video-card:hover,.gallery-item:hover,.project:hover,.industry-card:hover{
-    border-color:#FFD21F;box-shadow:0 0 0 1px rgba(255,210,31,.55),0 0 18px rgba(255,210,31,.55),0 0 46px rgba(255,210,31,.3)}
-  .social-icon:hover,.role-list span:hover{border-color:#FFD21F;color:#FFD21F;box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.6)}
-  .logo-wrap:hover img,.logo:hover img{filter:drop-shadow(0 0 6px #FFD21F) drop-shadow(0 0 14px rgba(255,210,31,.7))}
-}
-@media (hover:none){
-  .contact-link:active,.primary-btn:active,.text-btn:active,.next-section a:active,a[class*="cta"]:active,.hero-action:active{
-    box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.7),0 0 44px rgba(255,210,31,.4);border-color:#FFD21F}
-  .campaign-card:active,.reel-card:active,.video-card:active,.gallery-item:active,.project:active{
-    border-color:#FFD21F;box-shadow:0 0 0 1px rgba(255,210,31,.55),0 0 18px rgba(255,210,31,.55),0 0 40px rgba(255,210,31,.3)}
-}
-
-/* NEON FOR CLICKABLE ELEMENTS (laptop hover + mobile tap/resting glow) */
-:root{--neon:#FFD21F;--neon-glow:0 0 6px #FFD21F,0 0 16px rgba(255,210,31,.75),0 0 34px rgba(255,210,31,.45),inset 0 0 10px rgba(255,210,31,.14)}
-a.project,a.campaign-card,.primary-btn,.text-btn,.contact-link,.hero-action,.next-section a,a[class*="cta"],.contact-email a,.phone-options a,.brand-index a,.social-icon,.reel-card,.video-card,.gallery-item,.video-trigger{transition:border-color .25s,box-shadow .25s,transform .25s,color .25s}
-@media (hover:hover){
-  a.project:hover,a.campaign-card:hover,.primary-btn:hover,.text-btn:hover,.contact-link:hover,.hero-action:hover,.next-section a:hover,a[class*="cta"]:hover,.contact-email a:hover,.phone-options a:hover,.brand-index a:hover,.social-icon:hover,.reel-card:hover,.video-card:hover,.gallery-item:hover,.video-trigger:hover{border-color:var(--neon) !important;box-shadow:var(--neon-glow) !important}
-  header nav a:hover,.nav-links a:hover{color:var(--neon);text-shadow:0 0 6px var(--neon),0 0 16px rgba(255,210,31,.75),0 0 30px rgba(255,210,31,.4)}
-}
-@media (hover:none){
-  a.project:active,a.campaign-card:active,.primary-btn:active,.text-btn:active,.contact-link:active,.hero-action:active,.next-section a:active,a[class*="cta"]:active,.contact-email a:active,.phone-options a:active,.brand-index a:active,.social-icon:active,.reel-card:active,.video-card:active,.gallery-item:active,.video-trigger:active{border-color:var(--neon) !important;box-shadow:var(--neon-glow),0 0 50px rgba(255,210,31,.35) !important}
-}
-
-/* MOBILE: HAMBURGER NEON PULSE (until the visitor taps it) */
-@media (max-width:750px){
-.menu-toggle.menu-pulse{animation:menuNeon .8s ease-in-out 3;border-radius:10px}
-.menu-toggle.menu-pulse span{animation:menuNeonBar .8s ease-in-out 3}
-}
-@keyframes menuNeon{
-  0%,100%{box-shadow:0 0 0 rgba(255,210,31,0);background:transparent}
-  50%{box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.85),0 0 44px rgba(255,210,31,.5);background:rgba(255,210,31,.14)}}
-@keyframes menuNeonBar{
-  0%,100%{background:#fff;box-shadow:none}
-  50%{background:#FFD21F;box-shadow:0 0 6px #FFD21F,0 0 12px rgba(255,210,31,.8)}}
-</style>
-</head>
-
-<body>
-
-<!-- HEADER -->
-
-<header>
-
-  <a href="index.html" class="logo">
-    <img src="pic/af.png" alt="AF Logo" decoding="async">
-  </a>
-
-  <button
-    class="menu-toggle"
-    id="menuToggle"
-    type="button"
-    aria-label="Open navigation menu"
-    aria-controls="mobileNav"
-    aria-expanded="false">
-
-    <span></span>
-    <span></span>
-    <span></span>
-
-  </button>
-
-  <nav id="mobileNav">
-
-    <a href="index.html">Home</a>
-    <a href="posts.html">Posts</a>
-    <a href="videos.html">Reels</a>
-    <a href="campaigns.html">Campaigns</a>
-    <a href="personal-branding.html" class="active" aria-current="page">My Personal Branding</a>
-    <a href="index.html#contact" class="nav-contact">Contact Me</a>
-
-  </nav>
-
-  <a href="index.html#contact" class="contact-link">
-    LET'S TALK
-  </a>
-
-</header>
-
-<main>
-
-<!-- HERO -->
-
-<section class="page-hero">
-
-    <div class="hero-copy">
-
-        <h1 class="personal-hero-title">
-            <span class="title-line">I Go</span>
-            <span class="title-line">I Discover</span>
-            <span class="title-line accent">I Tell</span>
-        </h1>
-
-        <p class="desktop-intro">
-            I create travel, history, and storytelling content that brings
-            places and past events to life. Combining real-world experiences,
-            research, and AI-powered cinematic visuals, I turn stories into
-            engaging content that connects with audiences.
-        </p>
-
-        <p class="mobile-intro">
-            I turn travel, history, and real-world experiences into engaging
-            stories through research, creative ideas, and cinematic content.
-        </p>
-
-        <p class="role-description">
-            My role goes beyond creating the videos. I research each topic,
-            develop the original idea, write the scripts, plan and film the
-            content on camera, and handle the editing to bring each story
-            to life in the best possible way.
-        </p>
-
-        <div class="role-cards">
-
-            <article class="role-card">
-                <span class="role-card-number">01</span>
-                <div>
-                    <h3>Research & Ideas</h3>
-                    <p>I research each topic and develop the original concept.</p>
-                </div>
-            </article>
-
-            <article class="role-card">
-                <span class="role-card-number">02</span>
-                <div>
-                    <h3>Scriptwriting & Direction</h3>
-                    <p>I turn research into engaging scripts and clear storylines.</p>
-                </div>
-            </article>
-
-            <article class="role-card">
-                <span class="role-card-number">03</span>
-                <div>
-                    <h3>Filming & Editing</h3>
-                    <p>I plan, film on camera, and edit each story from start to finish.</p>
-                </div>
-            </article>
-
-        </div>
-
-    </div>
-
-    <div class="hero-visual">
-        <img
-            src="pic/explorer.png"
-            alt="Abdelrahman Ahmed illustrated as an explorer"
-            loading="eager">
-    </div>
-
-</section>
-
-<!-- VIDEOS -->
-
-<section class="video-section">
-
-    <div class="video-section-inner">
-
-        <!-- TRAVEL VIDEOS -->
-
-        <div class="media-group" id="travelGroup">
-
-            <div class="group-heading">
-                <h3><span>01 /</span> Travel Videos</h3>
-                <small id="travelCount">00 VIDEOS</small>
+  <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q7FCBQ5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Personal Branding | Abdelrahman Ahmed</title>
+    <meta
+      name="description"
+      content="Personal branding work by Abdelrahman Ahmed: creative content built around a personal story."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="My Personal Branding | Abdelrahman Ahmed" />
+    <meta
+      property="og:description"
+      content="Personal branding work by Abdelrahman Ahmed: creative content built around a personal story."
+    />
+    <meta property="og:image" content="https://abdelrahman-portfolio.github.io/pic/WEB.jpeg" />
+    <meta property="og:url" content="https://abdelrahman-portfolio.github.io/personal-branding.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" type="image/webp" href="home/af.webp" />
+    <link rel="stylesheet" href="home/index.css" />
+    <link rel="stylesheet" href="portfolio-pages.css" />
+    <script defer src="home/shared.js"></script>
+    <script defer src="portfolio-pages.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M3 12h17M12 4l8 8-8 8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap topbar">
+        <a href="index.html" class="logo" aria-label="Abdelrahman Ahmed, home">
+          <img src="home/af.webp" width="195" height="146" alt="AF Logo" />
+        </a>
+        <nav id="mobileNav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="posts.html">Posts</a>
+          <a href="videos.html">Reels</a>
+          <a href="campaigns.html">Campaigns</a>
+          <a href="personal-branding.html" aria-current="page">My Personal Branding</a>
+          <a class="nav-contact" href="index.html#contact">Contact Me</a>
+        </nav>
+        <a href="index.html#contact" class="button"
+          ><span class="button-face"
+            >LET'S TALK <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg></span
+        ></a>
+        <button
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-controls="mobileNav"
+          aria-expanded="false"
+          type="button"
+        >
+          <span class="button-face"><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+    <main class="folio personal-branding">
+      <section class="showcase">
+        <div class="wrap spread">
+          <div class="lead">
+            <h1>
+              <span class="title-line">I Go</span> <span class="title-line">I Discover</span>
+              <span class="title-line accent">I Tell</span>
+            </h1>
+            <p class="desktop-intro">
+              I create travel, history, and storytelling content that brings places and past events to life.
+              Combining real-world experiences, research, and AI-powered cinematic visuals, I turn stories into
+              engaging content that connects with audiences.
+            </p>
+            <p class="mobile-intro">
+              I turn travel, history, and real-world experiences into engaging stories through research,
+              creative ideas, and cinematic content.
+            </p>
+            <p class="role-description">
+              My role goes beyond creating the videos. I research each topic, develop the original idea, write
+              the scripts, plan and film the content on camera, and handle the editing to bring each story to
+              life in the best possible way.
+            </p>
+          </div>
+          <div class="art cutout">
+            <div class="art-plane">
+              <div class="layer layer-0">
+                <img
+                  src="media/art-14.webp"
+                  alt="Abdelrahman Ahmed illustrated as an explorer"
+                  fetchpriority="high"
+                />
+              </div>
+
+              <i class="ball b1"></i><i class="ball b2"></i><i class="glint g2"></i>
             </div>
-
-            <div class="carousel-hint">SWIPE →</div>
-
-            <div class="carousel-grid" id="travelGrid"></div>
-
+          </div>
         </div>
-
-        <!-- STORIES & HISTORICAL PLACES -->
-
-        <div class="media-group" id="storiesGroup">
-
-            <div class="group-heading">
-                <h3><span>02 /</span> Stories &amp; Historical Places</h3>
-                <small id="storiesCount">00 VIDEOS</small>
+        <div class="wrap role-cards" data-enter>
+          <article class="role-card">
+            <span class="role-card-number">01</span>
+            <div>
+              <h3>Research & Ideas</h3>
+              <p>I research each topic and develop the original concept.</p>
             </div>
-
-            <div class="carousel-hint">SWIPE →</div>
-
-            <div class="carousel-grid" id="storiesGrid"></div>
-
-        </div>
-
-        <!-- LONG-FORM VIDEOS -->
-
-        <div class="media-group" id="longGroup">
-
-            <div class="group-heading">
-                <h3><span>03 /</span> Long-form Videos</h3>
-                <small id="longCount">00 VIDEOS</small>
+          </article>
+          <article class="role-card">
+            <span class="role-card-number">02</span>
+            <div>
+              <h3>Scriptwriting & Direction</h3>
+              <p>I turn research into engaging scripts and clear storylines.</p>
             </div>
-
-            <div class="long-grid" id="longGrid"></div>
-
+          </article>
+          <article class="role-card">
+            <span class="role-card-number">03</span>
+            <div>
+              <h3>Filming & Editing</h3>
+              <p>I plan, film on camera, and edit each story from start to finish.</p>
+            </div>
+          </article>
         </div>
-
-    </div>
-
-</section>
-
-<!-- DESKTOP CTA -->
-
-<section class="next-section">
-
-    <h2 class="quote">
-        Content is the one thing <br>I never get tired of.
-    </h2>
-
-    <p>
-        Bring me your idea, and let's turn it into a story people remember.
-    </p>
-
-    <a href="index.html#contact">
-        LET'S WORK TOGETHER ↗
-    </a>
-
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-
-    <strong>ABDELRAHMAN AHMED</strong>
-
-    <span>
-        CONTENT CREATOR · COPYWRITER · CREATIVE STRATEGIST
-    </span>
-
-</footer>
-
-<!-- VIDEO MODAL -->
-
-<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
-
-    <button class="video-modal-close" id="videoModalClose" type="button" aria-label="Close video">
-        ×
-    </button>
-
-    <div class="video-modal-content">
-
-        <video
-            class="video-modal-player"
-            id="modalVideo"
-            controls
-            playsinline
-            preload="metadata">
-        </video>
-
-        <div class="video-modal-caption">
-            <h3 id="modalTitle"></h3>
+      </section>
+      <section class="wrap collection" id="storiesGroup">
+        <div class="group-title" data-enter>
+          <h2><span>01 /</span> Talking Head Videos</h2>
         </div>
-
-    </div>
-
-</div>
-
-<script>
-
-/* VIDEO DATA */
-
-const VIDEO_FOLDER = "personal branding/";
-
-const videos = [
-
-    /* 01 / TRAVEL VIDEOS */
-
-    {
-        group:"travel",
-        file:"marsa alam",
-        title:"Discovering Marsa Alam Underwater"
-    },
-    {
-        group:"travel",
-        file:"saudi",
-        title:"What Should You Buy in Saudi Arabia?"
-    },
-    {
-        group:"travel",
-        file:"aswan",
-        title:"The Story of Philae Temple"
-    },
-    {
-        group:"travel",
-        file:"fayom",
-        title:"Capturing the Stars in Fayoum"
-    },
-
-    /* 02 / STORIES & HISTORICAL PLACES */
-
-    {
-        group:"stories",
-        file:"old",
-        title:"The Legend of the Mysterious Column"
-    },
-    {
-        group:"stories",
-        file:"60sec",
-        title:"Why Are There 60 Minutes in an Hour?"
-    },
-    {
-        group:"stories",
-        file:"dogs",
-        title:"Dogs Everywhere"
-    },
-    {
-        group:"stories",
-        file:"grand",
-        title:"The Grand Egyptian Museum"
-    },
-    {
-        group:"stories",
-        file:"island",
-        title:"The Island of the Dead"
-    },
-    {
-        group:"stories",
-        file:"underwater",
-        title:"The Lost City"
-    },
-    {
-        group:"stories",
-        file:"egypt",
-        title:"The Mummies Museum"
-    },
-
-    /* 03 / LONG-FORM VIDEOS */
-
-    {
-        group:"long",
-        file:"portsaidd",
-        title:"A Day in Port Said"
-    },
-    {
-        group:"long",
-        file:"zeinb",
-        title:"The Woman Who Killed the British",
-        poster:"pic/woman.png"
-    },
-    {
-        group:"long",
-        file:"death",
-        title:"The Crypt of the Dead",
-        posterTime:7
-    }
-
-];
-
-/* VIDEO PATH */
-
-function getVideoPath(fileName) {
-    return encodeURI(VIDEO_FOLDER + fileName + ".mp4");
-}
-
-/* ELEMENTS */
-
-const grids = {
-    travel:  document.getElementById("travelGrid"),
-    stories: document.getElementById("storiesGrid"),
-    long:    document.getElementById("longGrid")
-};
-
-const counts = {
-    travel:  document.getElementById("travelCount"),
-    stories: document.getElementById("storiesCount"),
-    long:    document.getElementById("longCount")
-};
-
-const groups = {
-    travel:  document.getElementById("travelGroup"),
-    stories: document.getElementById("storiesGroup"),
-    long:    document.getElementById("longGroup")
-};
-
-/* UPDATE COUNTS */
-
-function updateCounts() {
-
-    Object.keys(grids).forEach(key => {
-
-        const total = grids[key].children.length;
-
-        counts[key].textContent =
-            String(total).padStart(2,"0") + " VIDEOS";
-
-        groups[key].style.display = total ? "block" : "none";
-
-    });
-
-}
-
-/* CREATE VIDEO CARD */
-
-function createVideoCard(item,index) {
-
-    const card = document.createElement("article");
-    card.className = "video-card";
-    card.dataset.orientation = item.group === "long" ? "landscape" : "portrait";
-
-    if(item.group === "long") {
-        card.classList.add("is-long");
-    }
-
-    const frame = document.createElement("div");
-    frame.className = "video-frame";
-
-    const preview = document.createElement("video");
-
-    preview.className = "video-preview";
-    preview.muted = true;
-    preview.playsInline = true;
-    preview.preload = "metadata";
-    preview.setAttribute("aria-label",item.title);
-
-    if(item.poster) {
-        preview.poster = item.poster;
-    }
-
-    const trigger = document.createElement("button");
-
-    trigger.className = "video-trigger";
-    trigger.type = "button";
-    trigger.disabled = true;
-    trigger.setAttribute("aria-label","Play " + item.title);
-
-    trigger.innerHTML = `
-        <span class="video-overlay">
-            <span class="play-icon">▶</span>
-        </span>
-        <span class="video-duration-label">WATCH VIDEO</span>
-    `;
-
-    const status = document.createElement("div");
-    status.className = "video-status";
-    status.textContent = "CHECK VIDEO FILE PATH";
-
-    frame.appendChild(preview);
-    frame.appendChild(trigger);
-    frame.appendChild(status);
-
-    const info = document.createElement("div");
-    info.className = "video-info";
-
-    /* TITLE ONLY - NO CATEGORY OR DESCRIPTION */
-
-    info.innerHTML = `
-        <h3>${item.title}</h3>
-    `;
-
-    card.appendChild(frame);
-    card.appendChild(info);
-
-    /* PLACE CARD IN ITS GROUP (FIXED ORDER) */
-
-    grids[item.group].appendChild(card);
-
-    preview.addEventListener("loadedmetadata",() => {
-
-        trigger.disabled = false;
-
-        /* Cards with their own poster keep it fixed - never seek */
-
-        if(!item.poster && preview.duration > 0) {
-
-            const requestedPosterTime = Number.isFinite(item.posterTime)
-                ? item.posterTime
-                : Math.min(0.2,preview.duration / 2);
-
-            preview.currentTime = Math.min(
-                requestedPosterTime,
-                Math.max(0,preview.duration - 0.25)
-            );
-
-        }
-
-    },{once:true});
-
-    /* CAPTURE VIDEO POSTER */
-
-    preview.addEventListener("seeked",() => {
-
-        if(preview.dataset.posterReady || item.poster) return;
-
-        preview.dataset.posterReady = "true";
-
-        try {
-
-            const canvas = document.createElement("canvas");
-
-            canvas.width = preview.videoWidth;
-            canvas.height = preview.videoHeight;
-
-            const context = canvas.getContext("2d");
-
-            context.drawImage(
-                preview,
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-
-            preview.poster = canvas.toDataURL("image/jpeg",0.88);
-
-        } catch(error) {
-
-            console.warn(
-                "Preview generation failed:",
-                item.file,
-                error
-            );
-
-        }
-
-    });
-
-    /* ERROR HANDLING */
-
-    preview.addEventListener("error",() => {
-
-        card.classList.add("video-missing");
-        trigger.disabled = true;
-
-        console.error(
-            "Could not load video:",
-            getVideoPath(item.file)
-        );
-
-    });
-
-    /* PLAY BUTTON */
-
-    trigger.addEventListener("click",() => {
-
-        if(item.group === "long") {
-
-            openVideo(index,preview);
-            return;
-
-        }
-
-        stopOtherVideos(preview);
-
-        preview.controls = true;
-        preview.muted = false;
-
-        trigger.hidden = true;
-
-        preview.currentTime = 0;
-
-        preview.play().catch(error => {
-
-            console.error("Inline playback error:",error);
-
-            preview.controls = false;
-            trigger.hidden = false;
-
-        });
-
-    });
-
-    /* LAZY LOADING - attach the source only when the card nears the screen */
-
-    function startPreviewLoad() {
-        if(preview.dataset.loadingStarted) return;
-        preview.dataset.loadingStarted = "true";
-        preview.src = getVideoPath(item.file);
-        preview.load();
-    }
-
-    if("IntersectionObserver" in window) {
-        const loadObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    startPreviewLoad();
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {rootMargin:"450px 0px"});
-        loadObserver.observe(card);
-    } else {
-        startPreviewLoad();
-    }
-
-}
-
-/* BUILD GALLERY */
-
-videos.forEach((item,index) => {
-    createVideoCard(item,index);
-});
-
-updateCounts();
-
-/* MODAL ELEMENTS */
-
-const videoModal = document.getElementById("videoModal");
-const modalVideo = document.getElementById("modalVideo");
-
-const modalTitle = document.getElementById("modalTitle");
-
-const videoModalClose = document.getElementById("videoModalClose");
-
-/* REMEMBER WHERE THE OPEN VIDEO WAS PAUSED */
-
-let currentModalIndex = -1;
-
-function saveModalPosition() {
-
-    if(currentModalIndex < 0) return;
-
-    const item = videos[currentModalIndex];
-
-    if(!item) return;
-
-    if(
-        modalVideo.readyState >= 1 &&
-        Number.isFinite(modalVideo.currentTime)
-    ) {
-        item.resumeTime = modalVideo.currentTime;
-    }
-
-}
-
-/* A VIDEO THAT PLAYED TO THE END STARTS OVER NEXT TIME */
-
-modalVideo.addEventListener("ended",() => {
-
-    if(currentModalIndex >= 0 && videos[currentModalIndex]) {
-        videos[currentModalIndex].resumeTime = 0;
-    }
-
-});
-
-/* STOP OTHER VIDEOS */
-
-function stopOtherVideos(activeVideo = null) {
-
-    document.querySelectorAll(".video-preview").forEach(video => {
-
-        if(video === activeVideo) return;
-
-        const wasOpened = video.controls || !video.paused;
-
-        video.pause();
-
-        if(wasOpened) {
-
-            if(video.readyState >= 1) {
-
-                try {
-                    video.currentTime = 0;
-                } catch(error) {
-                    console.warn("Could not reset video:",error);
-                }
-
-            }
-
-            video.controls = false;
-
-            const trigger =
-                video.parentElement.querySelector(".video-trigger");
-
-            if(trigger) {
-                trigger.hidden = false;
-            }
-
-        }
-
-    });
-
-    if(modalVideo !== activeVideo) {
-
-        modalVideo.pause();
-
-        if(videoModal.classList.contains("open")) {
-
-            saveModalPosition();
-
-            modalVideo.removeAttribute("src");
-            modalVideo.removeAttribute("poster");
-
-            modalVideo.load();
-
-            videoModal.classList.remove("open");
-
-            document.body.style.overflow = "";
-
-        }
-
-    }
-
-}
-
-/* GLOBAL PLAYBACK CONTROL */
-
-document.addEventListener("play",event => {
-
-    const playingVideo = event.target;
-
-    if(
-        playingVideo.matches &&
-        playingVideo.matches(".video-preview, #modalVideo")
-    ) {
-
-        stopOtherVideos(playingVideo);
-
-    }
-
-},true);
-
-/* OPEN LONG VIDEO */
-
-function openVideo(index,preview) {
-
-    stopOtherVideos();
-
-    const item = videos[index];
-
-    modalTitle.textContent = item.title;
-
-    currentModalIndex = index;
-
-    modalVideo.pause();
-    modalVideo.removeAttribute("src");
-    modalVideo.load();
-
-    modalVideo.poster = preview?.poster || "";
-    modalVideo.src = getVideoPath(item.file);
-
-    videoModal.classList.add("open");
-    document.body.style.overflow = "hidden";
-
-    modalVideo.addEventListener("loadedmetadata",function startFromBeginning() {
-
-        modalVideo.removeEventListener(
-            "loadedmetadata",
-            startFromBeginning
-        );
-
-        /* RESUME FROM WHERE IT WAS PAUSED */
-
-        modalVideo.currentTime = item.resumeTime || 0;
-
-        modalVideo.play().catch(error => {
-
-            console.log(
-                "Playback requires user interaction:",
-                error
-            );
-
-        });
-
-    },{once:true});
-
-    modalVideo.load();
-
-}
-
-/* CLOSE MODAL */
-
-function closeVideo() {
-
-    modalVideo.pause();
-
-    saveModalPosition();
-
-    modalVideo.removeAttribute("src");
-    modalVideo.removeAttribute("poster");
-
-    modalVideo.load();
-
-    videoModal.classList.remove("open");
-
-    document.body.style.overflow = "";
-
-}
-
-videoModalClose.addEventListener("click",closeVideo);
-
-videoModal.addEventListener("click",event => {
-
-    if(event.target === videoModal) {
-        closeVideo();
-    }
-
-});
-
-document.addEventListener("keydown",event => {
-
-    if(
-        event.key === "Escape" &&
-        videoModal.classList.contains("open")
-    ) {
-        closeVideo();
-    }
-
-});
-
-/* MOBILE MENU */
-
-const menuToggle = document.getElementById("menuToggle");
-const mobileNav = document.getElementById("mobileNav");
-
-function closeMobileMenu() {
-
-    mobileNav.classList.remove("open");
-
-    menuToggle.setAttribute("aria-expanded","false");
-    menuToggle.setAttribute("aria-label","Open navigation menu");
-
-}
-
-menuToggle.addEventListener("click",() => {
-
-    const isOpen = mobileNav.classList.toggle("open");
-
-    menuToggle.setAttribute("aria-expanded",String(isOpen));
-
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-
-});
-
-mobileNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click",closeMobileMenu);
-});
-
-document.addEventListener("click",event => {
-
-    if(
-        !mobileNav.contains(event.target) &&
-        !menuToggle.contains(event.target)
-    ) {
-        closeMobileMenu();
-    }
-
-});
-
-document.addEventListener("keydown",event => {
-
-    if(event.key === "Escape") {
-        closeMobileMenu();
-    }
-
-});
-
-window.addEventListener("resize",() => {
-
-    if(window.innerWidth > 750) {
-        closeMobileMenu();
-    }
-
-});
-
-</script>
-
-<script id="motion-js">
-(function(){
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-if(!('IntersectionObserver' in window))return;
-document.documentElement.classList.add('js-motion');
-var SEL='main section > *, main [class*="grid"] > *, main [class*="card"], .next-section > *, footer > *';
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
-function prep(root){
- var list=(root.matches&&root.matches(SEL)?[root]:[]).concat([].slice.call(root.querySelectorAll?root.querySelectorAll(SEL):[]));
- list.forEach(function(el){
-  if(el.dataset.rv||el.closest('header,nav,.mobile-menu-backdrop,.lightbox,.video-modal,[role="dialog"]'))return;
-  if(el.querySelector('.rv')&&!el.matches('[class*="card"]'))return;
-  el.dataset.rv='1';el.classList.add('rv');
-  var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
-  el.style.setProperty('--rv-d',Math.min(sib%6,5)*70+'ms');
-  io.observe(el);
- });
-}
-function init(){prep(document.body);
- new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)prep(n);});});}).observe(document.body,{childList:true,subtree:true});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
-<script>
-(function(){
-  var b=document.querySelector('.contact-link')||document.querySelector('.contact-btn');
-  if(!b||!window.matchMedia('(min-width:751px) and (hover:hover)').matches)return;
-  function pulse(){
-    if(document.hidden)return;
-    b.classList.remove('neon-pulse');void b.offsetWidth;b.classList.add('neon-pulse');
-  }
-  // Site-wide clock: first pulse 2 min after the visit starts, then every 3 min.
-  // Start time is shared across pages through sessionStorage.
-  var FIRST=120000,EVERY=180000,t0;
-  try{t0=parseInt(sessionStorage.getItem('pf_neon_t0'),10);
-    if(!t0||t0>Date.now()){t0=Date.now();sessionStorage.setItem('pf_neon_t0',String(t0));}
-  }catch(e){t0=Date.now();}
-  function wait(){
-    var el=Date.now()-t0,next=el<FIRST?FIRST-el:EVERY-((el-FIRST)%EVERY);
-    setTimeout(function(){pulse();wait();},next+50);
-  }
-  wait();
-})();
-</script>
-<script id="menu-neon">
-(function(){
-  var btn=document.querySelector('.menu-toggle');
-  if(!btn||!window.matchMedia('(max-width:750px)').matches)return;
-  try{if(sessionStorage.getItem('pf_menu_tapped')==='1')return;}catch(e){}
-  var timer=null,done=false;
-  function stop(){
-    done=true;clearTimeout(timer);btn.classList.remove('menu-pulse');
-    try{sessionStorage.setItem('pf_menu_tapped','1');}catch(e){}
-  }
-  btn.addEventListener('click',stop,{passive:true});
-  btn.addEventListener('touchstart',stop,{passive:true});
-  function pulse(){
-    if(done||document.hidden)return;
-    if(getComputedStyle(btn).display==='none')return;
-    btn.classList.remove('menu-pulse');void btn.offsetWidth;btn.classList.add('menu-pulse');
-  }
-  // Shared site-wide clock (same key as the desktop Let's Talk pulse): first at 4:00, then every 3:00.
-  var FIRST=240000,EVERY=180000,t0;
-  try{t0=parseInt(sessionStorage.getItem('pf_neon_t0'),10);
-    if(!t0||t0>Date.now()){t0=Date.now();sessionStorage.setItem('pf_neon_t0',String(t0));}
-  }catch(e){t0=Date.now();}
-  function wait(){
-    if(done)return;
-    var el=Date.now()-t0,next=el<FIRST?FIRST-el:EVERY-((el-FIRST)%EVERY);
-    timer=setTimeout(function(){pulse();wait();},next+50);
-  }
-  wait();
-})();
-</script>
-<script id="tap-toggle-video">
-/* TOUCH: tap anywhere on the video toggles play/pause (laptop already does this natively).
-   Native controls stay: taps on the bottom control bar (progress, sound, fullscreen) are ignored,
-   scrolls/drags are ignored, and if the browser already toggled playback itself we do nothing
-   (no double toggle). Uses pointer events because native controls can swallow the click. */
-(function(){
-  var SEL='video.video-preview,#modalVideo',d=null;
-  function vid(e){return e.target&&e.target.closest?e.target.closest(SEL):null;}
-  document.addEventListener('pointerdown',function(e){
-    if(e.pointerType!=='touch'||!e.isPrimary){d=null;return;}
-    var v=vid(e);
-    d=v?{v:v,x:e.clientX,y:e.clientY,t:Date.now(),p:v.paused}:null;
-  },true);
-  document.addEventListener('pointerup',function(e){
-    if(!d||e.pointerType!=='touch')return;
-    var s=d;d=null;
-    if(Math.abs(e.clientX-s.x)>10||Math.abs(e.clientY-s.y)>10||Date.now()-s.t>600)return;
-    var v=s.v,r=v.getBoundingClientRect();
-    if(e.clientY>r.bottom-64)return;
-    setTimeout(function(){
-      if(v.paused!==s.p)return;
-      if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}
-      else{v.pause();}
-    },90);
-  },true);
-  document.addEventListener('pointercancel',function(){d=null;},true);
-})();
-</script>
-</body>
+        <div class="clips swipe" id="storiesGrid">
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/sbo3.mp4"
+                aria-label="Play Why Do Egyptians Celebrate Sebou on the Seventh Day?"
+              >
+                <img src="media/sbo3.webp" alt="" loading="lazy" decoding="async" /><span class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>Why Do Egyptians Celebrate Sebou on the Seventh Day?</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/Eid-El-Ommaal.mp4"
+                aria-label="Play Why Do We Celebrate Labour Day?"
+              >
+                <img src="media/Eid-El-Ommaal.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>Why Do We Celebrate Labour Day?</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/underwater.mp4"
+                aria-label="Play The Lost City"
+              >
+                <img src="media/clip-54.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>The Lost City</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/60sec.mp4"
+                aria-label="Play Why Are There 60 Minutes in an Hour?"
+              >
+                <img src="media/clip-50.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>Why Are There 60 Minutes in an Hour?</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/island.mp4"
+                aria-label="Play The Island of the Dead"
+              >
+                <img src="media/clip-53.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>The Island of the Dead</h3></div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap collection" id="travelGroup">
+        <div class="group-title" data-enter>
+          <h2><span>02 /</span> Outdoor Videos</h2>
+        </div>
+        <div class="clips swipe" id="travelGrid">
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/aswan.mp4"
+                aria-label="Play The Story of Philae Temple"
+              >
+                <img src="media/clip-47.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>The Story of Philae Temple</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button type="button" data-clip="personal branding/dogs.mp4" aria-label="Play Dogs Everywhere">
+                <img src="media/clip-51.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>Dogs Everywhere</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/egypt.mp4"
+                aria-label="Play The Mummies Museum"
+              >
+                <img src="media/clip-55.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>The Mummies Museum</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/fayom.mp4"
+                aria-label="Play Capturing the Stars in Fayoum"
+              >
+                <img src="media/clip-48.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>Capturing the Stars in Fayoum</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/grand.mp4"
+                aria-label="Play The Grand Egyptian Museum"
+              >
+                <img src="media/clip-52.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>The Grand Egyptian Museum</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/marsa alam.mp4"
+                aria-label="Play Discovering Marsa Alam Underwater"
+              >
+                <img src="media/clip-45.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>Discovering Marsa Alam Underwater</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/old.mp4"
+                aria-label="Play The Legend of the Mysterious Column"
+              >
+                <img src="media/clip-49.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>The Legend of the Mysterious Column</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player">
+              <button
+                type="button"
+                data-clip="personal branding/saudi.mp4"
+                aria-label="Play What Should You Buy in Saudi Arabia?"
+              >
+                <img src="media/clip-46.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>What Should You Buy in Saudi Arabia?</h3></div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap collection" id="longGroup">
+        <div class="group-title" data-enter>
+          <h2><span>03 /</span> Long-form Videos</h2>
+        </div>
+        <div class="longs" id="longGrid">
+          <article data-enter class="tile">
+            <div class="player wide">
+              <button
+                type="button"
+                data-clip="personal branding/portsaidd.mp4"
+                aria-label="Play A Day in Port Said"
+              >
+                <img src="media/clip-56.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>A Day in Port Said</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player wide">
+              <button
+                type="button"
+                data-clip="personal branding/zeinb.mp4"
+                aria-label="Play The Woman Who Killed the British"
+              >
+                <img src="media/clip-57.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>The Woman Who Killed the British</h3></div>
+          </article>
+          <article data-enter class="tile">
+            <div class="player wide">
+              <button
+                type="button"
+                data-clip="personal branding/death.mp4"
+                aria-label="Play The Crypt of the Dead"
+              >
+                <img src="media/clip-58.webp" alt="" loading="lazy" decoding="async" /><span
+                  class="play-control"
+                  ><span class="button-face"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="currentColor" d="M6 3v18l15-9z" /></svg></span></span
+                ><span class="watch">WATCH VIDEO</span>
+              </button>
+            </div>
+            <div class="caption"><h3>The Crypt of the Dead</h3></div>
+          </article>
+        </div>
+      </section>
+      <section class="closing" data-enter>
+        <div class="wrap">
+          <h2 class="quote">Content is the one thing <br /><span>I never get tired of.</span></h2>
+          <p>Bring me your idea, and let's turn it into a story people remember.</p>
+          <a class="button" href="index.html#contact"
+            ><span class="button-face"
+              >LET'S WORK TOGETHER
+              <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg></span
+          ></a>
+        </div>
+      </section>
+    </main>
+    <dialog class="viewer cinema" aria-label="Video player">
+      <button type="button" class="round close" aria-label="Close"><span class="button-face">×</span></button>
+      <figure>
+        <video controls playsinline preload="none"></video>
+        <figcaption><h3></h3></figcaption>
+      </figure>
+    </dialog>
+    <footer class="wrap">
+      <strong>ABDELRAHMAN AHMED</strong>
+      <span> Content Creator · Copywriter · Creative Strategist </span>
+    </footer>
+  </body>
 </html>
-

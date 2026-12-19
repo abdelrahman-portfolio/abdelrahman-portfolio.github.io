@@ -1,1516 +1,236 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q7FCBQ5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Selected Campaigns | Abdelrahman</title>
-<meta name="description" content="Selected campaigns by Abdelrahman Ahmed: MAKETA, Siemens with Sameh Gebriel, Mirror Media and Trade House.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Selected Campaigns | Abdelrahman">
-<meta property="og:description" content="Selected campaigns by Abdelrahman Ahmed: MAKETA, Siemens with Sameh Gebriel, Mirror Media and Trade House.">
-<meta property="og:image" content="https://abdelrahman-portfolio.github.io/pic/WEB.jpeg">
-<meta property="og:url" content="https://abdelrahman-portfolio.github.io/campaigns.html">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/jpeg" href="pic/WEBLOGO.jpeg">
-
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #080808;
-  --surface: #121212;
-  --yellow: #ffd21f;
-  --white: #fff;
-  --gray: #a7a7a7;
-  --line: #292929;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: 'Manrope', sans-serif;
-  overflow-x: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: 88%;
-  max-width: 1450px;
-  margin: auto;
-}
-
-/* HEADER */
-
-header {
-  height: 90px;
-  padding: 0 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,8,8,.96);
-  backdrop-filter: blur(12px);
-}
-
-.brand img {
-  width: 65px;
-  height: 58px;
-  object-fit: contain;
-}
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  align-items: center;
-}
-
-.nav-links a {
-  color: #c5c5c5;
-  font-size: 14px;
-  transition: .3s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--yellow);
-}
-
-.contact-btn {
-  border: 1px solid var(--yellow);
-  color: var(--yellow);
-  padding: 16px 25px;
-  font-size: 12px;
-  font-weight: 800;
-  transition: .3s;
-}
-
-.contact-btn:hover {
-  background: var(--yellow);
-  color: #000;
-}
-
-/* MOBILE MENU */
-
-.mobile-menu-toggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 6px;
-  border: 1px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
-}
-
-.mobile-menu-toggle span {
-  display: block;
-  width: 26px;
-  height: 2px;
-  background: #fff;
-  border-radius: 2px;
-  transition: transform .25s ease, opacity .2s ease;
-}
-
-.mobile-menu-toggle[aria-expanded="true"] {
-  border-color: var(--yellow);
-}
-
-.mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-
-.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
-  opacity: 0;
-}
-
-.mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-.mobile-menu-backdrop {
-  display: none;
-}
-
-/* INTRO */
-
-.eyebrow {
-  color: var(--yellow);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 3px;
-}
-
-.yellow { color: var(--yellow); }
-
-.page-intro {
-  padding: 115px 0 65px;
-}
-
-.page-intro h1 {
-  font-size: clamp(60px, 8vw, 110px);
-  font-weight: 900;
-  line-height: .98;
-  letter-spacing: -5px;
-  margin: 30px 0;
-}
-
-.page-description {
-  color: var(--gray);
-  font-size: 16px;
-  line-height: 1.9;
-  max-width: 650px;
-}
-
-.intro-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 55px;
-  padding-bottom: 25px;
-  border-bottom: 1px solid var(--line);
-}
-
-.intro-bottom h3 { font-size: 20px; }
-
-.project-total {
-  color: var(--yellow);
-  font-size: 12px;
-  letter-spacing: 2px;
-  font-weight: 800;
-}
-
-/* CAMPAIGNS */
-
-.campaign-section {
-  padding-bottom: 130px;
-}
-
-.campaign-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 35px;
-}
-
-.campaign-card {
-  display: block;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  transition: .35s;
-}
-
-.campaign-card:hover {
-  border-color: var(--yellow);
-  transform: translateY(-7px);
-}
-
-/* CAMPAIGN VISUAL */
-
-.campaign-visual {
-  height: 425px;
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 35px;
-  background: #141414;
-}
-
-.campaign-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  z-index: 0;
-  transition: transform .7s ease;
-}
-
-.campaign-card:hover .campaign-image {
-  transform: scale(1.04);
-}
-
-.campaign-visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0,0,0,.78) 0%,
-      rgba(0,0,0,.40) 48%,
-      rgba(0,0,0,.10) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(0,0,0,.65) 0%,
-      transparent 65%
-    );
-}
-
-/* TOP LABEL */
-
-.visual-top {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.visual-category {
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: 800;
-}
-
-.visual-number {
-  font-size: 12px;
-  font-weight: 800;
-  color: #d8d8d8;
-}
-
-/* HEADLINES */
-
-.visual-bottom {
-  position: absolute;
-  z-index: 5;
-  left: 34px;
-  bottom: 42px;
-  width: calc(100% - 68px);
-}
-
-.visual-highlight {
-  display: block;
-  max-width: 85%;
-  font-size: clamp(32px, 2.65vw, 44px);
-  font-weight: 900;
-  line-height: .99;
-  letter-spacing: -1.5px;
-  color: #fff;
-  text-transform: uppercase;
-  overflow-wrap: normal;
-  word-break: normal;
-  transition: color .3s ease;
-}
-
-.campaign-card:hover .visual-highlight {
-  color: var(--yellow);
-}
-
-/* LOGOS */
-
-.visual-logo {
-  position: absolute;
-  z-index: 3;
-  top: 135px;
-  left: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.visual-logo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: transparent;
-}
-
-/* MAKETA */
-
-.logo-maketa {
-  width: 175px;
-  height: 90px;
-}
-
-/* SAMEH GEBREIL */
-
-.logo-siemens {
-  width: 175px;
-  height: 90px;
-}
-
-/* MIRROR MEDIA */
-
-.logo-mirror {
-  top: 125px;
-  left: 40px;
-  width: 155px;
-  height: 125px;
-}
-
-.logo-mirror img {
-  filter: drop-shadow(0 0 12px rgba(255,25,35,.20));
-}
-
-/* TRADE HOUSE */
-
-.logo-trade {
-  top: 125px;
-  left: 42px;
-  width: 220px;
-  height: 125px;
-  padding: 0;
-  margin: 0;
-  background: transparent !important;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.logo-trade img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: transparent !important;
-  filter: drop-shadow(0 0 8px rgba(255,255,255,.08));
-}
-
-/* IMAGE POSITIONING */
-
-.visual-maketa .campaign-image {
-  object-position: center;
-}
-
-.visual-siemens .campaign-image {
-  object-position: center;
-}
-
-.visual-mirror .campaign-image {
-  object-position: center;
-}
-
-.visual-trade .campaign-image {
-  object-position: center;
-}
-
-/* CAMPAIGN INFO */
-
-.campaign-info {
-  padding: 30px;
-  background: var(--surface);
-}
-
-.campaign-meta {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.campaign-meta span {
-  color: var(--yellow);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.campaign-info h3 {
-  font-size: 27px;
-  font-weight: 800;
-  margin-bottom: 14px;
-  transition: .3s;
-}
-
-.campaign-card:hover .campaign-info h3 {
-  color: var(--yellow);
-}
-
-.campaign-info p {
-  color: var(--gray);
-  font-size: 14px;
-  line-height: 1.9;
-  max-width: 560px;
-}
-
-.view-project {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  margin-top: 28px;
-  padding-top: 20px;
-  color: white;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.view-project span:last-child {
-  color: var(--yellow);
-  font-size: 22px;
-  transition: .3s;
-}
-
-.campaign-card:hover .view-project span:last-child {
-  transform: translate(5px,-5px);
-}
-
-/* CTA */
-
-.final-cta {
-  text-align: center;
-  padding: 110px 20px;
-  border-top: 1px solid var(--line);
-}
-
-.final-cta h2 {
-  font-size: clamp(40px,6vw,75px);
-  font-weight: 900;
-  line-height: 1.1;
-  margin: 25px 0;
-  letter-spacing: -3px;
-}
-
-.final-cta p {
-  color: var(--gray);
-  max-width: 600px;
-  margin: 0 auto 30px;
-  line-height: 1.9;
-}
-
-.primary-btn {
-  display: inline-block;
-  background: var(--yellow);
-  color: #000;
-  padding: 18px 28px;
-  font-size: 12px;
-  font-weight: 900;
-  transition: .3s;
-}
-
-.primary-btn:hover {
-  background: white;
-  transform: translateY(-4px);
-}
-
-/* FOOTER */
-
-footer {
-  padding: 35px 6%;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--gray);
-  font-size: 12px;
-}
-
-footer strong { color: white; }
-
-/* TABLET */
-
-@media (max-width: 900px) {
-
-  .campaign-grid {
-    gap: 20px;
-  }
-
-  .campaign-visual {
-    height: 340px;
-    padding: 25px;
-  }
-
-  .visual-bottom {
-    left: 24px;
-    bottom: 28px;
-    width: calc(100% - 48px);
-  }
-
-  .visual-highlight {
-    font-size: clamp(28px, 3.2vw, 38px);
-    max-width: 85%;
-  }
-
-  .visual-logo {
-    top: 110px;
-    left: 28px;
-  }
-
-  .logo-maketa {
-    width: 150px;
-    height: 80px;
-  }
-
-  .logo-siemens {
-    width: 145px;
-    height: 80px;
-  }
-
-  .logo-mirror {
-    top: 95px;
-    left: 25px;
-    width: 125px;
-    height: 105px;
-  }
-
-  .logo-trade {
-    top: 95px;
-    left: 25px;
-    width: 175px;
-    height: 100px;
-  }
-
-  .campaign-info {
-    padding: 22px;
-  }
-
-  .campaign-info h3 {
-    font-size: 22px;
-  }
-}
-
-/* MOBILE ONLY */
-
-@media (max-width: 600px) {
-
-  /* HEADER */
-
-  header {
-    height: 75px;
-    min-height: 75px;
-    flex-wrap: nowrap;
-    padding: 10px 6%;
-    gap: 0;
-  }
-
-  .brand img {
-    width: 48px;
-    height: 45px;
-  }
-
-  .mobile-menu-toggle {
-    display: flex;
-  }
-
-  /* MOBILE NAVIGATION */
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 6%;
-    right: 6%;
-    width: auto;
-    order: initial;
-    overflow: visible;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 12px;
-    background: #121212;
-    border: 1px solid #303030;
-    border-radius: 16px;
-    box-shadow: 0 18px 45px rgba(0,0,0,.55);
-    z-index: 120;
-  }
-
-  .nav-links.is-open {
-    display: flex;
-  }
-
-  .nav-links a {
-    display: block;
-    font-size: 15px;
-    padding: 17px 14px;
-    color: #bdbdbd;
-    border-bottom: 1px solid #292929;
-  }
-
-  .nav-links a:last-child {
-    border-bottom: 0;
-  }
-
-  .nav-links a.active {
-    color: var(--yellow);
-  }
-
-  .mobile-menu-backdrop {
-    display: none;
-    position: fixed;
-    top: 75px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,.48);
-    z-index: 95;
-  }
-
-  .mobile-menu-backdrop.is-visible {
-    display: block;
-  }
-
-  body.mobile-menu-open {
-    overflow: hidden;
-  }
-
-  .contact-btn {
-    display: none;
-  }
-
-  /* PAGE */
-
-  .container {
-    width: 90%;
-  }
-
-  .page-intro {
-    padding: 65px 0 45px;
-  }
-
-  .page-intro h1 {
-    font-size: 52px;
-    letter-spacing: -3px;
-  }
-
-  .page-description {
-    font-size: 14px;
-  }
-
-  .intro-bottom {
-    margin-top: 35px;
-    padding-bottom: 20px;
-  }
-
-  .intro-bottom h3 {
-    font-size: 17px;
-  }
-
-  .project-total {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-  }
-
-  /* CAMPAIGN GRID */
-
-  .campaign-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  /* RESPONSIVE IMAGE SIZE */
-
-  .campaign-visual {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    min-height: 0;
-    padding: 18px;
-    overflow: hidden;
-  }
-
-  .campaign-image {
-    width: 100%;
-    height: 100%;
-    inset: 0;
-    object-fit: cover;
-    object-position: center center;
-  }
-
-  /* IMAGE LABELS */
-
-  .visual-top {
-    position: relative;
-    z-index: 4;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .visual-category {
-    font-size: clamp(8px, 2.5vw, 10px);
-    letter-spacing: 1px;
-  }
-
-  .visual-number {
-    font-size: 10px;
-    white-space: nowrap;
-  }
-
-  /* IMAGE HEADLINES */
-
-  .visual-bottom {
-    left: 6%;
-    bottom: 7%;
-    width: 88%;
-  }
-
-  .visual-highlight {
-    font-size: clamp(25px, 7.5vw, 34px);
-    line-height: .98;
-    letter-spacing: -1px;
-    max-width: 90%;
-  }
-
-  /* RESPONSIVE LOGOS */
-
-  .visual-logo {
-    top: 26%;
-    left: 6%;
-  }
-
-  .logo-maketa {
-    width: 44%;
-    height: 30%;
-  }
-
-  .logo-siemens {
-    width: 42%;
-    height: 30%;
-  }
-
-  .logo-mirror {
-    top: 24%;
-    left: 6%;
-    width: 30%;
-    height: 34%;
-  }
-
-  .logo-trade {
-    top: 24%;
-    left: 6%;
-    width: 42%;
-    height: 34%;
-  }
-
-  /* CAMPAIGN INFORMATION */
-
-  .campaign-info {
-    padding: 20px;
-  }
-
-  .campaign-meta {
-    margin-bottom: 16px;
-  }
-
-  .campaign-meta span {
-    font-size: 10px;
-    letter-spacing: 1px;
-  }
-
-  .campaign-info h3 {
-    font-size: 21px;
-    margin-bottom: 12px;
-  }
-
-  .campaign-info p {
-    font-size: 13px;
-    line-height: 1.85;
-  }
-
-  .view-project {
-    margin-top: 22px;
-    padding-top: 18px;
-    font-size: 11px;
-  }
-
-  /* BOTTOM SECTIONS */
-
-  .campaign-section {
-    padding-bottom: 65px;
-  }
-
-  .final-cta {
-    padding: 75px 20px;
-  }
-
-  .final-cta h2 {
-    font-size: 40px;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-/* SMALL PHONES */
-
-@media (max-width: 360px) {
-
-  .page-intro h1 {
-    font-size: 46px;
-  }
-
-  .campaign-visual {
-    aspect-ratio: 4 / 3;
-  }
-
-  .visual-highlight {
-    font-size: 25px;
-  }
-
-  .campaign-info {
-    padding: 16px;
-  }
-
-  .campaign-info h3 {
-    font-size: 19px;
-  }
-}
-
-
-/* ===== UNIFIED HEADER + TYPOGRAPHY (matches index.html) ===== */
-body, button, input, textarea, select { font-family: 'Manrope', sans-serif; }
-h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; font-weight: 700; }
-.page-hero h1, .hero h1 {
-  font-size: clamp(58px, 7vw, 95px);
-  line-height: 1.05;
-  letter-spacing: -5px;
-  font-weight: 700;
-}
-header {
-  height: auto;
-  min-height: 90px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0;
-  border-bottom: 1px solid #292929;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,8,8,.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-header .logo { width: 85px; height: 65px; display: flex; align-items: center; flex-shrink: 0; }
-header .logo img { width: 100%; height: 100%; object-fit: contain; }
-header nav { display: flex; gap: 30px; }
-header nav a { color: #aaa; font-size: 13px; font-weight: 400; transition: .3s; }
-header nav a:hover, header nav a.active { color: #FFD21F; }
-header .menu-toggle { display: none; }
-header .contact-link {
-  color: #FFD21F !important;
-  border: 1px solid #FFD21F;
-  padding: 14px 20px;
-  font-size: 12px;
-  font-weight: 800;
-  transition: .3s;
-}
-header .contact-link:hover { background: #FFD21F; color: #080808 !important; }
-@media (max-width: 750px) {
-  .page-hero h1, .hero h1 { font-size: clamp(42px, 12vw, 54px); letter-spacing: -2px; }
-  header {
-    height: 68px;
-    min-height: 68px;
-    padding: 8px 5%;
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    overflow: visible;
-  }
-  header .logo { width: 48px; height: 45px; flex-shrink: 0; }
-  header .contact-link { display: none; }
-  header .menu-toggle {
-    display: flex; width: 40px; height: 40px; margin-left: auto; padding: 8px;
-    border: 0; background: transparent; cursor: pointer;
-    align-items: center; justify-content: center; flex-direction: column; gap: 5px; flex-shrink: 0;
-  }
-  header .menu-toggle span { display: block; width: 22px; height: 2px; border-radius: 2px; background: #fff; transition: transform .25s ease, opacity .25s ease; }
-  header .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  header .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  header .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  header nav {
-    display: none; position: absolute; top: calc(100% + 8px); left: 5%; right: 5%; width: auto;
-    margin: 0; padding: 8px; flex-direction: column; align-items: stretch; justify-content: flex-start;
-    gap: 0; overflow: visible; white-space: normal; background: #121212; border: 1px solid #303030;
-    border-radius: 15px; box-shadow: 0 16px 35px rgba(0,0,0,.48); z-index: 130;
-  }
-  header nav.open { display: flex; }
-  header nav a {
-    display: block; width: 100%; flex: none; padding: 14px; border: 0; border-bottom: 1px solid #292929;
-    border-radius: 0; background: transparent; color: #b8b8b8; font-size: 13px; font-weight: 600; white-space: normal;
-  }
-  header nav a:last-child { border-bottom: 0; }
-  header nav a.active { color: #FFD21F; background: rgba(255,210,31,.07); border-radius: 8px; }
-  header nav a:hover { color: #FFD21F; }
-}
-
-header nav a.nav-contact{display:none}
-@media(max-width:750px){header nav a.nav-contact{display:block}}
-</style>
-<style id="motion-css">
-@media (prefers-reduced-motion:no-preference){
-html.js-motion .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--rv-d,0ms);will-change:opacity,transform}
-html.js-motion .rv.rv-in{opacity:1;transform:none;will-change:auto}
-body{animation:pgIn .45s ease both}
-@keyframes pgIn{from{opacity:0}to{opacity:1}}
-:where(a[class*="cta"],.contact-link,.next-section a,button){transition:transform .25s ease,background .25s ease,color .25s ease}
-:where(.contact-link,.next-section a,a[class*="cta"]):hover{transform:translateY(-3px)}
-}
-/* NEON: HOVER (LAPTOP) AND TAP (MOBILE) */
-@keyframes talkNeon{
-  0%,100%{box-shadow:0 0 0 rgba(255,210,31,0)}
-  50%{box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.85),0 0 44px rgba(255,210,31,.5)}}
-@media (prefers-reduced-motion:no-preference) and (min-width:751px) and (hover:hover){
-  .contact-link.neon-pulse,.contact-btn.neon-pulse{animation:talkNeon .8s ease-in-out 3}
-}
-@media (hover:hover){
-  header nav a:hover,.nav-links a:hover{color:#FFD21F;text-shadow:0 0 6px #FFD21F,0 0 16px rgba(255,210,31,.75),0 0 30px rgba(255,210,31,.4)}
-  .contact-link:hover,.contact-btn:hover,.primary-btn:hover,.text-btn:hover,.next-section a:hover,a[class*="cta"]:hover,.hero-action:hover,.contact-email a:hover,.phone-options a:hover,.brand-index a:hover{
-    box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.7),0 0 44px rgba(255,210,31,.4);border-color:#FFD21F}
-  .campaign-card:hover,.reel-card:hover,.video-card:hover,.gallery-item:hover,.project:hover,.industry-card:hover{
-    border-color:#FFD21F;box-shadow:0 0 0 1px rgba(255,210,31,.55),0 0 18px rgba(255,210,31,.55),0 0 46px rgba(255,210,31,.3)}
-  .social-icon:hover,.role-list span:hover{border-color:#FFD21F;color:#FFD21F;box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.6)}
-  .logo-wrap:hover img,.logo:hover img{filter:drop-shadow(0 0 6px #FFD21F) drop-shadow(0 0 14px rgba(255,210,31,.7))}
-}
-@media (hover:none){
-  .contact-link:active,.primary-btn:active,.text-btn:active,.next-section a:active,a[class*="cta"]:active,.hero-action:active{
-    box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.7),0 0 44px rgba(255,210,31,.4);border-color:#FFD21F}
-  .campaign-card:active,.reel-card:active,.video-card:active,.gallery-item:active,.project:active{
-    border-color:#FFD21F;box-shadow:0 0 0 1px rgba(255,210,31,.55),0 0 18px rgba(255,210,31,.55),0 0 40px rgba(255,210,31,.3)}
-}
-
-/* NEON FOR CLICKABLE ELEMENTS (laptop hover + mobile tap/resting glow) */
-:root{--neon:#FFD21F;--neon-glow:0 0 6px #FFD21F,0 0 16px rgba(255,210,31,.75),0 0 34px rgba(255,210,31,.45),inset 0 0 10px rgba(255,210,31,.14)}
-a.project,a.campaign-card,.primary-btn,.text-btn,.contact-link,.hero-action,.next-section a,a[class*="cta"],.contact-email a,.phone-options a,.brand-index a,.social-icon,.reel-card,.video-card,.gallery-item,.video-trigger{transition:border-color .25s,box-shadow .25s,transform .25s,color .25s}
-@media (hover:hover){
-  a.project:hover,a.campaign-card:hover,.primary-btn:hover,.text-btn:hover,.contact-link:hover,.hero-action:hover,.next-section a:hover,a[class*="cta"]:hover,.contact-email a:hover,.phone-options a:hover,.brand-index a:hover,.social-icon:hover,.reel-card:hover,.video-card:hover,.gallery-item:hover,.video-trigger:hover{border-color:var(--neon) !important;box-shadow:var(--neon-glow) !important}
-  header nav a:hover,.nav-links a:hover{color:var(--neon);text-shadow:0 0 6px var(--neon),0 0 16px rgba(255,210,31,.75),0 0 30px rgba(255,210,31,.4)}
-}
-@media (hover:none){
-  a.project:active,a.campaign-card:active,.primary-btn:active,.text-btn:active,.contact-link:active,.hero-action:active,.next-section a:active,a[class*="cta"]:active,.contact-email a:active,.phone-options a:active,.brand-index a:active,.social-icon:active,.reel-card:active,.video-card:active,.gallery-item:active,.video-trigger:active{border-color:var(--neon) !important;box-shadow:var(--neon-glow),0 0 50px rgba(255,210,31,.35) !important}
-}
-
-/* MOBILE: HAMBURGER NEON PULSE (until the visitor taps it) */
-@media (max-width:750px){
-.menu-toggle.menu-pulse{animation:menuNeon .8s ease-in-out 3;border-radius:10px}
-.menu-toggle.menu-pulse span{animation:menuNeonBar .8s ease-in-out 3}
-}
-@keyframes menuNeon{
-  0%,100%{box-shadow:0 0 0 rgba(255,210,31,0);background:transparent}
-  50%{box-shadow:0 0 8px #FFD21F,0 0 22px rgba(255,210,31,.85),0 0 44px rgba(255,210,31,.5);background:rgba(255,210,31,.14)}}
-@keyframes menuNeonBar{
-  0%,100%{background:#fff;box-shadow:none}
-  50%{background:#FFD21F;box-shadow:0 0 6px #FFD21F,0 0 12px rgba(255,210,31,.8)}}
-</style>
-</head>
-
-<body>
-
-<header>
-
-  <a href="index.html" class="logo">
-    <img src="pic/af.png" alt="AF Logo" decoding="async">
-  </a>
-
-  <button
-    class="menu-toggle"
-    id="menuToggle"
-    type="button"
-    aria-label="Open navigation menu"
-    aria-controls="mobileNav"
-    aria-expanded="false">
-
-    <span></span>
-    <span></span>
-    <span></span>
-
-  </button>
-
-  <nav id="mobileNav">
-
-    <a href="index.html">Home</a>
-    <a href="posts.html">Posts</a>
-    <a href="videos.html">Reels</a>
-    <a href="campaigns.html" class="active" aria-current="page">Campaigns</a>
-    <a href="personal-branding.html">My Personal Branding</a>
-    <a href="index.html#contact" class="nav-contact">Contact Me</a>
-
-  </nav>
-
-  <a href="index.html#contact" class="contact-link">
-    LET'S TALK
-  </a>
-
-</header>
-
-<div class="mobile-menu-backdrop" aria-hidden="true"></div>
-
-<main>
-
-<!-- PAGE INTRO -->
-
-<section class="page-intro">
-  <div class="container">
-
-
-    <h1>
-      Creative<br>
-      <span class="yellow">Campaigns</span>
-    </h1>
-
-    <p class="page-description">
-      Selected campaigns built around creative ideas,
-      audience insights, and strategic storytelling.
-    </p>
-
-    <div class="intro-bottom">
-      <h3>Selected Projects</h3>
-      <span class="project-total">04 CAMPAIGNS</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- CAMPAIGNS -->
-
-<section class="campaign-section">
-<div class="container">
-
-<div class="campaign-grid">
-
-<!-- 01 MAKETA -->
-
-<a href="maketa.html" class="campaign-card">
-
-  <div class="campaign-visual visual-maketa">
-
-    <img
-      src="pic/كامبين ماكيتا.png"
-      alt="MAKETA Campaign"
-      class="campaign-image"
-    >
-
-    <div class="visual-top">
-      <span class="visual-category">STREET-INSPIRED CAMPAIGN</span>
-      <span class="visual-number">01 / 04</span>
-    </div>
-
-    <div class="visual-logo logo-maketa">
-      <img
-        src="logos/لوجو كامبين/38.png"
-        alt="MAKETA Logo"
-      >
-    </div>
-
-    <div class="visual-bottom">
-      <span class="visual-highlight">
-        REAL-LIFE<br>INSIGHTS
-      </span>
-    </div>
-
-  </div>
-
-  <div class="campaign-info">
-
-    <div class="campaign-meta">
-      <span>01 / STREET MARKETING</span>
-    </div>
-
-    <h3>MAKETA</h3>
-
-    <p>
-      A street-inspired campaign built around everyday insights,
-      turning familiar situations into humorous and relatable
-      short-form storytelling.
-    </p>
-
-    <div class="view-project">
-      <span>EXPLORE CAMPAIGN</span>
-    </div>
-
-  </div>
-
-</a>
-
-<!-- 02 SAMEH GEBREIL x SIEMENS -->
-
-<a href="sameh-gabrile-siemens.html" class="campaign-card">
-
-  <div class="campaign-visual visual-siemens">
-
-    <img
-      src="pic/كامبين mcb.png"
-      alt="Siemens MCB Campaign"
-      class="campaign-image"
-    >
-
-    <div class="visual-top">
-      <span class="visual-category">PRODUCT LAUNCH</span>
-      <span class="visual-number">02 / 04</span>
-    </div>
-
-    <div class="visual-logo logo-siemens">
-      <img
-        src="logos/لوجو كامبين/sameh_gabriel_logo_transparent.png"
-        alt="Sameh Gebriel Logo"
-      >
-    </div>
-
-    <div class="visual-bottom">
-      <span class="visual-highlight">
-        NEW<br>COLLABORATION
-      </span>
-    </div>
-
-  </div>
-
-  <div class="campaign-info">
-
-    <div class="campaign-meta">
-      <span>02 / PRODUCT LAUNCH</span>
-    </div>
-
-    <h3>Sameh Gebriel × Siemens</h3>
-
-    <p>
-      A product launch campaign for Siemens, developed in
-      collaboration with Sameh Gebriel to introduce the new
-      MCB through engaging promotional content.
-    </p>
-
-    <div class="view-project">
-      <span>EXPLORE CAMPAIGN</span>
-    </div>
-
-  </div>
-
-</a>
-
-<!-- 03 MIRROR MEDIA -->
-
-<a href="mirror-media.html" class="campaign-card">
-
-  <div class="campaign-visual visual-mirror">
-
-    <img
-      src="pic/كامبين ميرور.png"
-      alt="Mirror Media Campaign"
-      class="campaign-image"
-    >
-
-    <div class="visual-top">
-      <span class="visual-category">AUDIENCE TARGETING</span>
-      <span class="visual-number">03 / 04</span>
-    </div>
-
-    <div class="visual-logo logo-mirror">
-      <img
-        src="logos/لوجو كامبين/37.png"
-        alt="Mirror Media Logo"
-      >
-    </div>
-
-    <div class="visual-bottom">
-      <span class="visual-highlight">
-        DOCTORS<br>CAMPAIGN
-      </span>
-    </div>
-
-  </div>
-
-  <div class="campaign-info">
-
-    <div class="campaign-meta">
-      <span>03 / TARGETED CAMPAIGN</span>
-    </div>
-
-    <h3>Mirror Media</h3>
-
-    <p>
-      A targeted campaign for Mirror Media, focused on reaching
-      doctors through audience-specific messaging and tailored content.
-    </p>
-
-    <div class="view-project">
-      <span>EXPLORE CAMPAIGN</span>
-    </div>
-
-  </div>
-
-</a>
-
-<!-- 04 TRADE HOUSE -->
-
-<a href="trade-store.html" class="campaign-card">
-
-  <div class="campaign-visual visual-trade">
-
-    <img
-      src="pic/كامبين باور بانك.png"
-      alt="Trade House Campaign"
-      class="campaign-image"
-    >
-
-    <div class="visual-top">
-      <span class="visual-category">PRODUCT ANNOUNCEMENT</span>
-      <span class="visual-number">04 / 04</span>
-    </div>
-
-    <div class="visual-logo logo-trade">
-      <img
-        src="logos/لوجو كامبين/19.png"
-        alt="Trade House Logo"
-      >
-    </div>
-
-    <div class="visual-bottom">
-      <span class="visual-highlight">
-        NEW<br>LAUNCH
-      </span>
-    </div>
-
-  </div>
-
-  <div class="campaign-info">
-
-    <div class="campaign-meta">
-      <span>04 / PRODUCT LAUNCH</span>
-    </div>
-
-    <h3>Trade House</h3>
-
-    <p>
-      A product launch campaign for Trade House, introducing
-      new chargers and power banks through creative
-      promotional content.
-    </p>
-
-    <div class="view-project">
-      <span>EXPLORE CAMPAIGN</span>
-    </div>
-
-  </div>
-
-</a>
-
-</div>
-</div>
-</section>
-
-<!-- FINAL CTA -->
-
-<section class="final-cta">
-
-  <div class="eyebrow">HAVE A PROJECT IN MIND?</div>
-
-  <h2>
-    Let's create<br>
-    <span class="yellow">something memorable.</span>
-  </h2>
-
-  <p>
-    Have a brand, a product, or an idea that needs the right
-    creative direction? Let's talk.
-  </p>
-
-  <a href="index.html#contact" class="primary-btn">
-    LET'S WORK TOGETHER
-  </a>
-
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-  <strong>ABDELRAHMAN AHMED</strong>
-  <span>Content Creator · Copywriter · Creative Strategist</span>
-</footer>
-
-<!-- MOBILE MENU SCRIPT -->
-
-<script>
-(() => {
-
-  const menuButton = document.querySelector(".mobile-menu-toggle");
-  const navigation = document.querySelector(".nav-links");
-  const backdrop = document.querySelector(".mobile-menu-backdrop");
-
-  if (!menuButton || !navigation || !backdrop) return;
-
-  const setMenuState = (isOpen) => {
-
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-
-    menuButton.setAttribute(
-      "aria-label",
-      isOpen ? "Close menu" : "Open menu"
-    );
-
-    navigation.classList.toggle("is-open", isOpen);
-
-    backdrop.classList.toggle("is-visible", isOpen);
-
-    document.body.classList.toggle("mobile-menu-open", isOpen);
-  };
-
-  menuButton.addEventListener("click", () => {
-
-    const isOpen =
-      menuButton.getAttribute("aria-expanded") === "true";
-
-    setMenuState(!isOpen);
-
-  });
-
-  backdrop.addEventListener("click", () => {
-    setMenuState(false);
-  });
-
-  navigation.querySelectorAll("a").forEach((link) => {
-
-    link.addEventListener("click", () => {
-      setMenuState(false);
-    });
-
-  });
-
-  document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape") {
-      setMenuState(false);
-    }
-
-  });
-
-  window.addEventListener("resize", () => {
-
-    if (window.innerWidth > 600) {
-      setMenuState(false);
-    }
-
-  });
-
-})();
-</script>
-
-<script>
-/* MOBILE NAVIGATION (same as index) */
-(function () {
-  const menuToggle = document.getElementById("menuToggle");
-  const mobileNav = document.getElementById("mobileNav");
-  function closeMobileMenu() {
-    if (!menuToggle || !mobileNav) return;
-    mobileNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
-  }
-  if (menuToggle && mobileNav) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mobileNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-    });
-    mobileNav.querySelectorAll("a").forEach(l => l.addEventListener("click", closeMobileMenu));
-    document.addEventListener("click", e => {
-      if (!mobileNav.contains(e.target) && !menuToggle.contains(e.target)) closeMobileMenu();
-    });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeMobileMenu(); });
-    window.addEventListener("resize", () => { if (window.innerWidth > 750) closeMobileMenu(); });
-  }
-})();
-</script>
-<script id="motion-js">
-(function(){
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-if(!('IntersectionObserver' in window))return;
-document.documentElement.classList.add('js-motion');
-var SEL='main section > *, main [class*="grid"] > *, main [class*="card"], .next-section > *, footer > *';
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
-function prep(root){
- var list=(root.matches&&root.matches(SEL)?[root]:[]).concat([].slice.call(root.querySelectorAll?root.querySelectorAll(SEL):[]));
- list.forEach(function(el){
-  if(el.dataset.rv||el.closest('header,nav,.mobile-menu-backdrop,.lightbox,.video-modal,[role="dialog"]'))return;
-  if(el.querySelector('.rv')&&!el.matches('[class*="card"]'))return;
-  el.dataset.rv='1';el.classList.add('rv');
-  var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
-  el.style.setProperty('--rv-d',Math.min(sib%6,5)*70+'ms');
-  io.observe(el);
- });
-}
-function init(){prep(document.body);
- new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)prep(n);});});}).observe(document.body,{childList:true,subtree:true});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
-<script>
-(function(){
-  var b=document.querySelector('.contact-link')||document.querySelector('.contact-btn');
-  if(!b||!window.matchMedia('(min-width:751px) and (hover:hover)').matches)return;
-  function pulse(){
-    if(document.hidden)return;
-    b.classList.remove('neon-pulse');void b.offsetWidth;b.classList.add('neon-pulse');
-  }
-  // Site-wide clock: first pulse 2 min after the visit starts, then every 3 min.
-  // Start time is shared across pages through sessionStorage.
-  var FIRST=120000,EVERY=180000,t0;
-  try{t0=parseInt(sessionStorage.getItem('pf_neon_t0'),10);
-    if(!t0||t0>Date.now()){t0=Date.now();sessionStorage.setItem('pf_neon_t0',String(t0));}
-  }catch(e){t0=Date.now();}
-  function wait(){
-    var el=Date.now()-t0,next=el<FIRST?FIRST-el:EVERY-((el-FIRST)%EVERY);
-    setTimeout(function(){pulse();wait();},next+50);
-  }
-  wait();
-})();
-</script>
-<script id="menu-neon">
-(function(){
-  var btn=document.querySelector('.menu-toggle');
-  if(!btn||!window.matchMedia('(max-width:750px)').matches)return;
-  try{if(sessionStorage.getItem('pf_menu_tapped')==='1')return;}catch(e){}
-  var timer=null,done=false;
-  function stop(){
-    done=true;clearTimeout(timer);btn.classList.remove('menu-pulse');
-    try{sessionStorage.setItem('pf_menu_tapped','1');}catch(e){}
-  }
-  btn.addEventListener('click',stop,{passive:true});
-  btn.addEventListener('touchstart',stop,{passive:true});
-  function pulse(){
-    if(done||document.hidden)return;
-    if(getComputedStyle(btn).display==='none')return;
-    btn.classList.remove('menu-pulse');void btn.offsetWidth;btn.classList.add('menu-pulse');
-  }
-  // Shared site-wide clock (same key as the desktop Let's Talk pulse): first at 4:00, then every 3:00.
-  var FIRST=240000,EVERY=180000,t0;
-  try{t0=parseInt(sessionStorage.getItem('pf_neon_t0'),10);
-    if(!t0||t0>Date.now()){t0=Date.now();sessionStorage.setItem('pf_neon_t0',String(t0));}
-  }catch(e){t0=Date.now();}
-  function wait(){
-    if(done)return;
-    var el=Date.now()-t0,next=el<FIRST?FIRST-el:EVERY-((el-FIRST)%EVERY);
-    timer=setTimeout(function(){pulse();wait();},next+50);
-  }
-  wait();
-})();
-</script>
-</body>
+  <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q7FCBQ5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selected Campaigns | Abdelrahman</title>
+    <meta
+      name="description"
+      content="Selected campaigns by Abdelrahman Ahmed: MAKETA, Siemens with Sameh Gebriel, Mirror Media and Trade House."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Selected Campaigns | Abdelrahman" />
+    <meta
+      property="og:description"
+      content="Selected campaigns by Abdelrahman Ahmed: MAKETA, Siemens with Sameh Gebriel, Mirror Media and Trade House."
+    />
+    <meta property="og:image" content="https://abdelrahman-portfolio.github.io/pic/WEB.jpeg" />
+    <meta property="og:url" content="https://abdelrahman-portfolio.github.io/campaigns.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" type="image/webp" href="home/af.webp" />
+    <link rel="stylesheet" href="home/index.css" />
+    <link rel="stylesheet" href="portfolio-pages.css" />
+    <script defer src="home/shared.js"></script>
+    <script defer src="portfolio-pages.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path
+          d="M3 12h17M12 4l8 8-8 8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap topbar">
+        <a href="index.html" class="logo" aria-label="Abdelrahman Ahmed, home">
+          <img src="home/af.webp" width="195" height="146" alt="AF Logo" />
+        </a>
+        <nav id="mobileNav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="posts.html">Posts</a>
+          <a href="videos.html">Reels</a>
+          <a href="campaigns.html" aria-current="page">Campaigns</a>
+          <a href="personal-branding.html">My Personal Branding</a>
+          <a class="nav-contact" href="index.html#contact">Contact Me</a>
+        </nav>
+        <a href="index.html#contact" class="button"
+          ><span class="button-face"
+            >LET'S TALK <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg></span
+        ></a>
+        <button
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-controls="mobileNav"
+          aria-expanded="false"
+          type="button"
+        >
+          <span class="button-face"><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+    <main class="folio campaigns">
+      <section class="showcase">
+        <div class="wrap spread">
+          <div class="lead">
+            <h1><span>Creative</span> <span class="yellow">Campaigns</span></h1>
+            <p class="page-description">
+              Selected campaigns built around creative ideas, audience insights, and strategic storytelling.
+            </p>
+          </div>
+          <div class="art emblem" aria-hidden="true">
+            <div class="art-plane">
+              <div class="layer">
+                <img src="media/megaphone.webp" alt="" width="900" height="900" fetchpriority="high" />
+              </div>
+              <i class="ball b1"></i><i class="ball b2"></i><i class="glint g2"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap cases">
+        <div class="group-title">
+          <h2>Selected Projects</h2>
+          <small>04 CAMPAIGNS</small>
+        </div>
+        <div class="campaign-grid">
+          <a href="maketa.html" class="campaign-card" data-enter>
+            <div class="campaign-visual visual-maketa">
+              <img src="media/art-2.webp" loading="lazy" alt="MAKETA Campaign" class="campaign-image" />
+              <div class="visual-top">
+                <span class="visual-category">STREET-INSPIRED CAMPAIGN</span>
+                <span class="visual-number">01 / 04</span>
+              </div>
+              <div class="visual-logo logo-maketa">
+                <img src="media/art-3.webp" loading="lazy" alt="MAKETA Logo" />
+              </div>
+              <div class="visual-bottom">
+                <span class="visual-highlight"> REAL-LIFE<br />INSIGHTS </span>
+              </div>
+            </div>
+            <div class="campaign-info">
+              <div class="campaign-meta"><span>01 / STREET MARKETING</span></div>
+              <h3>MAKETA</h3>
+              <p>
+                A street-inspired campaign built around everyday insights, turning familiar situations into
+                humorous and relatable short-form storytelling.
+              </p>
+              <div class="view-project button">
+                <span class="button-face"
+                  >EXPLORE CAMPAIGN <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg
+                ></span>
+              </div>
+            </div>
+          </a>
+          <a href="sameh-gabrile-siemens.html" class="campaign-card" data-enter>
+            <div class="campaign-visual visual-siemens">
+              <img src="media/art-4.webp" loading="lazy" alt="Siemens MCB Campaign" class="campaign-image" />
+              <div class="visual-top">
+                <span class="visual-category">PRODUCT LAUNCH</span> <span class="visual-number">02 / 04</span>
+              </div>
+              <div class="visual-logo logo-siemens">
+                <img src="media/art-5.webp" loading="lazy" alt="Sameh Gebriel Logo" />
+              </div>
+              <div class="visual-bottom">
+                <span class="visual-highlight"> NEW<br />COLLABORATION </span>
+              </div>
+            </div>
+            <div class="campaign-info">
+              <div class="campaign-meta"><span>02 / PRODUCT LAUNCH</span></div>
+              <h3>Sameh Gebriel × Siemens</h3>
+              <p>
+                A product launch campaign for Siemens, developed in collaboration with Sameh Gebriel to
+                introduce the new MCB through engaging promotional content.
+              </p>
+              <div class="view-project button">
+                <span class="button-face"
+                  >EXPLORE CAMPAIGN <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg
+                ></span>
+              </div>
+            </div>
+          </a>
+          <a href="mirror-media.html" class="campaign-card" data-enter>
+            <div class="campaign-visual visual-mirror">
+              <img src="media/art-6.webp" loading="lazy" alt="Mirror Media Campaign" class="campaign-image" />
+              <div class="visual-top">
+                <span class="visual-category">AUDIENCE TARGETING</span>
+                <span class="visual-number">03 / 04</span>
+              </div>
+              <div class="visual-logo logo-mirror">
+                <img src="media/art-7.webp" loading="lazy" alt="Mirror Media Logo" />
+              </div>
+              <div class="visual-bottom">
+                <span class="visual-highlight"> DOCTORS<br />CAMPAIGN </span>
+              </div>
+            </div>
+            <div class="campaign-info">
+              <div class="campaign-meta"><span>03 / TARGETED CAMPAIGN</span></div>
+              <h3>Mirror Media</h3>
+              <p>
+                A targeted campaign for Mirror Media, focused on reaching doctors through audience-specific
+                messaging and tailored content.
+              </p>
+              <div class="view-project button">
+                <span class="button-face"
+                  >EXPLORE CAMPAIGN <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg
+                ></span>
+              </div>
+            </div>
+          </a>
+          <a href="trade-store.html" class="campaign-card" data-enter>
+            <div class="campaign-visual visual-trade">
+              <img src="media/art-8.webp" loading="lazy" alt="Trade House Campaign" class="campaign-image" />
+              <div class="visual-top">
+                <span class="visual-category">PRODUCT ANNOUNCEMENT</span>
+                <span class="visual-number">04 / 04</span>
+              </div>
+              <div class="visual-logo logo-trade">
+                <img src="media/art-9.webp" loading="lazy" alt="Trade House Logo" />
+              </div>
+              <div class="visual-bottom">
+                <span class="visual-highlight"> NEW<br />LAUNCH </span>
+              </div>
+            </div>
+            <div class="campaign-info">
+              <div class="campaign-meta"><span>04 / PRODUCT LAUNCH</span></div>
+              <h3>Trade House</h3>
+              <p>
+                A product launch campaign for Trade House, introducing new chargers and power banks through
+                creative promotional content.
+              </p>
+              <div class="view-project button">
+                <span class="button-face"
+                  >EXPLORE CAMPAIGN <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg
+                ></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <section class="closing" data-enter>
+        <div class="wrap">
+          <div class="eyebrow">HAVE A PROJECT IN MIND?</div>
+          <h2>
+            Let's create<br />
+            <span class="yellow">something memorable.</span>
+          </h2>
+          <p>Have a brand, a product, or an idea that needs the right creative direction? Let's talk.</p>
+          <a class="button" href="index.html#contact"
+            ><span class="button-face"
+              >LET'S WORK TOGETHER
+              <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg></span
+          ></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <strong>ABDELRAHMAN AHMED</strong>
+      <span> Content Creator · Copywriter · Creative Strategist </span>
+    </footer>
+  </body>
 </html>
-

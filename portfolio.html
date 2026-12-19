@@ -1,4679 +1,674 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Abdelrahman Ahmed | Content Creator & Strategist</title>
-
-<meta name="description" content="Abdelrahman Ahmed, content creator and strategist. Content calendars, reels and campaigns for 35+ brands.">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Abdelrahman Ahmed | Content Creator & Strategist">
-<meta property="og:description" content="Abdelrahman Ahmed, content creator and strategist. Content calendars, reels and campaigns for 35+ brands.">
-<meta property="og:image" content="https://abdelrahman-portfolio.github.io/pic/WEB.jpeg">
-<meta property="og:url" content="https://abdelrahman-portfolio.github.io/">
-
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" type="image/jpeg" href="pic/WEBLOGO.jpeg">
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q7FCBQ5"></script>
-
-<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag("js",new Date());
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-<link rel="preload" as="image" href="pic/green.png">
-
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-
-/* ========================================
-   GLOBAL
-======================================== */
-
-:root{
-  --yellow:#FFD21F;
-  --black:#080808;
-  --gray:#999999;
-}
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
-
-body{
-  background:var(--black);
-  color:white;
-  font-family:"Manrope",sans-serif;
-  overflow-x:hidden;
-}
-
-a,a:visited{
-  text-decoration:none;
-  color:inherit;
-}
-
-button{
-  font:inherit;
-}
-
-img{
-  display:block;
-  max-width:100%;
-}
-
-/* ========================================
-   HEADER
-======================================== */
-
-header{
-  min-height:90px;
-  padding:0 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-  position:sticky;
-  top:0;
-  z-index:100;
-  border-bottom:1px solid #222;
-  background:rgba(8,8,8,.96);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-}
-
-.logo{
-  width:85px;
-  height:65px;
-  display:flex;
-  align-items:center;
-  flex-shrink:0;
-}
-
-.logo img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-
-nav{
-  display:flex;
-  align-items:center;
-  gap:30px;
-}
-
-nav a{
-  color:#aaa;
-  font-size:13px;
-  transition:.3s;
-}
-
-nav a:hover,
-nav a.active{
-  color:var(--yellow);
-}
-
-.nav-contact{
-  display:none;
-}
-
-.contact-link{
-  color:var(--yellow)!important;
-  border:1px solid var(--yellow);
-  padding:14px 20px;
-  font-size:12px;
-  font-weight:800;
-  white-space:nowrap;
-  transition:.3s;
-}
-
-.contact-link:hover{
-  background:var(--yellow);
-  color:#080808!important;
-  box-shadow:0 0 25px #ffd21f40;
-  transform:translateY(-3px);
-}
-
-.menu-toggle{
-  display:none;
-}
-
-/* ========================================
-   HERO
-======================================== */
-
-.hero{
-  min-height:750px;
-  padding:90px 8%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:65px;
-}
-
-.hero-content{
-  max-width:720px;
-  flex:1;
-  min-width:0;
-}
-
-.eyebrow,
-.section-label{
-  color:var(--yellow);
-  font-size:12px;
-  letter-spacing:2px;
-  font-weight:800;
-  margin-bottom:25px;
-}
-
-.hero h1{
-  font-size:clamp(58px,7vw,95px);
-  line-height:1.05;
-  letter-spacing:-5px;
-  margin-bottom:25px;
-  color:#fff;
-}
-
-.hero h1 .line{
-  display:block;
-  overflow:hidden;
-  padding:.06em 0 .12em;
-  margin:-.06em 0 -.12em;
-}
-
-.hero h1 .line span{
-  display:block;
-}
-
-.hero-role{
-  color:#fff;
-  font-size:clamp(16px,2vw,22px);
-  font-weight:700;
-  margin-bottom:25px;
-  text-align:center;
-  width:100%;
-}
-
-.role-separator{
-  color:var(--yellow);
-  padding:0 5px;
-}
-
-.hero-description{
-  color:#aaa;
-  line-height:1.9;
-  font-size:15px;
-  max-width:560px;
-}
-
-/* ========================================
-   HERO HIGHLIGHTS
-======================================== */
-
-.hero-highlights{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-  margin-top:30px;
-  max-width:500px;
-}
-
-.hero-highlight{
-  min-width:0;
-  min-height:90px;
-  padding:15px 16px;
-  background:#111;
-  border:1px solid #292929;
-  border-left:2px solid var(--yellow);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  transition:.3s;
-}
-
-.hero-highlight-label{
-  display:block;
-  margin-bottom:8px;
-  color:#888;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.3px;
-  text-transform:uppercase;
-}
-
-.hero-highlight strong{
-  display:block;
-  color:#fff;
-  font-size:13px;
-  font-weight:800;
-  line-height:1.5;
-}
-
-/* ========================================
-   ACTION BUTTONS
-======================================== */
-
-.hero-actions{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:17px;
-  max-width:520px;
-}
-
-.hero-action{
-  min-width:0;
-  min-height:62px;
-  padding:11px 13px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  background:#111;
-  border:1px solid #333;
-  border-bottom:2px solid var(--yellow);
-  color:#fff!important;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.35px;
-  transition:.3s ease;
-}
-
-.hero-action:hover{
-  background:var(--yellow);
-  color:#080808!important;
-  border-color:var(--yellow);
-  transform:translateY(-4px);
-  box-shadow:0 9px 25px #ffd21f20;
-}
-
-.arrow-circle{
-  width:27px;
-  height:27px;
-  flex-shrink:0;
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  border:1px solid #ffd21fa6;
-  border-radius:50%;
-  color:var(--yellow);
-  font-size:15px;
-  transition:.3s;
-}
-
-.hero-action:hover .arrow-circle{
-  background:#080808;
-  border-color:#080808;
-  transform:translateX(3px);
-}
-
-/* ========================================
-   BLACK AND SILVER 3D GIMBAL
-======================================== */
-
-.rig{
-  position:relative;
-  flex:none;
-  width:min(36vw,512px);
-  aspect-ratio:108/158;
-  align-self:flex-start;
-  margin:0 -2vw -42px 0;
-
-  /* GIMBAL HEIGHT ON LAPTOP */
-  top:-90px;
-
-  user-select:none;
-  -webkit-user-select:none;
-  touch-action:pan-y;
-}
-
-.rig-view{
-  position:absolute;
-  inset:0 -10%;
-  overflow:hidden;
-  isolation:isolate;
-  mask-image:linear-gradient(
-    black 91%,
-    transparent
-  );
-  -webkit-mask-image:linear-gradient(
-    black 91%,
-    transparent
-  );
-}
-
-.rig-view canvas,
-.rig-view .base{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  display:block;
-}
-
-.rig-view canvas{
-  visibility:hidden;
-  background:transparent;
-  outline:none;
-  z-index:0;
-}
-
-.rig.ready .base{
-  visibility:hidden;
-}
-
-.rig.ready canvas{
-  visibility:visible;
-}
-
-/* ========================================
-   PHONE SCREEN
-======================================== */
-
-.phone-screen{
-  position:absolute;
-  z-index:5;
-
-  top:6%;
-  left:33%;
-
-  width:41.66%;
-  height:64%;
-
-  border-radius:12.45% / 6.3%;
-
-  overflow:hidden;
-
-  transform-origin:0 0;
-
-  background:#212124;
-
-  box-shadow:
-    0 0 0 4px #141414,
-    0 0 0 6px #777;
-
-  pointer-events:none;
-
-  visibility:visible;
-  opacity:1;
-
-  backface-visibility:visible;
-  -webkit-backface-visibility:visible;
-}
-
-.rig.ready .phone-screen{
-  width:498px;
-  height:984px;
-  top:0;
-  left:0;
-  box-shadow:none;
-  will-change:transform;
-}
-
-/* ========================================
-   PROFILE PHOTO
-   pic/green.png
-   1086 x 1448
-======================================== */
-
-.phone-screen img{
-  display:block;
-
-  position:relative;
-
-  width:100%;
-  height:100%;
-
-  max-width:none;
-
-  object-fit:cover;
-  object-position:53% 0%;
-
-  top:0;
-  left:0;
-
-  opacity:1;
-  visibility:visible;
-
-  user-select:none;
-
-  -webkit-user-drag:none;
-}
-
-.phone-screen svg{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:3;
-  pointer-events:none;
-}
-
-.missing{
-  display:none;
-}
-
-.no-photo .missing{
-  display:grid;
-  position:absolute;
-  inset:0;
-  place-items:center;
-  text-align:center;
-  font-size:24px;
-  font-weight:800;
-  color:white;
-  background:linear-gradient(
-    145deg,#303030,#101010
-  );
-}
-
-/* ========================================
-   CONTENT SECTIONS
-======================================== */
-
-section.content{
-  padding:110px 8%;
-}
-
-/* ========================================
-   BRANDS
-======================================== */
-
-.brand-wall{
-  padding:100px 0;
-  background:#080808;
-  overflow:hidden;
-}
-
-.brand-wall-heading{
-  width:84%;
-  margin:0 auto 45px;
-}
-
-.brand-wall-heading h2,
-.industries-intro h2{
-  font-size:clamp(35px,5vw,58px);
-  font-weight:800;
-  letter-spacing:-2px;
-  line-height:1.1;
-  margin-bottom:15px;
-}
-
-.brand-wall-heading h2 span,
-.work-intro h2 span,
-.industries-intro h2 span{
-  color:var(--yellow);
-}
-
-.brand-wall-heading p,
-.industries-intro p{
-  color:#999;
-  font-size:14px;
-  line-height:1.8;
-  max-width:560px;
-}
-
-.brand-counter{
-  display:inline-flex;
-  align-items:center;
-  gap:17px;
-  margin-top:27px;
-  padding:15px 21px;
-  background:#111;
-  border:1px solid #333;
-}
-
-.brand-counter-number{
-  min-width:58px;
-  color:var(--yellow);
-  font-size:clamp(38px,5vw,54px);
-  font-weight:800;
-  line-height:1;
-  letter-spacing:-2px;
-  font-variant-numeric:tabular-nums;
-}
-
-.brand-counter-copy{
-  color:#eee;
-  font-size:12px;
-  font-weight:800;
-  line-height:1.5;
-}
-
-.brand-counter-copy span{
-  display:block;
-  margin-top:3px;
-  color:#888;
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:1.3px;
-  text-transform:uppercase;
-}
-
-.brand-marquee{
-  width:100%;
-  overflow:hidden;
-  background:var(--yellow);
-  padding:17px 0;
-  margin:15px 0;
-}
-
-.brand-track{
-  display:flex;
-  width:max-content;
-  flex-wrap:nowrap;
-  will-change:transform;
-}
-
-.brand-set{
-  display:flex;
-  align-items:center;
-  flex:0 0 auto;
-  gap:12px;
-  padding:0 8px;
-}
-
-.brand-set img{
-  width:160px;
-  height:100px;
-  object-fit:contain;
-  flex:0 0 160px;
-  transform:scale(var(--logo-scale,1));
-  user-select:none;
-}
-
-.brand-marquee.right .brand-track{
-  animation:brandRight 58s linear infinite;
-}
-
-.brand-marquee.left .brand-track{
-  animation:brandLeft 58s linear infinite;
-}
-
-@keyframes brandRight{
-  from{transform:translateX(-50%)}
-  to{transform:translateX(0)}
-}
-
-@keyframes brandLeft{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-
-/* ========================================
-   SELECTED WORK
-======================================== */
-
-.work-section{
-  background:#111;
-}
-
-.work-intro{
-  margin-bottom:45px;
-}
-
-.work-intro h2{
-  font-size:clamp(38px,5vw,65px);
-  line-height:1.1;
-  letter-spacing:-3px;
-}
-
-.projects{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
-}
-
-.project{
-  display:block;
-  background:#191919;
-  padding:15px;
-  border:1px solid #292929;
-  transition:.3s;
-  min-width:0;
-  color:#fff!important;
-}
-
-.project:hover{
-  border-color:var(--yellow);
-  transform:translateY(-5px);
-  box-shadow:0 0 24px #ffd21f18;
-}
-
-.project-visual{
-  width:100%;
-  aspect-ratio:16/9;
-  background:#171717;
-  border:1px solid #292929;
-  overflow:hidden;
-  position:relative;
-}
-
-.project-visual img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  transition:transform .5s ease;
-}
-
-.project:hover img{
-  transform:scale(1.04);
-}
-
-.project h3{
-  color:#fff!important;
-  font-size:21px;
-  font-weight:800;
-  line-height:1.4;
-  margin-top:15px;
-}
-
-.project p{
-  color:#aaa!important;
-  font-size:13px;
-  line-height:1.7;
-  margin-top:8px;
-}
-
-/* ========================================
-   INDUSTRIES
-======================================== */
-
-.industries-section{
-  background:#080808;
-}
-
-.industries-intro{
-  max-width:700px;
-  margin-bottom:38px;
-}
-
-.industries-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
-
-.industry-card{
-  min-height:135px;
-  padding:21px 18px;
-  background:#141414;
-  border:1px solid #292929;
-  cursor:default;
-  transition:.3s;
-}
-
-.industry-card:hover{
-  border-color:#555;
-  transform:translateY(-3px);
-}
-
-.industry-icon{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:34px;
-  height:34px;
-  margin-bottom:17px;
-  color:var(--yellow);
-  background:#222;
-  font-size:15px;
-}
-
-.industry-card h3{
-  color:#f2f2f2;
-  font-size:13px;
-  font-weight:800;
-  line-height:1.5;
-}
-
-/* ========================================
-   CONTACT
-======================================== */
-
-.contact-section{
-  padding:100px 0 0;
-  background:linear-gradient(
-    180deg,#080808 0%,#101010 38%,#080808 100%
-  );
-}
-
-.contact-card{
-  width:80%;
-  max-width:1360px;
-  margin:0 auto;
-  background:linear-gradient(180deg,#151515,#0d0d0d);
-  border:1px solid #242424;
-  border-bottom:0;
-  padding:52px 7% 48px;
-  border-radius:32px 32px 0 0;
-  text-align:center;
-}
-
-.contact-card h2{
-  color:var(--yellow);
-  font-size:clamp(32px,4vw,46px);
-  font-weight:800;
-  margin-bottom:42px;
-}
-
-.contact-details{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:center;
-  justify-items:center;
-  gap:32px;
-  max-width:900px;
-  margin:0 auto;
-}
-
-.contact-item{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:9px;
-  min-width:0;
-}
-
-.contact-item>span{
-  color:var(--yellow);
-  font-size:19px;
-  font-weight:800;
-}
-
-.contact-email a{
-  color:var(--yellow)!important;
-  font-size:clamp(16px,1.7vw,23px);
-  font-weight:800;
-  overflow-wrap:anywhere;
-  transition:.3s;
-}
-
-.contact-email a:hover{
-  color:#fff!important;
-}
-
-.phone-dropdown{
-  position:relative;
-  display:inline-block;
-}
-
-.phone-dropdown summary{
-  color:var(--yellow);
-  font-size:clamp(19px,2vw,25px);
-  font-weight:800;
-  cursor:pointer;
-  list-style:none;
-}
-
-.phone-dropdown summary::-webkit-details-marker{
-  display:none;
-}
-
-.phone-dropdown summary::after{
-  content:"⌄";
-  margin-left:9px;
-}
-
-.phone-options{
-  position:absolute;
-  top:calc(100% + 14px);
-  left:50%;
-  transform:translateX(-50%);
-  min-width:175px;
-  padding:8px;
-  background:#111;
-  border:1px solid #333;
-  border-radius:10px;
-  box-shadow:0 10px 30px #0006;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  z-index:50;
-}
-
-.phone-options a{
-  padding:12px 15px;
-  color:white!important;
-  background:#1b1b1b;
-  border-radius:6px;
-  font-size:14px;
-  font-weight:700;
-  white-space:nowrap;
-}
-
-.phone-options a:hover{
-  background:var(--yellow);
-  color:#080808!important;
-}
-
-/* ========================================
-   SOCIAL MEDIA
-======================================== */
-
-.social-strip{
-  width:80%;
-  max-width:1360px;
-  min-height:125px;
-  margin:auto;
-  background:var(--yellow);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:clamp(35px,8vw,110px);
-  padding:22px 25px;
-}
-
-.social-icon{
-  width:65px;
-  height:65px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  transition:transform .3s ease;
-}
-
-.social-icon:hover{
-  transform:translateY(-7px) scale(1.12);
-}
-
-.instagram i{
-  color:#E4405F;
-  font-size:54px;
-}
-
-.tiktok i{
-  color:#000;
-  font-size:50px;
-}
-
-.facebook{
-  border-radius:50%;
-  background:#0866FF;
-}
-
-.facebook i,
-.linkedin i{
-  color:white;
-  font-size:39px;
-}
-
-.youtube-mark{
-  width:58px;
-  height:41px;
-  border-radius:12px;
-  background:red;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.youtube-mark i{
-  color:white;
-  font-size:21px;
-  margin-left:3px;
-}
-
-.linkedin{
-  border-radius:9px;
-  background:#0A66C2;
-}
-
-footer{
-  width:80%;
-  max-width:1360px;
-  margin:0 auto;
-  padding:40px 0;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:#888;
-  font-size:12px;
-}
-
-footer strong{
-  color:#aaa;
-}
-
-/* ========================================
-   ANIMATIONS
-======================================== */
-
-@media(prefers-reduced-motion:no-preference){
-
-  .hero .eyebrow{
-    animation:fadeUp .8s .1s backwards;
-  }
-
-  .hero h1 .line span{
-    animation:nameUp 1.1s cubic-bezier(.16,1,.3,1) backwards;
-  }
-
-  .hero h1 .line:first-child span{
-    animation-delay:.25s;
-  }
-
-  .hero h1 .line:nth-child(2) span{
-    animation-delay:.42s;
-  }
-
-  .hero-role{
-    animation:fadeUp .8s .8s backwards;
-  }
-
-  .hero-description{
-    animation:fadeUp .9s 1.1s backwards;
-  }
-
-  .hero-highlights{
-    animation:fadeUp .9s 1.3s backwards;
-  }
-
-  .hero-actions{
-    animation:fadeUp .9s 1.5s backwards;
-  }
-
-  .rig{
-    animation:rigEntrance 1.3s .2s
-    cubic-bezier(.16,1,.3,1) backwards;
-  }
-
-  .reveal{
-    opacity:0;
-    transform:translateY(24px);
-    transition:opacity .7s,transform .7s;
-  }
-
-  .reveal.visible{
-    opacity:1;
-    transform:translateY(0);
-  }
-
-  .contact-link.neon-pulse{
-    animation:neonPulse .8s ease-in-out 3;
-  }
-
-  .menu-toggle.menu-pulse span{
-    animation:menuPulse .8s ease-in-out 3;
-  }
-
-  .project.proj-flash{
-    animation:projectFlash 1s ease;
-  }
-
-}
-
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(24px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-@keyframes nameUp{
-  from{transform:translateY(115%)}
-  to{transform:translateY(0)}
-}
-
-@keyframes rigEntrance{
-  from{
-    opacity:0;
-    transform:translateY(40px) scale(.95);
-  }
-  to{
-    opacity:1;
-    transform:translateY(0) scale(1);
-  }
-}
-
-@keyframes neonPulse{
-  50%{
-    box-shadow:0 0 28px #ffd21f88;
-    text-shadow:0 0 10px #ffd21f;
-  }
-}
-
-@keyframes menuPulse{
-  50%{
-    background:var(--yellow);
-    box-shadow:0 0 10px var(--yellow);
-  }
-}
-
-@keyframes projectFlash{
-  50%{
-    border-color:var(--yellow);
-    box-shadow:0 0 25px #ffd21f40;
-  }
-}
-
-/* ========================================
-   TABLET
-======================================== */
-
-@media(min-width:801px) and (max-width:1150px){
-
-  .hero{
-    gap:3vw;
-    padding-inline:6%;
-  }
-
-  .hero h1{
-    font-size:6.8vw;
-    letter-spacing:-.045em;
-  }
-
-  .hero-action{
-    font-size:9px;
-    padding:10px 9px;
-  }
-
-  nav{
-    gap:17px;
-  }
-
-}
-
-@media(max-width:950px){
-
-  header{
-    padding-inline:5%;
-    gap:12px;
-  }
-
-  nav{
-    gap:13px;
-  }
-
-  nav a{
-    font-size:11px;
-  }
-
-  .contact-link{
-    padding:12px;
-    font-size:10px;
-  }
-
-  .industries-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
-
-}
-
-@media(max-width:800px){
-
-  .hero{
-    flex-direction:column;
-    align-items:flex-start;
-    padding:65px 6%;
-    min-height:auto;
-    gap:35px;
-  }
-
-  .hero-content{
-    width:100%;
-    max-width:100%;
-  }
-
-  .rig{
-    order:-1;
-    align-self:center;
-    width:min(76vw,325px);
-    margin:0 auto -75px;
-    top:-65px;
-  }
-
-  .phone-screen img{
-    height:105%;
-    position:relative;
-    top:-3%;
-    object-position:53% 0%;
-  }
-
-  .hero h1{
-    letter-spacing:-3px;
-  }
-
-  .industries-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .contact-details{
-    grid-template-columns:1fr;
-  }
-
-  .social-strip{
-    gap:5vw;
-  }
-
-  footer{
-    flex-direction:column;
-    gap:13px;
-    text-align:center;
-  }
-
-}
-
-/* ========================================
-   MOBILE HEADER
-======================================== */
-
-@media(max-width:750px){
-
-  html{
-    scroll-padding-top:85px;
-  }
-
-  header{
-    height:68px;
-    min-height:68px;
-    padding:8px 5%;
-    gap:12px;
-  }
-
-  .logo{
-    width:48px;
-    height:45px;
-  }
-
-  .contact-link{
-    display:none;
-  }
-
-  .menu-toggle{
-    display:flex;
-    width:40px;
-    height:40px;
-    margin-left:auto;
-    padding:8px;
-    border:0;
-    background:transparent;
-    cursor:pointer;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-    gap:5px;
-  }
-
-  .menu-toggle span{
-    display:block;
-    width:22px;
-    height:2px;
-    border-radius:2px;
-    background:#fff;
-    transition:.25s;
-  }
-
-  .menu-toggle[aria-expanded="true"] span:first-child{
-    transform:translateY(7px) rotate(45deg);
-  }
-
-  .menu-toggle[aria-expanded="true"] span:nth-child(2){
-    opacity:0;
-  }
-
-  .menu-toggle[aria-expanded="true"] span:last-child{
-    transform:translateY(-7px) rotate(-45deg);
-  }
-
-  header nav{
-    display:none;
-    position:absolute;
-    top:calc(100% + 8px);
-    left:5%;
-    right:5%;
-    padding:8px;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    background:#121212;
-    border:1px solid #303030;
-    border-radius:15px;
-    box-shadow:0 16px 35px #0008;
-    z-index:130;
-  }
-
-  header nav.open{
-    display:flex;
-  }
-
-  header nav a{
-    display:block;
-    width:100%;
-    padding:14px;
-    border-bottom:1px solid #292929;
-    color:#b8b8b8;
-    font-size:13px;
-    font-weight:600;
-  }
-
-  header nav a:last-child{
-    border-bottom:0;
-  }
-
-  header nav a.active{
-    color:var(--yellow);
-    background:#ffd21f12;
-    border-radius:8px;
-  }
-
-  .nav-contact{
-    display:block;
-  }
-
-}
-
-/* ========================================
-   MOBILE LAYOUT
-======================================== */
-
-@media(max-width:600px){
-
-  .hero{
-    padding:30px 6% 44px;
-    gap:26px;
-  }
-
-  /* GIMBAL MOBILE HEIGHT */
-
-  .rig{
-    width:min(77vw,298px);
-    margin:-16px auto -42px;
-    top:-24px;
-  }
-
-  .hero-content{
-    text-align:center;
-  }
-
-  .eyebrow,
-  .section-label{
-    font-size:10px;
-    margin-bottom:12px;
-  }
-
-  .hero h1{
-    font-size:clamp(40px,12vw,54px);
-    letter-spacing:-2px;
-    margin-bottom:14px;
-  }
-
-  .hero-role{
-    text-align:center;
-    white-space:nowrap;
-    font-size:clamp(9px,2.8vw,11px);
-    letter-spacing:-.3px;
-    line-height:1.6;
-    margin-bottom:18px;
-  }
-
-  .role-separator{
-    padding:0 2px;
-  }
-
-  .hero-description{
-    font-size:14.5px;
-    line-height:1.75;
-    color:#b8b8b8;
-    text-align:left;
-  }
-
-  .hero-highlights{
-    margin-top:18px;
-    text-align:left;
-    gap:10px;
-  }
-
-  .hero-highlight{
-    min-height:70px;
-    padding:12px 10px;
-  }
-
-  .hero-highlight strong{
-    font-size:12px;
-  }
-
-  .hero-actions{
-    gap:10px;
-    margin-top:12px;
-  }
-
-  .hero-action{
-    min-height:52px;
-    padding:10px 12px;
-    font-size:10px;
-    text-align:left;
-  }
-
-  .arrow-circle{
-    width:24px;
-    height:24px;
-  }
-
-  section.content{
-    padding:52px 6%;
-  }
-
-  .brand-wall{
-    padding:52px 0;
-  }
-
-  .brand-wall-heading{
-    width:88%;
-    margin-bottom:30px;
-  }
-
-  .brand-wall-heading h2{
-    font-size:clamp(31px,8vw,42px);
-    letter-spacing:-1.4px;
-  }
-
-  .brand-wall-heading p{
-    font-size:13px;
-  }
-
-  .brand-counter{
-    gap:12px;
-    margin-top:21px;
-    padding:12px 15px;
-  }
-
-  .brand-counter-number{
-    min-width:48px;
-    font-size:42px;
-  }
-
-  .brand-counter-copy{
-    font-size:11px;
-  }
-
-  .brand-counter-copy span{
-    font-size:8px;
-    letter-spacing:.9px;
-  }
-
-  .brand-marquee{
-    padding:12px 0;
-    margin:11px 0;
-  }
-
-  .brand-set{
-    gap:8px;
-    padding:0 6px;
-  }
-
-  .brand-set img{
-    width:112px;
-    height:72px;
-    flex-basis:112px;
-  }
-
-  .work-intro{
-    margin-bottom:28px;
-  }
-
-  .work-intro h2{
-    font-size:clamp(35px,9vw,47px);
-    letter-spacing:-1.8px;
-  }
-
-  .projects{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-
-  .project{
-    padding:8px;
-  }
-
-  .project-visual{
-    aspect-ratio:1/1;
-  }
-
-  .project h3{
-    font-size:13.5px;
-    margin-top:10px;
-  }
-
-  .project p{
-    font-size:11px;
-    line-height:1.5;
-    margin-top:4px;
-    display:-webkit-box;
-    -webkit-box-orient:vertical;
-    -webkit-line-clamp:3;
-    line-clamp:3;
-    max-height:4.5em;
-    overflow:hidden;
-  }
-
-  .industries-intro{
-    margin-bottom:26px;
-  }
-
-  .industries-intro h2{
-    font-size:clamp(34px,8.5vw,44px);
-    letter-spacing:-1.5px;
-  }
-
-  .industries-intro p{
-    font-size:13px;
-  }
-
-  .industries-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px;
-  }
-
-  .industry-card{
-    min-height:0;
-    padding:12px 10px;
-    display:flex;
-    align-items:center;
-    gap:9px;
-  }
-
-  .industry-icon{
-    margin:0;
-    flex:0 0 30px;
-  }
-
-  .industry-card h3{
-    font-size:11px;
-  }
-
-  .contact-section{
-    padding:65px 0 0;
-  }
-
-  .contact-card,
-  .social-strip,
-  footer{
-    width:90%;
-  }
-
-  .contact-card{
-    padding:32px 5% 30px;
-    border-radius:22px 22px 0 0;
-  }
-
-  .contact-card h2{
-    font-size:29px;
-    margin-bottom:25px;
-  }
-
-  .contact-details{
-    gap:23px;
-  }
-
-  .contact-item>span{
-    font-size:14px;
-  }
-
-  .contact-email a{
-    font-size:clamp(13px,3.6vw,16px);
-  }
-
-  .phone-dropdown summary{
-    font-size:18px;
-  }
-
-  .phone-options{
-    position:static;
-    transform:none;
-    margin:12px auto 0;
-    min-width:190px;
-  }
-
-  .social-strip{
-    min-height:90px;
-    gap:clamp(12px,3.6vw,20px);
-    padding:16px 10px;
-  }
-
-  .social-icon{
-    width:40px;
-    height:40px;
-    flex:0 0 40px;
-  }
-
-  .instagram i,
-  .tiktok i{
-    font-size:32px;
-  }
-
-  .facebook i,
-  .linkedin i{
-    font-size:25px;
-  }
-
-  .youtube-mark{
-    width:38px;
-    height:27px;
-    border-radius:8px;
-  }
-
-  .youtube-mark i{
-    font-size:14px;
-  }
-
-  footer{
-    padding:27px 0;
-    gap:10px;
-    font-size:11px;
-    line-height:1.7;
-  }
-
-}
-
-@media(max-width:380px){
-
-  .hero{
-    padding-inline:5%;
-  }
-
-  .hero h1{
-    font-size:min(12.5vw,47px);
-  }
-
-  .hero-role{
-    font-size:9px;
-    letter-spacing:-.4px;
-  }
-
-  .hero-highlights,
-  .industries-grid{
-    grid-template-columns:1fr;
-  }
-
-  .hero-action{
-    padding:9px 7px;
-    font-size:9px;
-  }
-
-  .social-strip{
-    gap:10px;
-    padding-inline:7px;
-  }
-
-  .social-icon{
-    width:36px;
-    height:36px;
-    flex-basis:36px;
-  }
-
-  .instagram i,
-  .tiktok i{
-    font-size:29px;
-  }
-
-  .facebook i,
-  .linkedin i{
-    font-size:23px;
-  }
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-  html{
-    scroll-behavior:auto;
-  }
-
-  .brand-track{
-    animation:none!important;
-  }
-
-  .brand-marquee{
-    overflow-x:auto;
-  }
-
-  *{
-    transition-duration:0s!important;
-  }
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<!-- ========================================
-     HEADER
-======================================== -->
-
-<header>
-
-  <a href="index.html" class="logo">
-
-    <img src="pic/af.png" alt="AF Logo" decoding="async">
-
-  </a>
-
-  <button
-    class="menu-toggle"
-    id="menuToggle"
-    type="button"
-    aria-label="Open navigation menu"
-    aria-controls="mobileNav"
-    aria-expanded="false">
-
-    <span></span>
-    <span></span>
-    <span></span>
-
-  </button>
-
-  <nav id="mobileNav">
-
-    <a href="index.html" class="active" aria-current="page">
-      Home
-    </a>
-
-    <a href="posts.html">Posts</a>
-
-    <a href="videos.html">Reels</a>
-
-    <a href="campaigns.html">Campaigns</a>
-
-    <a href="personal-branding.html">
-      My Personal Branding
-    </a>
-
-    <a href="index.html#contact" class="nav-contact">
-      Contact Me
-    </a>
-
-  </nav>
-
-  <a href="#contact" class="contact-link">
-    LET'S TALK
-  </a>
-
-</header>
-
-<main>
-
-<!-- ========================================
-     HERO SECTION
-======================================== -->
-
-<section class="hero">
-
-  <div class="hero-content">
-
-    <div class="eyebrow">
-      WELCOME TO MY CREATIVE WORLD
-    </div>
-
-    <h1>
-
-      <span class="line">
-        <span>Abdelrahman</span>
-      </span>
-
-      <span class="line">
-        <span>Ahmed</span>
-      </span>
-
-    </h1>
-
-    <div class="hero-role">
-
-      Content Creator
-      <span class="role-separator">|</span>
-      Copywriter
-      <span class="role-separator">|</span>
-      Content Strategist
-
-    </div>
-
-    <p class="hero-description">
-
-      Content Creator &amp; Strategist across agency and freelance work, having worked with 35+ brands across the Egyptian, Gulf, and Palestinian markets.
-
-      <br>
-
-      I specialize in writing scripts, ad copy, and social media content in both Arabic and English, backed by performance marketing insights.
-
-      <br>
-
-      I turn brand goals into research-backed content strategies, creative concepts, and ready-to-shoot scripts, collaborating closely with designers, videographers, and editors from the initial brief to final publication.
-
-    </p>
-
-    <div class="hero-highlights">
-
-      <div class="hero-highlight">
-
-        <span class="hero-highlight-label">
-          Content
-        </span>
-
-        <strong>
-          Arabic &amp; English
-        </strong>
-
-      </div>
-
-      <div class="hero-highlight">
-
-        <span class="hero-highlight-label">
-          Markets
-        </span>
-
-        <strong>
-          Egypt · Gulf · Palestine
-        </strong>
-
-      </div>
-
-    </div>
-
-    <div class="hero-actions">
-
-      <a href="#work" class="hero-action">
-
-        <span>EXPLORE MY WORK</span>
-
-        <span class="arrow-circle">→</span>
-
-      </a>
-
-      <a href="#industries" class="hero-action">
-
-        <span>INDUSTRIES</span>
-
-        <span class="arrow-circle">→</span>
-
-      </a>
-
-    </div>
-
-  </div>
-
-  <!-- ========================================
-       REALISTIC GIMBAL
-  ======================================== -->
-
-  <div class="rig">
-
-    <div class="rig-view">
-
-      <!-- STATIC FALLBACK -->
-
-      <svg
-        class="base"
-        viewBox="0 0 108 158"
-        aria-hidden="true">
-
-        <defs>
-
-          <linearGradient id="steel">
-
-            <stop stop-color="#777"/>
-
-            <stop offset=".5" stop-color="#252525"/>
-
-            <stop offset="1" stop-color="#555"/>
-
-          </linearGradient>
-
-        </defs>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdelrahman Ahmed | Content Creator & Strategist</title>
+    <meta
+      name="description"
+      content="Abdelrahman Ahmed, content creator and strategist. Content calendars, reels and campaigns for 35+ brands."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Abdelrahman Ahmed | Content Creator & Strategist" />
+    <meta
+      property="og:description"
+      content="Abdelrahman Ahmed, content creator and strategist. Content calendars, reels and campaigns for 35+ brands."
+    />
+    <meta property="og:image" content="https://abdelrahman-portfolio.github.io/pic/WEB.jpeg" />
+    <meta property="og:url" content="https://abdelrahman-portfolio.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/webp" href="home/af.webp" />
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Q7FCBQ5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="preload" as="image" href="home/portrait.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="home/index.css" />
+    <script src="home/shared.js" defer></script>
+    <script src="home/index.js" defer></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute; width: 0; height: 0" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24">
         <path
-          d="M40 42H10V69L37 111H54"
+          d="M3 12h17M12 4l8 8-8 8"
           fill="none"
-          stroke="#444"
-          stroke-width="10"
-          stroke-linejoin="round"/>
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap topbar">
+        <a href="index.html" class="logo" aria-label="Abdelrahman Ahmed, home">
+          <img src="home/af.webp" width="195" height="146" alt="AF Logo" />
+        </a>
+        <nav id="mobileNav" aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="posts.html">Posts</a>
+          <a href="videos.html">Reels</a>
+          <a href="campaigns.html">Campaigns</a>
+          <a href="personal-branding.html">My Personal Branding</a>
+          <a class="nav-contact" href="#contact">Contact Me</a>
+        </nav>
+        <a href="#contact" class="button"
+          ><span class="button-face"
+            >LET'S TALK <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg></span
+        ></a>
+        <button
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-controls="mobileNav"
+          aria-expanded="false"
+          type="button"
+        >
+          <span class="button-face"><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="wrap intro">
+          <div class="hero-copy hero-content">
+            <p class="eyebrow">WELCOME TO MY CREATIVE WORLD</p>
+            <h1 id="title"><span class="first-name">Abdelrahman</span> <span>Ahmed</span></h1>
+            <div class="roles hero-role">
+              Content Creator
+              <span class="role-separator">|</span>
+              Copywriter
+              <span class="role-separator">|</span>
+              Content Strategist
+            </div>
+            <p class="pitch hero-description">
+              Content Creator &amp; Strategist across agency and freelance work, having worked with 35+ brands
+              across the Egyptian, Gulf, and Palestinian markets.
 
-        <g fill="url(#steel)">
+              <br />
 
-          <rect
-            x="3"
-            y="32"
-            width="16"
-            height="22"
-            rx="4"/>
+              I specialize in writing scripts, ad copy, and social media content in both Arabic and English,
+              backed by performance marketing insights.
 
-          <rect
-            x="42"
-            y="109"
-            width="24"
-            height="50"
-            rx="9"/>
+              <br />
 
-        </g>
+              I turn brand goals into research-backed content strategies, creative concepts, and ready-to-shoot
+              scripts, collaborating closely with designers, videographers, and editors from the initial brief
+              to final publication.
+            </p>
 
-        <circle cx="52" cy="125" r="5" fill="#111"/>
+            <div class="hero-highlights">
+              <div class="hero-highlight">
+                <span class="hero-highlight-label"> Content </span>
 
-        <circle cx="61" cy="128" r="2" fill="red"/>
+                <strong> Arabic &amp; English </strong>
+              </div>
 
-      </svg>
+              <div class="hero-highlight">
+                <span class="hero-highlight-label"> Markets </span>
 
-      <!-- ========================================
-           YOUR PHOTO - GREEN.PNG
-      ======================================== -->
+                <strong> Egypt · Gulf · Palestine </strong>
+              </div>
+            </div>
+            <div class="actions hero-actions">
+              <a href="#work" class="button"><span class="button-face">EXPLORE MY WORK</span></a
+              ><a href="#industries" class="button"><span class="button-face">INDUSTRIES</span></a>
+            </div>
+          </div>
+          <!-- Separate depth planes share the same 600-unit coordinate system. -->
+          <div class="stage">
+            <div class="scene">
+              <div class="rig">
+                <canvas width="480" height="600" aria-hidden="true"></canvas>
+                <img
+                  class="rig-backup"
+                  src="home/gimbal.webp"
+                  width="840"
+                  height="1050"
+                  alt=""
+                  draggable="false"
+                />
+                <div class="phone-screen">
+                  <img
+                    id="profilePhoto"
+                    src="home/portrait.webp"
+                    width="810"
+                    height="1440"
+                    alt="Abdelrahman Ahmed"
+                    fetchpriority="high"
+                    draggable="false"
+                  />
+                  <svg viewBox="0 0 498 984" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+                        <stop stop-opacity=".6" />
 
-      <div class="phone-screen">
+                        <stop offset=".13" stop-opacity="0" />
 
-        <img
-          id="profilePhoto"
-          src="pic/green.png"
-          width="1086"
-          height="1448"
-          alt="Abdelrahman Ahmed"
-          fetchpriority="high"
-          draggable="false">
+                        <stop offset=".76" stop-opacity="0" />
 
-        <span class="missing">
-          Abdelrahman Ahmed
-        </span>
+                        <stop offset="1" stop-opacity=".65" />
+                      </linearGradient>
+                      <radialGradient id="rec-glow">
+                        <stop offset="0.25" stop-color="#ff2525" stop-opacity=".65" />
+                        <stop offset="1" stop-color="#ff2525" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
 
-        <!-- CAMERA INTERFACE -->
+                    <rect width="498" height="984" fill="url(#shade)" />
 
-        <svg
-          viewBox="0 0 498 984"
-          aria-hidden="true">
+                    <!-- DYNAMIC ISLAND -->
 
-          <defs>
+                    <rect x="178" y="15" width="142" height="39" rx="20" fill="#030303" />
 
-            <linearGradient
-              id="shade"
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="1">
+                    <circle cx="298" cy="34" r="10" fill="#151823" />
 
-              <stop stop-opacity=".6"/>
+                    <circle cx="300" cy="32" r="3" fill="#56607a" />
 
-              <stop offset=".13" stop-opacity="0"/>
+                    <!-- REC -->
 
-              <stop offset=".76" stop-opacity="0"/>
+                    <g class="rec-light">
+                      <circle cx="54" cy="41" r="18" fill="url(#rec-glow)" />
+                      <circle cx="54" cy="41" r="8" fill="#ff3535" />
+                    </g>
 
-              <stop offset="1" stop-opacity=".65"/>
+                    <g fill="white" font-family="Arial" font-weight="bold" font-size="21">
+                      <text x="73" y="49">REC</text>
 
-            </linearGradient>
+                      <text x="363" y="49">4K</text>
 
-          </defs>
+                      <!-- BATTERY -->
 
-          <rect
-            width="498"
-            height="984"
-            fill="url(#shade)"/>
+                      <rect x="406" y="33" width="35" height="16" fill="none" stroke="white" stroke-width="2" />
 
-          <!-- DYNAMIC ISLAND -->
+                      <rect x="409" y="36" width="27" height="10" />
 
-          <rect
-            x="178"
-            y="15"
-            width="142"
-            height="39"
-            rx="20"
-            fill="#030303"/>
+                      <rect x="444" y="37" width="3" height="8" />
 
-          <circle
-            cx="298"
-            cy="34"
-            r="10"
-            fill="#151823"/>
+                      <!-- FOCUS CORNERS -->
 
-          <circle
-            cx="300"
-            cy="32"
-            r="3"
-            fill="#56607a"/>
-
-          <!-- REC -->
-
-          <circle
-            cx="54"
-            cy="41"
-            r="8"
-            fill="#ff3535"/>
-
-          <g
-            fill="white"
-            font-family="Arial"
-            font-weight="bold"
-            font-size="21">
-
-            <text x="73" y="49">REC</text>
-
-            <text x="363" y="49">4K</text>
-
-            <!-- BATTERY -->
-
-            <rect
-              x="406"
-              y="33"
-              width="35"
-              height="16"
-              fill="none"
-              stroke="white"
-              stroke-width="2"/>
-
-            <rect
-              x="409"
-              y="36"
-              width="27"
-              height="10"/>
-
-            <rect
-              x="444"
-              y="37"
-              width="3"
-              height="8"/>
-
-            <!-- FOCUS CORNERS -->
-
-            <path
-              d="M57 106H30V133
+                      <path
+                        d="M57 106H30V133
                  M441 106H468V133
                  M30 744V771H57
                  M468 744V771H441"
-              fill="none"
-              stroke="white"
-              stroke-width="2.5"/>
-
-            <!-- RECORD BUTTON -->
-
-            <circle
-              cx="249"
-              cy="881"
-              r="51"
-              fill="#111"
-              stroke="white"
-              stroke-width="5"/>
-
-            <circle
-              cx="249"
-              cy="881"
-              r="42"
-              fill="#ff3935"/>
-
-            <!-- HOME INDICATOR -->
-
-            <rect
-              x="173"
-              y="955"
-              width="152"
-              height="7"
-              rx="4"/>
-
-          </g>
-
-        </svg>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- ========================================
-     BRANDS
-======================================== -->
-
-<section class="brand-wall">
-
-  <div class="brand-wall-heading">
-
-    <div class="eyebrow">
-      TRUSTED COLLABORATIONS
-    </div>
-
-    <h2>
-      Brands I've <span>worked with.</span>
-    </h2>
-
-    <p>
-      Building creative content and meaningful connections
-      across different industries and markets.
-    </p>
-
-    <div class="brand-counter" aria-label="37 brands worked with">
-
-      <div
-        class="brand-counter-number"
-        id="brand-counter"
-        data-target="37">37</div>
-
-      <div class="brand-counter-copy">
-
-        Brands I've worked with
-
-        <span>Across different industries</span>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="brand-marquee right">
-
-    <div class="brand-track" id="brand-row-1"></div>
-
-  </div>
-
-  <div class="brand-marquee left">
-
-    <div class="brand-track" id="brand-row-2"></div>
-
-  </div>
-
-</section>
-
-<!-- ========================================
-     SELECTED WORK
-======================================== -->
-
-<section class="content work-section" id="work">
-
-  <div class="work-intro">
-
-    <h2>
-      Explore my<br>
-      <span>creative work.</span>
-    </h2>
-
-  </div>
-
-  <div class="projects">
-
-    <a href="posts.html" class="project">
-
-      <div class="project-visual">
-
-        <img
-          src="pic/okay/posts.jpg"
-          alt="Social Media Posts portfolio cover"
-          loading="lazy">
-
-      </div>
-
-      <h3>Social Media Posts</h3>
-
-      <p>
-        Static designs, carousels, and creative social content.
-      </p>
-
-    </a>
-
-    <a href="videos.html" class="project">
-
-      <div class="project-visual">
-
-        <img
-          src="pic/okay/reels.png"
-          alt="Reels portfolio cover"
-          loading="lazy">
-
-      </div>
-
-      <h3>Reels</h3>
-
-      <p>
-        Reels, video concepts, scripts, and storytelling.
-      </p>
-
-    </a>
-
-    <a href="campaigns.html" class="project">
-
-      <div class="project-visual">
-
-        <img
-          src="pic/okay/campains.png"
-          alt="Creative Campaigns portfolio cover"
-          loading="lazy">
-
-      </div>
-
-      <h3>Creative Campaigns</h3>
-
-      <p>
-        Creative concepts built around marketing objectives.
-      </p>
-
-    </a>
-
-    <a href="personal-branding.html" class="project">
-
-      <div class="project-visual">
-
-        <img
-          src="pic/okay/personal.png"
-          alt="My Personal Branding portfolio cover"
-          loading="lazy">
-
-      </div>
-
-      <h3>My Personal Branding</h3>
-
-      <p>
-        Driven by a passion for content creation.
-      </p>
-
-    </a>
-
-  </div>
-
-</section>
-
-<!-- ========================================
-     INDUSTRIES
-======================================== -->
-
-<section class="content industries-section" id="industries">
-
-  <div class="industries-intro">
-
-    <div class="section-label">
-      INDUSTRIES I'VE WORKED WITH
-    </div>
-
-    <h2>
-      Different challenges<br>
-      <span>Smarter ideas</span>
-    </h2>
-
-    <p>
-      Experience across different sectors, audiences, and brand
-      categories, adapting the message and creative direction
-      to fit each industry.
-    </p>
-
-  </div>
-
-  <div class="industries-grid">
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-heart-pulse"></i>
-      </span>
-      <h3>Healthcare &amp; Pharmacy</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-dumbbell"></i>
-      </span>
-      <h3>Fitness &amp; Gyms</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-utensils"></i>
-      </span>
-      <h3>Food &amp; Beverage</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-plane"></i>
-      </span>
-      <h3>Travel &amp; Tourism</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-house"></i>
-      </span>
-      <h3>Architecture, Interior &amp; Exterior Design</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-helmet-safety"></i>
-      </span>
-      <h3>Construction &amp; Building</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-shirt"></i>
-      </span>
-      <h3>Fashion</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-droplet"></i>
-      </span>
-      <h3>Skincare &amp; Beauty</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-hand-holding-heart"></i>
-      </span>
-      <h3>Charitable Organizations</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-regular fa-newspaper"></i>
-      </span>
-      <h3>News &amp; Media</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-microchip"></i>
-      </span>
-      <h3>Technology</h3>
-    </article>
-
-    <article class="industry-card">
-      <span class="industry-icon">
-        <i class="fa-solid fa-industry"></i>
-      </span>
-      <h3>Industrial &amp; Manufacturing</h3>
-    </article>
-
-  </div>
-
-</section>
-
-<!-- ========================================
-     CONTACT
-======================================== -->
-
-<section class="contact-section" id="contact">
-
-  <div class="contact-card">
-
-    <h2>CONTACT ME</h2>
-
-    <div class="contact-details">
-
-      <div class="contact-item contact-email">
-
-        <span>Email Address</span>
-
-        <a href="mailto:abdelrahmanfathy105@gmail.com?subject=Portfolio%20Inquiry">
-          abdelrahmanfathy105@gmail.com
-        </a>
-
-      </div>
-
-      <div class="contact-item">
-
-        <span>Phone Number</span>
-
-        <details class="phone-dropdown">
-
-          <summary>+201110051477</summary>
-
-          <div class="phone-options">
-
-            <a href="tel:+201110051477">
-              <i class="fa-solid fa-phone"></i>
-              &nbsp; Call
-            </a>
-
-            <a
-              href="https://wa.me/201110051477"
-              target="_blank"
-              rel="noopener noreferrer">
-
-              <i class="fa-brands fa-whatsapp"></i>
-              &nbsp; WhatsApp
-
-            </a>
-
+                        fill="none"
+                        stroke="white"
+                        stroke-width="2.5"
+                      />
+
+                      <!-- RECORD BUTTON -->
+
+                      <circle cx="249" cy="881" r="51" fill="#111" stroke="white" stroke-width="5" />
+
+                      <circle cx="249" cy="881" r="42" fill="#ff3935" />
+
+                      <!-- HOME INDICATOR -->
+
+                      <rect x="173" y="955" width="152" height="7" rx="4" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="props" aria-hidden="true">
+                <div class="prop slate"><img src="home/slate.webp" width="400" height="400" alt="" /></div>
+                <div class="prop play"><img src="home/play.webp" width="344" height="344" alt="" /></div>
+                <div class="prop hash"><img src="home/hash.webp" width="256" height="256" alt="" /></div>
+                <span class="ball b1"></span>
+                <span class="ball b2"></span>
+                <span class="ball b3"></span>
+                <span class="glint g1"></span>
+                <span class="glint g2"></span>
+              </div>
+            </div>
           </div>
-
-        </details>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="social-strip">
-
-    <a
-      class="social-icon instagram"
-      href="https://www.instagram.com/abdelrahmanvlogs?avpt=ZmQxc25id2MxeXI3&amp;utm_source=qr"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Instagram">
-
-      <i class="fa-brands fa-instagram"></i>
-
-    </a>
-
-    <a
-      class="social-icon tiktok"
-      href="https://www.tiktok.com/@abdelrahmanvlogs?_r=1&amp;_t=ZS-9BeBJzV00If"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="TikTok">
-
-      <i class="fa-brands fa-tiktok"></i>
-
-    </a>
-
-    <a
-      class="social-icon facebook"
-      href="https://www.facebook.com/share/19maD9t3bC/?mibextid=wwXIfr"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Facebook">
-
-      <i class="fa-brands fa-facebook-f"></i>
-
-    </a>
-
-    <a
-      class="social-icon youtube"
-      href="https://youtube.com/@abdelrahmanvlogs?si=ERhWOYag0dkj9OPX"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="YouTube">
-
-      <span class="youtube-mark">
-        <i class="fa-solid fa-play"></i>
-      </span>
-
-    </a>
-
-    <a
-      class="social-icon linkedin"
-      href="https://www.linkedin.com/in/abdelrahman-ahmed-3b91451b9?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="LinkedIn">
-
-      <i class="fa-brands fa-linkedin-in"></i>
-
-    </a>
-
-  </div>
-
-</section>
-
-</main>
-
-<footer>
-
-  <strong>ABDELRAHMAN AHMED</strong>
-
-  <span>
-    Content Creator · Copywriter · Creative Strategist
-  </span>
-
-</footer>
-
-<!-- ========================================
-     WEBSITE JAVASCRIPT
-======================================== -->
-
-<script>
-
-/* PROFILE IMAGE */
-
-(()=>{
-
-  const photo=document.getElementById("profilePhoto");
-
-  const alternatives=[
-
-    "pic/green.PNG",
-
-    "pic/green.jpg",
-
-    "pic/green.jpeg",
-
-    "pic/green.webp",
-
-    "pic/green.JPG",
-
-    "pic/green.JPEG",
-
-    "pic/ana%20so8ir.jpg",
-
-    "pic/ana%20kber.jpg"
-
-  ];
-
-  function retry(){
-
-    if(!photo.complete||photo.naturalWidth)return;
-
-    if(alternatives.length){
-
-      photo.src=alternatives.shift();
-
-    }else{
-
-      photo.style.display="none";
-
-      photo.parentElement.classList.add("no-photo");
-
-    }
-
-  }
-
-  photo.addEventListener("error",retry);
-
-  retry();
-
-})();
-
-/* MOBILE MENU */
-
-const menuToggle=document.getElementById("menuToggle");
-
-const mobileNav=document.getElementById("mobileNav");
-
-function closeMobileMenu(){
-
-  mobileNav.classList.remove("open");
-
-  menuToggle.setAttribute("aria-expanded","false");
-
-  menuToggle.setAttribute(
-    "aria-label",
-    "Open navigation menu"
-  );
-
-}
-
-menuToggle.addEventListener("click",()=>{
-
-  const open=mobileNav.classList.toggle("open");
-
-  menuToggle.setAttribute(
-    "aria-expanded",
-    String(open)
-  );
-
-  menuToggle.setAttribute(
-    "aria-label",
-    open?"Close navigation menu":"Open navigation menu"
-  );
-
-  try{
-
-    sessionStorage.setItem("pf_menu_tapped","1");
-
-  }catch(e){}
-
-  menuToggle.classList.remove("menu-pulse");
-
-});
-
-mobileNav.querySelectorAll("a").forEach(link=>{
-
-  link.addEventListener("click",closeMobileMenu);
-
-});
-
-document.addEventListener("click",event=>{
-
-  if(
-
-    !mobileNav.contains(event.target)&&
-
-    !menuToggle.contains(event.target)
-
-  ){
-
-    closeMobileMenu();
-
-  }
-
-  document.querySelectorAll(".phone-dropdown[open]")
-  .forEach(menu=>{
-
-    if(!menu.contains(event.target)){
-
-      menu.removeAttribute("open");
-
-    }
-
-  });
-
-});
-
-document.addEventListener("keydown",event=>{
-
-  if(event.key==="Escape"){
-
-    closeMobileMenu();
-
-    document.querySelectorAll(".phone-dropdown[open]")
-    .forEach(menu=>menu.removeAttribute("open"));
-
-  }
-
-});
-
-window.addEventListener("resize",()=>{
-
-  if(window.innerWidth>750){
-
-    closeMobileMenu();
-
-  }
-
-});
-
-/* BRAND LOGOS */
-
-const logoScales={
-
-  3:1.10,
-  8:1.25,
-  11:1.12,
-  13:1.15,
-  14:1.18,
-  22:1.20,
-  23:1.15,
-  24:1.12,
-  29:1.15,
-  30:1.35,
-  32:1.12,
-  33:1.12,
-  35:1.20,
-  36:1.20,
-  37:1.15
-
-};
-
-function createBrandRow(trackId,start,end){
-
-  const track=document.getElementById(trackId);
-
-  for(let copy=0;copy<2;copy++){
-
-    const set=document.createElement("div");
-
-    set.className="brand-set";
-
-    if(copy===1){
-
-      set.setAttribute("aria-hidden","true");
-
-    }
-
-    for(let i=start;i<=end;i++){
-
-      const img=document.createElement("img");
-
-      img.src=`logos/${i}.png`;
-
-      img.alt=copy===0?`Brand ${i}`:"";
-
-      img.draggable=false;
-
-      img.decoding="async";
-
-      img.style.setProperty(
-        "--logo-scale",
-        logoScales[i]||1
-      );
-
-      img.onerror=()=>{
-
-        img.style.display="none";
-
-      };
-
-      set.appendChild(img);
-
-    }
-
-    track.appendChild(set);
-
-  }
-
-}
-
-createBrandRow("brand-row-1",1,19);
-
-createBrandRow("brand-row-2",20,37);
-
-/* BRAND COUNTER */
-
-const reduceMotion=window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-);
-
-const counter=document.getElementById("brand-counter");
-
-if(!reduceMotion.matches&&"IntersectionObserver" in window){
-
-  counter.textContent="0";
-
-  const counterObserver=new IntersectionObserver(entries=>{
-
-    if(!entries[0].isIntersecting)return;
-
-    counterObserver.disconnect();
-
-    const target=Number(counter.dataset.target);
-
-    const start=performance.now();
-
-    function updateCounter(now){
-
-      const progress=Math.min((now-start)/3000,1);
-
-      const eased=1-Math.pow(1-progress,3);
-
-      counter.textContent=Math.round(target*eased);
-
-      if(progress<1){
-
-        requestAnimationFrame(updateCounter);
-
-      }
-
-    }
-
-    requestAnimationFrame(updateCounter);
-
-  });
-
-  counterObserver.observe(counter);
-
-}
-
-/* SCROLL REVEAL */
-
-if(!reduceMotion.matches&&"IntersectionObserver" in window){
-
-  const observer=new IntersectionObserver(entries=>{
-
-    entries.forEach(entry=>{
-
-      if(!entry.isIntersecting)return;
-
-      entry.target.classList.add("visible");
-
-      if(entry.target.classList.contains("project")){
-
-        setTimeout(()=>{
-
-          entry.target.classList.add("proj-flash");
-
-          setTimeout(()=>{
-
-            entry.target.classList.remove("proj-flash");
-
-          },1100);
-
-        },450);
-
-      }
-
-      observer.unobserve(entry.target);
-
-    });
-
-  },{threshold:.12});
-
-  document.querySelectorAll(
-
-    ".brand-wall-heading,.work-intro,.project,"+
-
-    ".industries-intro,.industry-card,.contact-card"
-
-  ).forEach(el=>{
-
-    el.classList.add("reveal");
-
-    observer.observe(el);
-
-  });
-
-}
-
-/* TYPEWRITER */
-
-if(!reduceMotion.matches){
-
-  const role=document.querySelector(".hero-role");
-
-  const walker=document.createTreeWalker(
-    role,
-    NodeFilter.SHOW_TEXT
-  );
-
-  const nodes=[];
-
-  while(walker.nextNode()){
-
-    nodes.push(walker.currentNode);
-
-  }
-
-  const chars=[];
-
-  nodes.forEach(node=>{
-
-    const fragment=document.createDocumentFragment();
-
-    node.textContent.replace(/\s+/g," ")
-    .split("").forEach(letter=>{
-
-      const span=document.createElement("span");
-
-      span.textContent=letter;
-
-      span.style.opacity="0";
-
-      chars.push(span);
-
-      fragment.appendChild(span);
-
-    });
-
-    node.replaceWith(fragment);
-
-  });
-
-  let i=0;
-
-  setTimeout(()=>{
-
-    const timer=setInterval(()=>{
-
-      if(i>=chars.length){
-
-        clearInterval(timer);
-
-        return;
-
-      }
-
-      chars[i++].style.opacity="1";
-
-    },23);
-
-  },900);
-
-}
-
-/* NEON ANIMATION */
-
-if(!reduceMotion.matches){
-
-  let initialTime=Date.now();
-
-  try{
-
-    const saved=Number(
-      sessionStorage.getItem("pf_neon_t0")
-    );
-
-    if(saved&&saved<=Date.now()){
-
-      initialTime=saved;
-
-    }else{
-
-      sessionStorage.setItem(
-        "pf_neon_t0",
-        String(initialTime)
-      );
-
-    }
-
-  }catch(e){}
-
-  function schedulePulse(){
-
-    const mobile=window.innerWidth<=750;
-
-    const first=mobile?240000:120000;
-
-    const every=180000;
-
-    const elapsed=Date.now()-initialTime;
-
-    const delay=elapsed<first
-      ?first-elapsed
-      :every-((elapsed-first)%every);
-
-    setTimeout(()=>{
-
-      if(!document.hidden){
-
-        let clicked=false;
-
-        try{
-
-          clicked=sessionStorage.getItem(
-            "pf_menu_tapped"
-          )==="1";
-
-        }catch(e){}
-
-        const target=mobile
-          ?menuToggle
-          :document.querySelector(".contact-link");
-
-        const className=mobile
-          ?"menu-pulse"
-          :"neon-pulse";
-
-        if(target&&(!mobile||!clicked)){
-
-          target.classList.remove(className);
-
-          void target.offsetWidth;
-
-          target.classList.add(className);
-
-        }
-
-      }
-
-      schedulePulse();
-
-    },delay+50);
-
-  }
-
-  schedulePulse();
-
-}
-
-</script>
-
-<!-- ========================================
-     REALISTIC THREE.JS GIMBAL
-======================================== -->
-
-<script type="module">
-
-import * as T from
-"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
-
-async function gimbal(){
-
-  const el=document.querySelector(".rig");
-
-  const renderer=new T.WebGLRenderer({
-
-    alpha:true,
-
-    antialias:true,
-
-    powerPreference:"low-power"
-
-  });
-
-  const scene=new T.Scene();
-
-  const cam=new T.PerspectiveCamera(
-
-    23.49,
-
-    1296/1580,
-
-    10,
-
-    8000
-
-  );
-
-  cam.position.set(-48,-163,3800);
-
-  /* ========================================
-     BLACK AND SILVER MATERIALS
-  ======================================== */
-
-  function finish(base,shine){
-
-    return new T.ShaderMaterial({
-
-      uniforms:{
-
-        base:{value:base},
-
-        shine:{value:shine}
-
-      },
-
-      vertexShader:`
-
-        varying vec3 n;
-        varying vec3 p;
-
-        void main(){
-
-          n=normalMatrix*normal;
-
-          vec4 pos=
-          modelViewMatrix*vec4(position,1.);
-
-          p=pos.xyz;
-
-          gl_Position=
-          projectionMatrix*pos;
-
-        }
-
-      `,
-
-      fragmentShader:`
-
-        varying vec3 n;
-        varying vec3 p;
-
-        uniform float base;
-        uniform float shine;
-
-        float band(float d,float w){
-
-          return exp(-d*d/(w*w));
-
-        }
-
-        void main(){
-
-          vec3 N=normalize(n);
-
-          vec3 V=normalize(-p);
-
-          vec3 r=reflect(-V,N);
-
-          float edge=pow(
-            1.-clamp(dot(N,V),0.,1.),
-            3.
-          );
-
-          float d=dot(
-            N,
-            normalize(vec3(-.65,.98,.51))
-          );
-
-          float a=(1.-shine)*.24;
-
-          float light=
-            .66*band(r.x+.17*r.y+.72,.09+a)
-            +.58*band(r.x+.27*r.y-.5,.036+a)
-            +.8*band(r.y-.82,.07+a)
-            +.32*band(r.y+.98,.05+a)
-            +.36*band(r.x+.31,.28)*band(r.y-.22,.39);
-
-          float gray=
-            base*(
-              .54+
-              .55*d+
-              .38*edge+
-              light*(.48+shine)
-            )
-
-            +light*(.065+.41*shine)
-
-            +edge*.12
-
-            +.21*smoothstep(
-              .6,
-              1.,
-              abs(N.x-.14*N.y)
-            );
-
-          gl_FragColor=vec4(
-            vec3(gray),
-            1.
-          );
-
-        }
-
-      `
-
-    });
-
-  }
-
-  const dark=finish(.075,.15);
-
-  const rubber=finish(.025,.04);
-
-  const alloy=finish(.215,.45);
-
-  const metal=finish(.26,.8);
-
-  const silver=finish(.49,.85);
-
-  const red=new T.MeshBasicMaterial({
-    color:0xff3322
-  });
-
-  const q=Math.PI/2;
-
-  /* ========================================
-     GIMBAL JOINTS
-  ======================================== */
-
-  function group(parent,x,y,z){
-
-    const g=new T.Group();
-
-    g.position.set(x,y,z);
-
-    parent.add(g);
-
-    return g;
-
-  }
-
-  const grip=group(scene,0,-833,-115);
-
-  const arm=group(grip,0,183,0);
-
-  const mount=group(arm,0,614,0);
-
-  const phone=group(mount,0,0,25);
-
-  /* ========================================
-     GEOMETRY HELPERS
-  ======================================== */
-
-  function part(
-    parent,
-    geo,
-    mat,
-    x,y,z,
-    rx=0,
-    rz=0
-  ){
-
-    const mesh=new T.Mesh(geo,mat);
-
-    mesh.position.set(x,y,z);
-
-    mesh.rotation.set(rx,0,rz);
-
-    parent.add(mesh);
-
-    return mesh;
-
-  }
-
-  function disk(
-    parent,
-    r,d,
-    mat,
-    x,y,z,
-    rx=0,
-    rz=0
-  ){
-
-    return part(
-
-      parent,
-
-      new T.CylinderGeometry(r,r,d,48),
-
-      mat,
-
-      x,y,z,
-
-      rx,rz
-
-    );
-
-  }
-
-  function shape(w,h,r){
-
-    const s=new T.Shape();
-
-    const x=w/2-r;
-
-    const y=h/2-r;
-
-    s.absarc(x,y,r,0,q);
-
-    s.absarc(-x,y,r,q,2*q);
-
-    s.absarc(-x,-y,r,2*q,3*q);
-
-    s.absarc(x,-y,r,3*q,4*q);
-
-    s.closePath();
-
-    return s;
-
-  }
-
-  function solid(
-    parent,
-    s,
-    d,b,
-    mat,
-    x,y,z
-  ){
-
-    const geo=new T.ExtrudeGeometry(s,{
-
-      depth:d-2*b,
-
-      bevelSize:b,
-
-      bevelThickness:b,
-
-      bevelSegments:4,
-
-      curveSegments:10
-
-    });
-
-    geo.translate(0,0,b-d/2);
-
-    part(parent,geo,mat,x,y,z);
-
-  }
-
-  function box(
-    parent,
-    w,h,d,
-    r,b,
-    mat,
-    x,y,z
-  ){
-
-    solid(
-
-      parent,
-
-      shape(w-2*b,h-2*b,r-b),
-
-      d,b,
-
-      mat,
-
-      x,y,z
-
-    );
-
-  }
-
-  /* ========================================
-     GIMBAL HANDLE
-  ======================================== */
-
-  const profile=[
-
-    [104,-317],
-
-    [108,-111],
-
-    [116,-78],
-
-    [134,-5],
-
-    [137,27],
-
-    [137,84],
-
-    [131,110],
-
-    [109,155],
-
-    [99,161],
-
-    [0,161]
-
-  ];
-
-  part(
-
-    grip,
-
-    new T.LatheGeometry(
-
-      profile.map(([x,y])=>new T.Vector2(x,y)),
-
-      64
-
-    ),
-
-    alloy,
-
-    0,0,0
-
-  );
-
-  /* CONTROL PANEL */
-
-  box(
-    grip,
-    177,197,26,
-    75,7,
-    dark,
-    0,32,125
-  );
-
-  box(
-    grip,
-    170,190,19,
-    72,6,
-    alloy,
-    0,32,131
-  );
-
-  /* BUTTONS */
-
-  for(const [x,y,r,m] of [
-
-    [51,28,19,red],
-
-    [51,81,18,metal],
-
-    [0,-24,23,metal]
-
-  ]){
-
-    disk(grip,r+2,6,rubber,x,y,143,q);
-
-    disk(grip,r,9,dark,x,y,147,q);
-
-    disk(grip,r*.5,2,m,x,y,152,q);
-
-  }
-
-  /* JOYSTICK */
-
-  disk(grip,45,8,rubber,-21,64,144,q);
-
-  disk(grip,35,24,dark,-21,64,159,q);
-
-  for(let r=6;r<34;r+=5){
-
-    part(
-
-      grip,
-
-      new T.TorusGeometry(r,1.3,5,36),
-
-      rubber,
-
-      -21,64,171
-
-    );
-
-  }
-
-  /* INDICATORS */
-
-  for(let x of [-11,0,11]){
-
-    disk(grip,3,4,silver,x,111,141,q);
-
-  }
-
-  /* LOWER MOTOR */
-
-  disk(grip,99,21,dark,0,169,0);
-
-  disk(grip,101,13,silver,0,182,0);
-
-  disk(arm,102,77,metal,0,48,0);
-
-  disk(arm,88,9,dark,0,89,0);
-
-  /* ========================================
-     METAL ARM
-  ======================================== */
-
-  const beam=new T.Shape();
-
-  beam.moveTo(0,18);
-
-  beam.lineTo(-167,26);
-
-  beam.quadraticCurveTo(
-    -222,28,
-    -254,70
-  );
-
-  beam.lineTo(-459,327);
-
-  beam.quadraticCurveTo(
-    -489,364,
-    -489,410
-  );
-
-  beam.lineTo(-489,596);
-
-  beam.lineTo(-405,596);
-
-  beam.lineTo(-405,411);
-
-  beam.quadraticCurveTo(
-    -405,389,
-    -391,372
-  );
-
-  beam.lineTo(-197,135);
-
-  beam.quadraticCurveTo(
-    -181,115,
-    -158,111
-  );
-
-  beam.lineTo(0,82);
-
-  beam.closePath();
-
-  solid(
-    arm,
-    beam,
-    134,12,
-    alloy,
-    0,0,0
-  );
-
-  /* SIDE MOTOR */
-
-  for(const [r,d,x,m] of [
-
-    [108,125,-444,metal],
-
-    [86,8,-510,dark],
-
-    [76,8,-515,alloy],
-
-    [60,7,-518,dark],
-
-    [109,6,-503,silver],
-
-    [109,11,-400,silver],
-
-    [107,6,-391,dark],
-
-    [96,12,-377,dark]
-
-  ]){
-
-    disk(
-      arm,
-      r,d,
-      m,
-      x,614,0,
-      0,q
-    );
-
-  }
-
-  /* PHONE MOUNT */
-
-  disk(
-    mount,
-    76,130,
-    alloy,
-    -306,0,0,
-    0,q
-  );
-
-  box(
-    mount,
-    340,131,88,
-    27,9,
-    alloy,
-    -140,0,0
-  );
-
-  disk(
-    mount,
-    128,74,
-    dark,
-    0,0,25,
-    q
-  );
-
-  /* ========================================
-     SMARTPHONE BODY
-  ======================================== */
-
-  box(
-    phone,
-    568,160,37,
-    19,4,
-    dark,
-    0,0,34
-  );
-
-  /* SILVER FRAME */
-
-  box(
-    phone,
-    536,1022,73,
-    76,9,
-    silver,
-    0,36,90
-  );
-
-  /* BLACK BEZEL */
-
-  box(
-    phone,
-    528,1014,12,
-    73,4,
-    rubber,
-    0,36,125
-  );
-
-  box(
-    phone,
-    511,997,7,
-    67,2,
-    dark,
-    0,36,130
-  );
-
-  /* PHONE CLAMPS */
-
-  for(let side of [-1,1]){
-
-    box(
-      phone,
-      36,183,127,
-      16,5,
-      alloy,
-      side*275,0,78
-    );
-
-    box(
-      phone,
-      32,174,21,
-      13,4,
-      dark,
-      side*270,0,136
-    );
-
-    box(
-      phone,
-      21,155,8,
-      9,2,
-      alloy,
-      side*270,0,146
-    );
-
-  }
-
-  /* POWER AND VOLUME BUTTONS */
-
-  for(let [x,y,l] of [
-
-    [-269,313,52],
-
-    [-269,208,78],
-
-    [-269,111,78],
-
-    [269,170,114]
-
-  ]){
-
-    box(
-      phone,
-      9,l,25,
-      4,2,
-      silver,
-      x,y+36,90
-    );
-
-  }
-
-  /* ========================================
-     REAL PHOTO SCREEN
-
-     HTML IMAGE ABOVE WEBGL
-  ======================================== */
-
-  const view=el.querySelector(".rig-view");
-
-  const screenBox=el.querySelector(".phone-screen");
-
-  view.prepend(renderer.domElement);
-
-  renderer.domElement.setAttribute(
-    "aria-hidden",
-    "true"
-  );
-
-  const viewport=new T.Matrix4();
-
-  const projected=new T.Matrix4();
-
-  const local=new T.Matrix4()
-
-    .makeTranslation(-249,528,135)
-
-    .scale(new T.Vector3(1,-1,1));
-
-  function resize(){
-
-    const w=view.clientWidth;
-
-    const h=view.clientHeight;
-
-    if(!w||!h)return;
-
-    renderer.setPixelRatio(
-
-      Math.min(
-
-        2,
-
-        Math.max(
-          1.4,
-          window.devicePixelRatio||1
-        )
-
-      )
-
-    );
-
-    renderer.setSize(w,h,false);
-
-    viewport
-
-      .makeTranslation(w/2,h/2,0)
-
-      .scale(new T.Vector3(w/2,-h/2,1));
-
-  }
-
-  /* ALIGN PHOTO WITH THE PHONE */
-
-  function draw(){
-
-    renderer.render(scene,cam);
-
-    projected
-
-      .copy(viewport)
-
-      .multiply(cam.projectionMatrix)
-
-      .multiply(cam.matrixWorldInverse)
-
-      .multiply(phone.matrixWorld)
-
-      .multiply(local);
-
-    const m=projected.elements.map(
-
-      value=>value/projected.elements[15]
-
-    );
-
-    m[2]=0;
-
-    m[6]=0;
-
-    m[8]=0;
-
-    m[9]=0;
-
-    m[11]=0;
-
-    m[14]=0;
-
-    m[10]=1;
-
-    screenBox.style.transform=
-
-      "matrix3d("+m.join(",")+")";
-
-    el.classList.add("ready");
-
-  }
-
-  /* ========================================
-     SMART MOTION SYSTEM
-  ======================================== */
-
-  const hero=el.closest(".hero");
-
-  const motion=matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  const gl=renderer.getContext();
-
-  const clamp=v=>Math.max(-1,Math.min(1,v));
-
-  let tx=0;
-  let ty=0;
-
-  let px=0;
-  let py=0;
-
-  let vx=0;
-  let vy=0;
-
-  let roll=0;
-  let rv=0;
-
-  let t=0;
-  let last=0;
-  let id=0;
-
-  let visible=true;
-
-  let phoneMode=false;
-
-  const mobile=
-
-    navigator.maxTouchPoints>0 && (
-
-      navigator.userAgentData?.mobile===true ||
-
-      /iPhone|iPod|Android.+Mobile|Windows Phone/i
-      .test(navigator.userAgent) ||
-
-      (
-
-        matchMedia(
-          "(pointer: coarse) and (hover: none)"
-        ).matches &&
-
-        Math.min(
-
-          window.screen.width,
-
-          window.screen.height
-
-        )<700
-
-      )
-
-    );
-
-  function active(){
-
-    return (
-
-      visible &&
-
-      !document.hidden &&
-
-      !motion.matches &&
-
-      !gl.isContextLost()
-
-    );
-
-  }
-
-  function wake(){
-
-    if(!id&&active()){
-
-      last=performance.now()-16;
-
-      id=requestAnimationFrame(frame);
-
-    }
-
-  }
-
-  /* ========================================
-     MOUSE MOVEMENT
-  ======================================== */
-
-  function point(e){
-
-    if(phoneMode)return;
-
-    const rect=el.getBoundingClientRect();
-
-    tx=clamp(
-
-      (e.clientX-rect.left-rect.width*.5)
-
-      /(rect.width*.72)
-
-    );
-
-    ty=clamp(
-
-      (e.clientY-rect.top-rect.height*.37)
-
-      /(rect.height*.54)
-
-    );
-
-  }
-
-  function center(){
-
-    if(!phoneMode){
-
-      tx=0;
-      ty=0;
-
-    }
-
-  }
-
-  hero.addEventListener(
-    "pointermove",
-    point,
-    {passive:true}
-  );
-
-  el.addEventListener(
-    "pointerdown",
-    point,
-    {passive:true}
-  );
-
-  hero.addEventListener(
-    "pointerleave",
-    center
-  );
-
-  hero.addEventListener(
-    "pointercancel",
-    center
-  );
-
-  hero.addEventListener("pointerup",e=>{
-
-    if(e.pointerType!=="mouse")center();
-
-  });
-
-  /* ========================================
-     MOBILE SENSOR SETTINGS
-     NO PERMISSION POPUP
-  ======================================== */
-
-  const canUseMotion=
-
-    mobile&&window.isSecureContext;
-
-  let listening=false;
-
-  let sensorTimer=0;
-
-  let gravity0=null;
-
-  let orientation0=null;
-
-  let baseX=0;
-  let baseY=0;
-
-  let impulseX=0;
-  let impulseY=0;
-
-  let lastGravity=-Infinity;
-
-  let low=null;
-
-  const dead=(n,d)=>
-
-    Math.sign(n)*Math.max(0,Math.abs(n)-d);
-
-  const finite=n=>
-
-    Number.isFinite(n)?n:0;
-
-  function activate(){
-
-    if(!phoneMode){
-
-      phoneMode=true;
-
-      resetPose();
-
-    }
-
-  }
-
-  function setTarget(){
-
-    const angle=-(
-
-      window.screen.orientation?.angle ??
-
-      window.orientation ??
-
-      0
-
-    )*Math.PI/180;
-
-    const x=baseX+impulseX;
-
-    const y=baseY+impulseY;
-
-    const nx=Math.tanh(
-
-      x*Math.cos(angle)-y*Math.sin(angle)
-
-    );
-
-    const ny=Math.tanh(
-
-      x*Math.sin(angle)+y*Math.cos(angle)
-
-    );
-
-    if(
-
-      Math.abs(nx-tx)<.012 &&
-
-      Math.abs(ny-ty)<.012 &&
-
-      !(nx===0&&ny===0&&(tx||ty))
-
-    ){
-
-      return;
-
-    }
-
-    tx=nx;
-
-    ty=ny;
-
-    wake();
-
-  }
-
-  function calm(){
-
-    impulseX=0;
-
-    impulseY=0;
-
-    setTarget();
-
-  }
-
-  function resetPose(){
-
-    clearTimeout(sensorTimer);
-
-    gravity0=null;
-
-    orientation0=null;
-
-    low=null;
-
-    lastGravity=-Infinity;
-
-    tx=0;
-    ty=0;
-
-    px=0;
-    py=0;
-
-    vx=0;
-    vy=0;
-
-    roll=0;
-    rv=0;
-
-    baseX=0;
-    baseY=0;
-
-    impulseX=0;
-    impulseY=0;
-
-    wake();
-
-  }
-
-  /* ========================================
-     ACCELEROMETER AND GYROSCOPE
-  ======================================== */
-
-  function readMotion(e){
-
-    if(!listening)return;
-
-    const a=e.acceleration;
-
-    const g=e.accelerationIncludingGravity;
-
-    const r=e.rotationRate;
-
-    const values=[
-
-      a?.x,
-      a?.y,
-      a?.z,
-
-      r?.alpha,
-      r?.beta,
-      r?.gamma,
-
-      g?.x,
-      g?.y,
-      g?.z
-
-    ];
-
-    if(!values.some(Number.isFinite))return;
-
-    activate();
-
-    const linear=[
-
-      a?.x,
-      a?.y,
-      a?.z
-
-    ].map(finite);
-
-    const measured=[
-
-      a?.x,
-      a?.y,
-      a?.z
-
-    ].some(Number.isFinite);
-
-    if(
-
-      g&&
-
-      [g.x,g.y,g.z].every(Number.isFinite)
-
-    ){
-
-      const raw=[g.x,g.y,g.z];
-
-      if(Math.hypot(...raw)>3){
-
-        const value=raw.map(
-
-          (n,i)=>n-linear[i]
-
-        );
-
-        if(!low){
-
-          low=value.slice();
-
-        }
-
-        for(let i=0;i<3;i++){
-
-          const smoothing=measured ? .32 : .12;
-
-          low[i]+=(value[i]-low[i])*smoothing;
-
-          if(!measured){
-
-            linear[i]=raw[i]-low[i];
-
-          }
-
-        }
-
-        if(!gravity0){
-
-          gravity0=low.slice();
-
-        }
-
-        const [dx,dy,dz]=low.map(
-
-          (n,i)=>n-gravity0[i]
-
-        );
-
-        const sign=
-
-          /iPhone|iPod/i.test(navigator.userAgent)
-
-          ?-1:1;
-
-        baseX=
-
-          sign*dead(dx,.027)*.48;
-
-        baseY=
-
-          sign*dead(
-
-            dy*gravity0[2]/9.81-
-
-            dz*gravity0[1]/9.81,
-
-            .027
-
-          )*.44;
-
-        lastGravity=performance.now();
-
-      }
-
-    }
-
-    /* SHAKE SENSITIVITY */
-
-    const [ax,ay,az]=linear.map(
-
-      n=>dead(n,.047)
-
-    );
-
-    const [spin,pitch,yaw]=[
-
-      r?.alpha,
-
-      r?.beta,
-
-      r?.gamma
-
-    ].map(
-
-      n=>dead(finite(n),.52)
-
-    );
-
-    const ix=clamp(
-
-      ax*.8+
-
-      yaw*.028+
-
-      spin*.019
-
-    );
-
-    const iy=clamp(
-
-      -ay*.78+
-
-      az*.56+
-
-      pitch*.026
-
-    );
-
-    if(ix||iy){
-
-      impulseX=ix;
-
-      impulseY=iy;
-
-      clearTimeout(sensorTimer);
-
-      sensorTimer=setTimeout(calm,95);
-
-    }
-
-    setTarget();
-
-  }
-
-  /* ========================================
-     DEVICE ORIENTATION
-  ======================================== */
-
-  function readOrientation(e){
-
-    if(!listening)return;
-
-    if(performance.now()-lastGravity<500)return;
-
-    if(
-
-      !Number.isFinite(e.beta)||
-
-      !Number.isFinite(e.gamma)
-
-    ){
-
-      return;
-
-    }
-
-    activate();
-
-    const b=e.beta*Math.PI/180;
-
-    const g=e.gamma*Math.PI/180;
-
-    const value=[
-
-      Math.sin(g)*Math.cos(b),
-
-      Math.sin(b),
-
-      Math.cos(g)*Math.cos(b)
-
-    ];
-
-    if(!orientation0){
-
-      orientation0=value.slice();
-
-    }
-
-    const [x,y,z]=orientation0;
-
-    baseX=dead(
-
-      value[0]-x,
-
-      .003
-
-    )*4.8;
-
-    baseY=dead(
-
-      value[1]*z-value[2]*y,
-
-      .003
-
-    )*4.4;
-
-    setTarget();
-
-  }
-
-  /* ========================================
-     AUTOMATIC SENSOR DETECTION
-  ======================================== */
-
-  function sensors(){
-
-    if(!canUseMotion)return;
-
-    const run=active();
-
-    if(run===listening)return;
-
-    listening=run;
-
-    phoneMode=false;
-
-    resetPose();
-
-    if(run){
-
-      window.addEventListener(
-
-        "devicemotion",
-
-        readMotion,
-
-        {passive:true}
-
-      );
-
-      window.addEventListener(
-
-        "deviceorientation",
-
-        readOrientation,
-
-        {passive:true}
-
-      );
-
-      window.addEventListener(
-
-        "orientationchange",
-
-        resetPose
-
-      );
-
-      window.screen.orientation?.addEventListener?.(
-
-        "change",
-
-        resetPose
-
-      );
-
-    }else{
-
-      window.removeEventListener(
-
-        "devicemotion",
-
-        readMotion
-
-      );
-
-      window.removeEventListener(
-
-        "deviceorientation",
-
-        readOrientation
-
-      );
-
-      window.removeEventListener(
-
-        "orientationchange",
-
-        resetPose
-
-      );
-
-      window.screen.orientation?.removeEventListener?.(
-
-        "change",
-
-        resetPose
-
-      );
-
-    }
-
-  }
-
-  /* ========================================
-     REALISTIC MOTION ENGINE
-  ======================================== */
-
-  function frame(now){
-
-    id=0;
-
-    if(!active())return;
-
-    if(now-last<14.5){
-
-      id=requestAnimationFrame(frame);
-
-      return;
-
-    }
-
-    const dt=Math.min(
-
-      .055,
-
-      (now-last)*.001
-
-    );
-
-    last=now;
-
-    if(!phoneMode){
-
-      t+=dt;
-
-    }
-
-    const step=dt/4;
-
-    /* SPRING PHYSICS */
-
-    for(let i=0;i<4;i++){
-
-      const stiffness=phoneMode?245:68;
-
-      const damping=phoneMode?28:14;
-
-      vx+=step*(
-
-        (tx-px)*stiffness-
-
-        vx*damping
-
-      );
-
-      vy+=step*(
-
-        (ty-py)*stiffness-
-
-        vy*damping
-
-      );
-
-      px+=vx*step;
-
-      py+=vy*step;
-
-    }
-
-    const {sin,cos}=Math;
-
-    /* HANDLE LEAN */
-
-    const lean=phoneMode
-
-      ?px*.132
-
-      :.095*sin(t*1.43)
-
-       +.024*sin(t*2.91)
-
-       +px*.052;
-
-    /* STABILIZATION */
-
-    for(let i=0;i<4;i++){
-
-      rv+=step*(
-
-        (-lean-roll)*225-
-
-        rv*23
-
-      );
-
-      roll+=rv*step;
-
-    }
-
-    /* STOP WHEN PHONE IS STILL */
-
-    const settled=
-
-      phoneMode&&
-
-      Math.abs(px-tx)+
-
-      Math.abs(py-ty)+
-
-      Math.abs(roll+lean)<.0009&&
-
-      Math.abs(vx)+
-
-      Math.abs(vy)+
-
-      Math.abs(rv)<.01;
-
-    if(settled){
-
-      px=tx;
-
-      py=ty;
-
-      roll=-tx*.132;
-
-      vx=0;
-
-      vy=0;
-
-      rv=0;
-
-    }
-
-    /* MOBILE SENSOR MODE */
-
-    if(phoneMode){
-
-      grip.position.set(
-
-        20*px,
-
-        -833+24*py,
-
-        -115
-
-      );
-
-      grip.rotation.set(
-
-        .055*py,
-
-        .055*px,
-
-        .132*px,
-
-        "ZXY"
-
-      );
-
-      arm.rotation.y=.08+.31*px;
-
-      mount.rotation.x=.18*py;
-
-    }
-
-    /* DESKTOP AND NORMAL MOBILE */
-
-    else{
-
-      grip.position.set(
-
-        23*sin(1.43*t),
-
-        -833+
-
-        10*sin(2.86*t)+
-
-        7*cos(.9*t),
-
-        -115+
-
-        30*cos(1.43*t)
-
-      );
-
-      grip.rotation.set(
-
-        .04*cos(t*1.43),
-
-        .09*sin(t*.95),
-
-        lean,
-
-        "ZXY"
-
-      );
-
-      arm.rotation.y=
-
-        .205*cos(t*1.05)
-
-        +.28*px
-
-        -grip.rotation.y;
-
-      mount.rotation.x=
-
-        .062*sin(t*1.66)
-
-        +.155*py
-
-        -grip.rotation.x;
-
-    }
-
-    phone.rotation.z=roll*.9;
-
-    draw();
-
-    if(!settled){
-
-      id=requestAnimationFrame(frame);
-
-    }
-
-  }
-
-  /* ========================================
-     RENDERING AND PERFORMANCE
-  ======================================== */
-
-  function sync(){
-
-    cancelAnimationFrame(id);
-
-    id=0;
-
-    sensors();
-
-    if(gl.isContextLost())return;
-
-    if(motion.matches){
-
-      grip.position.set(0,-833,-115);
-
-      grip.rotation.set(0,0,0);
-
-      arm.rotation.y=.08;
-
-      mount.rotation.x=0;
-
-      phone.rotation.z=0;
-
-      draw();
-
-    }else{
-
-      wake();
-
-    }
-
-  }
-
-  resize();
-
-  sync();
-
-  /* RESPONSIVE RESIZE */
-
-  if("ResizeObserver" in window){
-
-    const resizeObserver=new ResizeObserver(()=>{
-
-      resize();
-
-      sync();
-
-    });
-
-    resizeObserver.observe(view);
-
-  }else{
-
-    window.addEventListener("resize",()=>{
-
-      resize();
-
-      sync();
-
-    });
-
-  }
-
-  /* PAUSE WHEN OUT OF VIEW */
-
-  if("IntersectionObserver" in window){
-
-    const visibilityObserver=
-
-      new IntersectionObserver(([entry])=>{
-
-        visible=entry.isIntersecting;
-
-        sync();
-
-      });
-
-    visibilityObserver.observe(el);
-
-  }
-
-  motion.addEventListener(
-
-    "change",
-
-    sync
-
-  );
-
-  document.addEventListener(
-
-    "visibilitychange",
-
-    sync
-
-  );
-
-  /* WEBGL FALLBACK */
-
-  renderer.domElement.addEventListener(
-
-    "webglcontextlost",
-
-    event=>{
-
-      event.preventDefault();
-
-      el.classList.remove("ready");
-
-      screenBox.style.transform="";
-
-      sync();
-
-    }
-
-  );
-
-  renderer.domElement.addEventListener(
-
-    "webglcontextrestored",
-
-    ()=>{
-
-      resize();
-
-      sync();
-
-    }
-
-  );
-
-}
-
-gimbal().catch(error=>{
-
-  console.warn(
-
-    "3D gimbal unavailable. Using static fallback.",
-
-    error
-
-  );
-
-});
-
-</script>
-
-</body>
+        </div>
+      </section>
+      <section class="brand-wall" aria-label="Brand collaborations">
+        <div class="wrap brand-wall-heading">
+          <h2 aria-label="37 Brands I've worked with.">
+            <span class="brand-counter-number" id="brand-counter" data-target="37" aria-hidden="true">37</span>
+            <span class="brand-title">Brands I've <span>worked with.</span></span>
+          </h2>
+          <p>Building creative content and meaningful connections across different industries and markets.</p>
+        </div>
+        <div class="reels">
+          <div class="marquee right">
+            <div class="track">
+              <ul class="brand-set">
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/1.webp" alt="Al Hadath Al Youm" />
+                </li>
+                <li><img loading="lazy" decoding="async" src="home/brands/5.webp" alt="est" /></li>
+                <li><img loading="lazy" decoding="async" src="home/brands/27.webp" alt="Mr Puffz" /></li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/24.webp" alt="Maketa" />
+                </li>
+                <li><img loading="lazy" decoding="async" src="home/brands/28.webp" alt="Carbless" /></li>
+                <li><img loading="lazy" decoding="async" src="home/brands/12.webp" alt="Life Gym" /></li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/7.webp" alt="Sun Joy Travel" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/15.webp" alt="Eagle Travel" />
+                </li>
+                <li><img loading="lazy" decoding="async" src="home/brands/4.webp" alt="" /></li>
+                <li><img loading="lazy" decoding="async" src="home/brands/25.webp" alt="EN" /></li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/36.webp" alt="Sameh Gebriel" />
+                </li>
+                <li><img loading="lazy" decoding="async" src="home/brands/3.webp" alt="" /></li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/6.webp" alt="شغلانة Digital" />
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="marquee left">
+            <div class="track">
+              <ul class="brand-set">
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/16.webp" alt="Care Steel" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/22.webp" alt="Dr. Ramy Abu Neama’a" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/8.webp" alt="El Sharif Travel" />
+                </li>
+                <li><img loading="lazy" decoding="async" src="home/brands/14.webp" alt="" /></li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/2.webp" alt="Clicks Egypt" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/18.webp" alt="Royal Sun Travel" />
+                </li>
+                <li>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src="home/brands/17.webp"
+                    alt="مجموعة نور أروى للسياحة"
+                  />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/29.webp" alt="Plan Go Travel" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/30.webp" alt="Concha Beach Hotel" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/32.webp" alt="Bahaa Studio" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/33.webp" alt="Al Amal Shoes" />
+                </li>
+                <li><img loading="lazy" decoding="async" src="home/brands/37.webp" alt="" /></li>
+              </ul>
+            </div>
+          </div>
+          <div class="marquee right">
+            <div class="track">
+              <ul class="brand-set">
+                <li>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src="home/brands/9.webp"
+                    alt="Petra Restaurant &amp; Café"
+                  />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/13.webp" alt="بيتك أمانة" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/11.webp" alt="Sahra" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/21.webp" alt="Chapati &amp; Karak" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/20.webp" alt="Promise Travel" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/23.webp" alt="Marka Travel" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/34.webp" alt="Haya Al Kmal" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/26.webp" alt="Young Again" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/31.webp" alt="Vivid Pulse" />
+                </li>
+                <li>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src="home/brands/10.webp"
+                    alt="Al Mostafa Hajj and Omrah"
+                  />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/19.webp" alt="Trade House" />
+                </li>
+                <li>
+                  <img loading="lazy" decoding="async" src="home/brands/35.webp" alt="Elham Pharm" />
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="work-section wrap" id="work">
+        <div class="section-title">
+          <h2>Explore my <span>creative work.</span></h2>
+        </div>
+        <div class="projects">
+          <a href="posts.html" class="project">
+            <div class="project-visual">
+              <span class="back-plate" aria-hidden="true"></span><span class="edge" aria-hidden="true"></span>
+              <img
+                src="home/posts.webp"
+                alt="Social Media Posts portfolio cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3>
+              Social Media Posts <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg>
+            </h3>
+            <p>Static designs, carousels, and creative social content.</p>
+          </a>
+          <a href="videos.html" class="project">
+            <div class="project-visual">
+              <span class="back-plate" aria-hidden="true"></span><span class="edge" aria-hidden="true"></span>
+              <img src="home/reels.webp" alt="Reels portfolio cover" loading="lazy" decoding="async" />
+            </div>
+            <h3>
+              Reels <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg>
+            </h3>
+            <p>Reels, video concepts, scripts, and storytelling.</p>
+          </a>
+          <a href="campaigns.html" class="project">
+            <div class="project-visual">
+              <span class="back-plate" aria-hidden="true"></span><span class="edge" aria-hidden="true"></span>
+              <img
+                src="home/campaigns.webp"
+                alt="Creative Campaigns portfolio cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3>
+              Creative Campaigns <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg>
+            </h3>
+            <p>Creative concepts built around marketing objectives.</p>
+          </a>
+          <a href="personal-branding.html" class="project">
+            <div class="project-visual">
+              <span class="back-plate" aria-hidden="true"></span><span class="edge" aria-hidden="true"></span>
+              <img
+                src="home/personal.webp"
+                alt="My Personal Branding portfolio cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3>
+              My Personal Branding
+              <svg class="arrow diagonal" aria-hidden="true"><use href="#arrow" /></svg>
+            </h3>
+            <p>Driven by a passion for content creation.</p>
+          </a>
+        </div>
+      </section>
+      <section class="industries-section wrap" id="industries">
+        <div class="industries-intro">
+          <h2>
+            Different challenges<br />
+            <span>Smarter ideas</span>
+          </h2>
+
+          <p>
+            Experience across different sectors, audiences, and brand categories, adapting the message and
+            creative direction to fit each industry.
+          </p>
+        </div>
+        <!-- Font Awesome Free 6.5.0 icons by @fontawesome © 2023 Fonticons, Inc. (CC BY 4.0). https://fontawesome.com/license/free -->
+        <div class="industries-grid">
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 512 512">
+                <path
+                  d="M228.3 469.1L47.6 300.4c-4.2-3.9-8.2-8.1-11.9-12.4h87c22.6 0 43-13.6 51.7-34.5l10.5-25.2 49.3 109.5c3.8 8.5 12.1 14 21.4 14.1s17.8-5 22-13.3L320 253.7l1.7 3.4c9.5 19 28.9 31 50.1 31H476.3c-3.7 4.3-7.7 8.5-11.9 12.4L283.7 469.1c-7.5 7-17.4 10.9-27.7 10.9s-20.2-3.9-27.7-10.9zM503.7 240h-132c-3 0-5.8-1.7-7.2-4.4l-23.2-46.3c-4.1-8.1-12.4-13.3-21.5-13.3s-17.4 5.1-21.5 13.3l-41.4 82.8L205.9 158.2c-3.9-8.7-12.7-14.3-22.2-14.1s-18.1 5.9-21.8 14.8l-31.8 76.3c-1.2 3-4.2 4.9-7.4 4.9H16c-2.6 0-5 .4-7.3 1.1C3 225.2 0 208.2 0 190.9v-5.8c0-69.9 50.5-129.5 119.4-141C165 36.5 211.4 51.4 244 84l12 12 12-12c32.6-32.6 79-47.5 124.6-39.9C461.5 55.6 512 115.2 512 185.1v5.8c0 16.9-2.8 33.5-8.3 49.1z"
+                />
+              </svg>
+            </span>
+            <h3>Healthcare &amp; Pharmacy</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 640 512">
+                <path
+                  d="M96 64c0-17.7 14.3-32 32-32h32c17.7 0 32 14.3 32 32V224v64V448c0 17.7-14.3 32-32 32H128c-17.7 0-32-14.3-32-32V384H64c-17.7 0-32-14.3-32-32V288c-17.7 0-32-14.3-32-32s14.3-32 32-32V160c0-17.7 14.3-32 32-32H96V64zm448 0v64h32c17.7 0 32 14.3 32 32v64c17.7 0 32 14.3 32 32s-14.3 32-32 32v64c0 17.7-14.3 32-32 32H544v64c0 17.7-14.3 32-32 32H480c-17.7 0-32-14.3-32-32V288 224 64c0-17.7 14.3-32 32-32h32c17.7 0 32 14.3 32 32zM416 224v64H224V224H416z"
+                />
+              </svg>
+            </span>
+            <h3>Fitness &amp; Gyms</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 448 512">
+                <path
+                  d="M416 0C400 0 288 32 288 176V288c0 35.3 28.7 64 64 64h32V480c0 17.7 14.3 32 32 32s32-14.3 32-32V352 240 32c0-17.7-14.3-32-32-32zM64 16C64 7.8 57.9 1 49.7 .1S34.2 4.6 32.4 12.5L2.1 148.8C.7 155.1 0 161.5 0 167.9c0 45.9 35.1 83.6 80 87.7V480c0 17.7 14.3 32 32 32s32-14.3 32-32V255.6c44.9-4.1 80-41.8 80-87.7c0-6.4-.7-12.8-2.1-19.1L191.6 12.5c-1.8-8-9.3-13.3-17.4-12.4S160 7.8 160 16V150.2c0 5.4-4.4 9.8-9.8 9.8c-5.1 0-9.3-3.9-9.8-9L127.9 14.6C127.2 6.3 120.3 0 112 0s-15.2 6.3-15.9 14.6L83.7 151c-.5 5.1-4.7 9-9.8 9c-5.4 0-9.8-4.4-9.8-9.8V16zm48.3 152l-.3 0-.3 0 .3-.7 .3 .7z"
+                />
+              </svg>
+            </span>
+            <h3>Food &amp; Beverage</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 576 512">
+                <path
+                  d="M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z"
+                />
+              </svg>
+            </span>
+            <h3>Travel &amp; Tourism</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 576 512">
+                <path
+                  d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"
+                />
+              </svg>
+            </span>
+            <h3>Architecture, Interior &amp; Exterior Design</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 576 512">
+                <path
+                  d="M256 32c-17.7 0-32 14.3-32 32v2.3 99.6c0 5.6-4.5 10.1-10.1 10.1c-3.6 0-7-1.9-8.8-5.1L157.1 87C83 123.5 32 199.8 32 288v64H544l0-66.4c-.9-87.2-51.7-162.4-125.1-198.6l-48 83.9c-1.8 3.2-5.2 5.1-8.8 5.1c-5.6 0-10.1-4.5-10.1-10.1V66.3 64c0-17.7-14.3-32-32-32H256zM16.6 384C7.4 384 0 391.4 0 400.6c0 4.7 2 9.2 5.8 11.9C27.5 428.4 111.8 480 288 480s260.5-51.6 282.2-67.5c3.8-2.8 5.8-7.2 5.8-11.9c0-9.2-7.4-16.6-16.6-16.6H16.6z"
+                />
+              </svg>
+            </span>
+            <h3>Construction &amp; Building</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 640 512">
+                <path
+                  d="M211.8 0c7.8 0 14.3 5.7 16.7 13.2C240.8 51.9 277.1 80 320 80s79.2-28.1 91.5-66.8C413.9 5.7 420.4 0 428.2 0h12.6c22.5 0 44.2 7.9 61.5 22.3L628.5 127.4c6.6 5.5 10.7 13.5 11.4 22.1s-2.1 17.1-7.8 23.6l-56 64c-11.4 13.1-31.2 14.6-44.6 3.5L480 197.7V448c0 35.3-28.7 64-64 64H224c-35.3 0-64-28.7-64-64V197.7l-51.5 42.9c-13.3 11.1-33.1 9.6-44.6-3.5l-56-64c-5.7-6.5-8.5-15-7.8-23.6s4.8-16.6 11.4-22.1L137.7 22.3C155 7.9 176.7 0 199.2 0h12.6z"
+                />
+              </svg>
+            </span>
+            <h3>Fashion</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 384 512">
+                <path
+                  d="M192 512C86 512 0 426 0 320C0 228.8 130.2 57.7 166.6 11.7C172.6 4.2 181.5 0 191.1 0h1.8c9.6 0 18.5 4.2 24.5 11.7C253.8 57.7 384 228.8 384 320c0 106-86 192-192 192zM96 336c0-8.8-7.2-16-16-16s-16 7.2-16 16c0 61.9 50.1 112 112 112c8.8 0 16-7.2 16-16s-7.2-16-16-16c-44.2 0-80-35.8-80-80z"
+                />
+              </svg>
+            </span>
+            <h3>Skincare &amp; Beauty</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 576 512">
+                <path
+                  d="M163.9 136.9c-29.4-29.8-29.4-78.2 0-108s77-29.8 106.4 0l17.7 18 17.7-18c29.4-29.8 77-29.8 106.4 0s29.4 78.2 0 108L310.5 240.1c-6.2 6.3-14.3 9.4-22.5 9.4s-16.3-3.1-22.5-9.4L163.9 136.9zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5H192 32c-17.7 0-32-14.3-32-32V416c0-17.7 14.3-32 32-32H68.8l44.9-36c22.7-18.2 50.9-28 80-28H272h16 64c17.7 0 32 14.3 32 32s-14.3 32-32 32H288 272c-8.8 0-16 7.2-16 16s7.2 16 16 16H392.6l119.7-88.2c17.8-13.1 42.8-9.3 55.9 8.5zM193.6 384l0 0-.9 0c.3 0 .6 0 .9 0z"
+                />
+              </svg>
+            </span>
+            <h3>Charitable Organizations</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 512 512">
+                <path
+                  d="M168 80c-13.3 0-24 10.7-24 24V408c0 8.4-1.4 16.5-4.1 24H440c13.3 0 24-10.7 24-24V104c0-13.3-10.7-24-24-24H168zM72 480c-39.8 0-72-32.2-72-72V112C0 98.7 10.7 88 24 88s24 10.7 24 24V408c0 13.3 10.7 24 24 24s24-10.7 24-24V104c0-39.8 32.2-72 72-72H440c39.8 0 72 32.2 72 72V408c0 39.8-32.2 72-72 72H72zM176 136c0-13.3 10.7-24 24-24h96c13.3 0 24 10.7 24 24v80c0 13.3-10.7 24-24 24H200c-13.3 0-24-10.7-24-24V136zm200-24h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H376c-13.3 0-24-10.7-24-24s10.7-24 24-24zm0 80h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H376c-13.3 0-24-10.7-24-24s10.7-24 24-24zM200 272H408c13.3 0 24 10.7 24 24s-10.7 24-24 24H200c-13.3 0-24-10.7-24-24s10.7-24 24-24zm0 80H408c13.3 0 24 10.7 24 24s-10.7 24-24 24H200c-13.3 0-24-10.7-24-24s10.7-24 24-24z"
+                />
+              </svg>
+            </span>
+            <h3>News &amp; Media</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 512 512">
+                <path
+                  d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64c-35.3 0-64 28.7-64 64H24c-13.3 0-24 10.7-24 24s10.7 24 24 24H64v56H24c-13.3 0-24 10.7-24 24s10.7 24 24 24H64v56H24c-13.3 0-24 10.7-24 24s10.7 24 24 24H64c0 35.3 28.7 64 64 64v40c0 13.3 10.7 24 24 24s24-10.7 24-24V448h56v40c0 13.3 10.7 24 24 24s24-10.7 24-24V448h56v40c0 13.3 10.7 24 24 24s24-10.7 24-24V448c35.3 0 64-28.7 64-64h40c13.3 0 24-10.7 24-24s-10.7-24-24-24H448V280h40c13.3 0 24-10.7 24-24s-10.7-24-24-24H448V176h40c13.3 0 24-10.7 24-24s-10.7-24-24-24H448c0-35.3-28.7-64-64-64V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H280V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H176V24zM160 128H352c17.7 0 32 14.3 32 32V352c0 17.7-14.3 32-32 32H160c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32zm192 32H160V352H352V160z"
+                />
+              </svg>
+            </span>
+            <h3>Technology</h3>
+          </article>
+          <article class="industry-card">
+            <span class="industry-icon">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 576 512">
+                <path
+                  d="M64 32C46.3 32 32 46.3 32 64V304v48 80c0 26.5 21.5 48 48 48H496c26.5 0 48-21.5 48-48V304 152.2c0-18.2-19.4-29.7-35.4-21.1L352 215.4V152.2c0-18.2-19.4-29.7-35.4-21.1L160 215.4V64c0-17.7-14.3-32-32-32H64z"
+                />
+              </svg>
+            </span>
+            <h3>Industrial &amp; Manufacturing</h3>
+          </article>
+        </div>
+      </section>
+      <section class="contact-section wrap" id="contact">
+        <div class="contact-card">
+          <h2>CONTACT <span>ME</span></h2>
+          <div class="contact-details">
+            <div class="contact-item contact-email">
+              <span>Email Address</span>
+              <a href="mailto:abdelrahmanfathy105@gmail.com?subject=Portfolio%20Inquiry">
+                abdelrahmanfathy105@gmail.com
+              </a>
+            </div>
+            <div class="contact-item">
+              <span>Phone Number</span>
+              <details class="phone-dropdown">
+                <summary>+201110051477</summary>
+                <div class="phone-options">
+                  <a href="tel:+201110051477">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 512 512">
+                      <path
+                        d="M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"
+                      />
+                    </svg>
+                    Call
+                  </a>
+                  <a href="https://wa.me/201110051477" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 448 512">
+                      <path
+                        d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"
+                      />
+                    </svg>
+                    WhatsApp
+                  </a>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div class="social-strip">
+          <a
+            class="social-icon instagram"
+            href="https://www.instagram.com/abdelrahmanvlogs?avpt=ZmQxc25id2MxeXI3&amp;utm_source=qr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            ><span class="button-face"
+              ><svg class="icon" aria-hidden="true" viewBox="0 0 448 512">
+                <path
+                  d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                /></svg></span
+          ></a>
+          <a
+            class="social-icon tiktok"
+            href="https://www.tiktok.com/@abdelrahmanvlogs?_r=1&amp;_t=ZS-9BeBJzV00If"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok"
+            ><span class="button-face"
+              ><svg class="icon" aria-hidden="true" viewBox="0 0 448 512">
+                <path
+                  d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"
+                /></svg></span
+          ></a>
+          <a
+            class="social-icon facebook"
+            href="https://www.facebook.com/share/19maD9t3bC/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            ><span class="button-face"
+              ><svg class="icon" aria-hidden="true" viewBox="0 0 320 512">
+                <path
+                  d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"
+                /></svg></span
+          ></a>
+          <a
+            class="social-icon youtube"
+            href="https://youtube.com/@abdelrahmanvlogs?si=ERhWOYag0dkj9OPX"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            ><span class="button-face"
+              ><svg class="icon" aria-hidden="true" viewBox="0 0 576 512">
+                <path
+                  d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"
+                /></svg></span
+          ></a>
+          <a
+            class="social-icon linkedin"
+            href="https://www.linkedin.com/in/abdelrahman-ahmed-3b91451b9?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            ><span class="button-face"
+              ><svg class="icon" aria-hidden="true" viewBox="0 0 448 512">
+                <path
+                  d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"
+                /></svg></span
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <strong>ABDELRAHMAN AHMED</strong>
+      <span> Content Creator · Copywriter · Creative Strategist </span>
+    </footer>
+  </body>
 </html>
